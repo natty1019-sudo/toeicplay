@@ -146,7 +146,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .row .ri{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--soft)}.row .ri svg{width:34px;height:34px}
 .row .rt{flex:1}.row h3{font-size:17px}.row p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .qbar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px;position:relative}.qbar i{display:block;height:100%;background:var(--gold);border-radius:9px}.qbar s{position:absolute;inset:0;text-decoration:none;display:grid;place-items:center;font-size:11px;font-weight:900;color:light-dark(#6b5200,#fff)}
-.league{display:grid;gap:4px}.lr{display:grid;grid-template-columns:34px 40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:14px}
+.league{display:grid;gap:4px}.lr{display:grid;grid-template-columns:34px 40px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 10px;border-radius:14px}
 .lr.me{background:light-dark(#ddf4ff,#1a3a4d)}.lr .rk{font-weight:900;color:var(--mute);text-align:center}.lr.top .rk{color:var(--grass2)}.lr .nm{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lr .nm small{color:var(--gem);margin-left:6px}
 .zone{font-size:13px;font-weight:900;padding:6px 10px;text-align:center;border-radius:10px}.zone.up{color:var(--grass2);background:var(--okbg)}.zone.down{color:var(--no);background:var(--nobg)}
 .tiers{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.tiers span{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;opacity:.35}.tiers span.on{opacity:1;transform:scale(1.12)}
@@ -196,7 +196,7 @@ body{background:var(--sea)}
 .iw{transition:box-shadow .2s,transform .2s}.iw.on{box-shadow:0 0 0 3px #29b6f6,var(--sh);transform:scale(1.01)}
 .checkin{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ckl{flex:1 1 240px}.big3{font-size:22px;font-weight:900}
 .stampbtn{width:112px;height:112px;border-radius:50%;border:5px solid #ff8a1f;color:#ff8a1f;display:grid;place-items:center;font-size:24px;font-weight:900;background:#fff;box-shadow:0 5px 0 #e07208;transform:rotate(-8deg);flex:none;outline:2px dashed #ffc58f;outline-offset:-14px}
-.stampbtn[disabled]{border-color:#d6dee5;color:#b3bec7;box-shadow:0 5px 0 #d6dee5;outline-color:#e6ecf0;cursor:not-allowed}
+.stampbtn.wait{border-color:#cfe0ea;color:#9fb3c2;box-shadow:0 5px 0 #cfe0ea;outline-color:#e6eef3;animation:none!important}.stampbtn[disabled]{border-color:#d6dee5;color:#b3bec7;box-shadow:0 5px 0 #d6dee5;outline-color:#e6ecf0;cursor:not-allowed}
 .stampbtn.on{background:#ff8a1f;color:#fff;border-color:#ff8a1f;box-shadow:0 5px 0 #e07208;outline-color:#ffc58f;opacity:1}.stampbtn.on svg{width:34px;height:34px}.stampbtn.on span{font-size:15px;margin-top:-30px}
 .stampbtn:not([disabled]):not(.on){animation:hop2 1.2s ease-in-out infinite}@keyframes hop2{50%{transform:rotate(-8deg) scale(1.06)}}
 .calh{display:flex;align-items:center;justify-content:space-between;gap:10px}.calh h3{text-align:center}.calh small{display:block;color:var(--mute);font-size:13px}.calh .btn{min-height:42px;min-width:44px;padding:0 12px;font-size:22px}
@@ -206,6 +206,11 @@ body{background:var(--sea)}
 .legend{display:flex;gap:16px;margin-top:10px;font-size:13px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}.lg1{background:#ff8a1f}.lg2{background:#e3f5fe;border:1px solid #9fdcfb}
 .msl{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:12px}.ms{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:12px 8px;border-radius:16px;background:var(--soft)}.ms.got{background:#fff7ec}.ms b{font-size:15px}.ms small{font-size:12px;color:var(--mute)}.ms .btn{min-height:38px;padding:0 10px;font-size:13px;margin-top:6px;width:100%}
 .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 8px}.plan label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:600;min-height:64px;padding:10px;resize:vertical;word-break:break-all;margin-top:8px}
+.cheer{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#fff7ec,#eef9ff)}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.stat2{display:flex;flex-direction:column;gap:2px;padding:14px}.stat2 small{color:var(--mute);font-size:13px}.stat2 b{font-size:30px;line-height:1.1}.stat2 b i{font-size:16px;font-style:normal;color:var(--mute)}.stat2 span{font-size:13px;color:var(--mute)}.upc{color:#4fa526!important}.dnc{color:#ff8a1f!important}
+.chartsvg{width:100%;height:auto;display:block;margin-top:8px}
+@media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .timer{font-weight:900;color:#1590cf;background:#e3f5fe;padding:4px 10px;border-radius:10px;font-variant-numeric:tabular-nums}
 .rv{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.rv:last-child{border-bottom:0}.rv small{color:#ff8a1f;font-weight:900}
 .ot{transform-origin:50% 95%}.mascot-side .ot,.done .m .ot,.mbox .m .ot,.ph .ot{animation:mochi 2.6s ease-in-out infinite}@keyframes mochi{0%,100%{transform:scale(1,1)}45%{transform:scale(1.05,.94)}60%{transform:scale(.97,1.04)}}
@@ -355,6 +360,7 @@ const UNITS=[
 
 /* ================= 圖示 ================= */
 const I={
+chart:'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="5" fill="#29b6f6"/><rect x="9" y="17" width="4" height="7" rx="1.5" fill="#fff"/><rect x="15" y="13" width="4" height="11" rx="1.5" fill="#fff"/><rect x="21" y="9" width="4" height="15" rx="1.5" fill="#ffd23f"/></svg>',
 cal:'<svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="4" fill="#ff8a1f"/><rect x="4" y="6" width="24" height="7" rx="3" fill="#e07208"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#8a4a10"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#8a4a10"/><path d="M10 20l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
 flame:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9b2f"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd24a"/></svg>',
 heart:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#ff5a5f"/><path d="M7 8a2 2 0 0 1 2-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg>',
@@ -437,22 +443,24 @@ function tick(){
   if(P.dayKey!==t){P.dayKey=t;P.day={xp:0,lessons:0,listen:0,grammar:0,perfect:0,combo:0,review:0};P.claimed=[]}
   if(P.lastDay&&P.lastDay<addDay(t,-1)){
     if(P.freezes>0&&P.lastDay===addDay(t,-2)){P.freezes--;P.lastDay=addDay(t,-1);setTimeout(()=>toast('連續天數保護已啟用，你的連續紀錄保住了！'),600)}else P.streak=0}
-  const wk=weekKey();if(P.weekKey!==wk){const old=P.weekKey,lg=P.league,rows=leagueRows(old,lg,P.weekXp,1),rk=rows.findIndex(r=>r.me)+1;
-    let msg='',g=0;if(P.weekXp>0&&rk<=3&&lg<TIERS.length-1){P.league++;g=[60,40,30][rk-1];msg=`上週排名第 ${rk}，晉級到${TIERS[P.league][0]}聯盟！`}else if(rk>rows.length-3&&lg>0&&P.weekXp<rows[rows.length-4].xp){P.league--;msg=`上週排名第 ${rk}，降到${TIERS[P.league][0]}聯盟，這週加油！`}else msg=`上週排名第 ${rk}，留在${TIERS[P.league][0]}聯盟。`;
+  const wk=weekKey();if(P.weekKey!==wk){const lg=P.league,up=upXP(lg),dn=DOWN_XP;
+    let msg='',g=0;if(P.weekXp>=up&&lg<TIERS.length-1){P.league++;g=40;msg=`上週獲得 ${P.weekXp} XP，達到晉級門檻 ${up} XP，晉級到${TIERS[P.league][0]}聯盟！`}else if(lg>0&&P.weekXp<dn){P.league--;msg=`上週只有 ${P.weekXp} XP，低於保級門檻 ${dn} XP，降到${TIERS[P.league][0]}聯盟，這週加油！`}else msg=`上週獲得 ${P.weekXp} XP，留在${TIERS[P.league][0]}聯盟。`;
     P.gems+=g;P.lr={msg,g};P.weekXp=0;P.weekKey=wk}
   save();
 }
 
 /* 聯盟：虛擬對手＋同一台裝置上的家人 */
-const NAMES=['Kevin','美玲','Jason','小安','Amy','志豪','Grace','阿哲','Vivian','Eric','佩君','Leo','Iris','宗翰','Mia','Tony','怡婷','Ryan','Cindy','俊宏'];
+const NAMES_UNUSED=['Kevin','美玲','Jason','小安','Amy','志豪','Grace','阿哲','Vivian','Eric','佩君','Leo','Iris','宗翰','Mia','Tony','怡婷','Ryan','Cindy','俊宏'];
 function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
-function leagueRows(wk,lg,myXp,frac){
-  const r=rng(wk+'|'+lg),[y,m,d]=wk.split('-').map(Number),start=new Date(y,m-1,d).getTime();
-  const f=frac!=null?frac:Math.min(1,Math.max(0,(Date.now()-start)/(7*864e5)));
-  const pool=[...NAMES].sort(()=>r()-.5).slice(0,11);
-  const rows=pool.map((n,i)=>{const fin=Math.round(60+r()*(260+lg*90)+(i<2?lg*60:0));return {name:n,xp:Math.round(fin*Math.min(1,f*(.8+r()*.4))),c:COLORS[i%4]}});
-  DB.ps.forEach((p,i)=>{if(p!==P&&p.weekKey===wk)rows.push({name:p.name,xp:p.weekXp,c:p.color,fam:1})});
-  rows.push({name:P.name,xp:myXp,c:P.color,me:1});
+const upXP=lg=>200+lg*100,DOWN_XP=60;
+const enc=o=>'TQ-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>{t=String(t).trim().replace(/\s+/g,'');const m=/TQ-([A-Za-z0-9+/=]+)/.exec(t);if(!m)throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!o||!o.n)throw 0;return o};
+function myCode(){const e=est();return enc({n:P.name,c:P.color,wk:P.weekKey,wx:P.weekXp,t:P.xp,s:P.streak,ck:P.checks.length,lg:P.league,sc:e.L+e.R,at:Date.now()})}
+function leagueRows(wk,lg,myXp){
+  const rows=[];P.fam=P.fam||{};
+  Object.values(P.fam).forEach(f=>rows.push({name:f.n,xp:f.wk===wk?f.wx:0,old:f.wk!==wk,c:f.c||COLORS[1],fam:1,f}));
+  DB.ps.forEach(p=>{if(p!==P&&!P.fam[p.name])rows.push({name:p.name,xp:p.weekKey===wk?p.weekXp:0,c:p.color,fam:1,local:1})});
+  rows.push({name:P.name,xp:myXp,c:P.color,me:1,f:{s:P.streak,ck:P.checks.length,lg:P.league,sc:est().L+est().R}});
   return rows.sort((a,b)=>b.xp-a.xp||(b.me?1:-1));
 }
 
@@ -489,7 +497,7 @@ let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('sh
 
 /* ================= 主畫面 ================= */
 let view='learn',openNode=null,addMode=false;
-const TABS=[['learn','學習','home'],['practice','練習','dumbbell'],['league','排行','shield'],['quests','打卡','cal'],['shop','商店','store']];
+const TABS=[['learn','學習','home'],['practice','練習','dumbbell'],['league','歷程','chart'],['quests','打卡','cal'],['shop','商店','store']];
 function statsBar(){return `<div class="stats"><button class="stat st" data-a="tab" data-v="quests" title="連續天數">${I.flame}${P.streak}</button><button class="stat gm" data-a="tab" data-v="shop" title="寶石">${I.gem}${P.gems}</button><button class="stat hp" data-a="tab" data-v="shop" title="愛心">${I.heart}${P.hearts}</button><button class="who" data-a="tab" data-v="me" title="個人"><span class="av" style="background:${P.color}">${esc(P.name.slice(0,1))}</span></button></div>`}
 function render(){
   document.body.classList.toggle('nop',!P);
@@ -533,8 +541,8 @@ function learnV(){
   return h;
 }
 function railV(){
-  const qs=todayQuests(),rows=leagueRows(P.weekKey,P.league,P.weekXp),rk=rows.findIndex(r=>r.me)+1;
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>${TIERS[P.league][0]}聯盟</h3><button class="btn g" style="min-height:40px;padding:0 12px" data-a="tab" data-v="league">查看</button></div><div style="display:flex;gap:12px;align-items:center;margin-top:10px">${tierIcon(P.league,48)}<div><b>目前第 ${rk} 名</b><p class="sub" style="margin:0;font-size:14px">本週 ${P.weekXp} XP・前 3 名晉級</p></div></div></div>
+  const qs=todayQuests(),rows=leagueRows(P.weekKey,P.league,P.weekXp),rk=rows.findIndex(r=>r.me)+1,up=upXP(P.league);
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>${TIERS[P.league][0]}聯盟</h3><button class="btn g" style="min-height:40px;padding:0 12px" data-a="tab" data-v="league">查看</button></div><div style="display:flex;gap:12px;align-items:center;margin-top:10px">${tierIcon(P.league,48)}<div style="flex:1"><b>本週 ${P.weekXp} / ${up} XP</b><p class="sub" style="margin:0;font-size:14px">${P.weekXp>=up?'已達晉級門檻！':`再 ${up-P.weekXp} XP 就能晉級`}</p></div></div><div class="qbar"><i style="width:${Math.min(100,P.weekXp/up*100)}%"></i></div></div>
   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>每日打卡</h3><button class="btn ${checkedToday()?'g':'o'}" style="min-height:40px;padding:0 12px" data-a="tab" data-v="quests">${checkedToday()?'已打卡':'打卡'}</button></div><p class="sub" style="font-size:14px;margin-top:6px">累計 ${P.checks.length} 天${(()=>{const nx=MS.find(m=>m[0]>P.checks.length);return nx?`・再 ${nx[0]-P.checks.length} 天拿「${nx[1]}」獎章`:''})()}</p></div>
   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>每日任務</h3><button class="btn g" style="min-height:40px;padding:0 12px" data-a="tab" data-v="quests">全部</button></div>${qs.map(q=>{const n=q.n(P),v=Math.min(n,P.day[q.k]);return `<div style="margin-top:12px;font-size:15px">${q.t(n)}<div class="qbar"><i style="width:${v/n*100}%"></i><s>${v} / ${n}</s></div></div>`}).join('')}</div>
   <div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:70px;flex:none">${otto(P.day.xp>=P.goal?'cheer':'happy')}</div><p style="margin:0;font-size:15px">${P.day.xp>=P.goal?'今天的目標達成了！多練的每一題都在幫你加分。':`今天還差 ${P.goal-P.day.xp} XP 就達成目標，零碎時間玩一關剛剛好！`}</p></div>`;
@@ -551,12 +559,45 @@ function practiceV(){
   ${row('p5','pen','#e5484d','Part 5 句子填空',`已解鎖 ${unl.p5.length} 題`,'練習',!unl.p5.length)}</div>
   <p class="sub" style="font-size:14px;margin-top:14px">錯題會在答錯後 1 天、3 天、7 天自動回到「該複習」清單，答對 3 次就會畢業。</p>`;
 }
+const sumDays=(from,n)=>{let t=0,d=0;for(let k=0;k<n;k++){const v=P.hist[addDay(from,k)]||0;t+=v;if(v)d++}return [t,d]};
+function scoreAt(k){const ks=Object.keys(P.sh||{}).filter(x=>x<=k).sort();return ks.length?P.sh[ks[ks.length-1]]:null}
+function progress(){
+  const wk=P.weekKey,lw=addDay(wk,-7),[tw,td]=sumDays(wk,7),el=Math.min(7,Math.max(1,Math.round((new Date(today()+'T00:00')-new Date(wk+'T00:00'))/864e5)+1)),[lx]=sumDays(lw,el),sNow=scoreAt(today()),sLast=scoreAt(addDay(wk,-1));
+  const A=[];
+  if(lx>0&&tw>lx)A.push({id:'up',t:'進步獎',d:`本週到目前 ${tw} XP，比上週同期多了 ${tw-lx} XP！`,g:20});
+  if(td>=5)A.push({id:'diligent',t:'勤練獎',d:`本週已經練習 ${td} 天，習慣養成中！`,g:20});
+  if(sNow!=null&&sLast!=null&&sNow>sLast)A.push({id:'score',t:'分數上升獎',d:`預估分數從 ${sLast} 進步到 ${sNow}，多了 ${sNow-sLast} 分！`,g:30});
+  return {tw,td,lx,sNow,sLast,A};
+}
+function barChart(vals,labels,goal,col,hi){
+  const W=600,H=190,pb=26,pt=14,mx=Math.max(goal||0,...vals,10),bw=W/vals.length;
+  return `<svg viewBox="0 0 ${W} ${H}" class="chartsvg" role="img" aria-label="長條圖">${goal?`<path d="M0 ${pt+(H-pb-pt)*(1-goal/mx)}H${W}" stroke="#ff8a1f" stroke-width="2" stroke-dasharray="6 6"/><text x="${W-4}" y="${pt+(H-pb-pt)*(1-goal/mx)-5}" text-anchor="end" font-size="12" font-weight="800" fill="#ff8a1f">目標 ${goal}</text>`:''}
+  ${vals.map((v,i)=>{const h=(H-pb-pt)*v/mx,x=i*bw+bw*.18,w=bw*.64;return `<rect x="${x}" y="${H-pb-h}" width="${w}" height="${Math.max(h,v?3:0)}" rx="5" fill="${i===hi?col:col+'99'}"/>${v?`<text x="${x+w/2}" y="${H-pb-h-4}" text-anchor="middle" font-size="11" font-weight="800" fill="#7d8a96">${v}</text>`:''}<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#7d8a96">${labels[i]}</text>`}).join('')}<path d="M0 ${H-pb}H${W}" stroke="#e1ecf3" stroke-width="2"/></svg>`;
+}
+function lineChart(pts){
+  const W=600,H=190,pb=26,pt=16,lo=Math.min(350,...pts.map(p=>p[1]))-20,hi=Math.max(560,...pts.map(p=>p[1]))+20,y=v=>pt+(H-pb-pt)*(1-(v-lo)/(hi-lo)),x=i=>pts.length<2?W/2:30+(W-60)*i/(pts.length-1);
+  const path=pts.map((p,i)=>`${i?'L':'M'}${x(i)} ${y(p[1])}`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="chartsvg" role="img" aria-label="預估分數走勢"><path d="M0 ${y(500)}H${W}" stroke="#6cc63f" stroke-width="2" stroke-dasharray="6 6"/><text x="4" y="${y(500)-6}" text-anchor="start" font-size="12" font-weight="800" fill="#4fa526">目標 500</text>
+  ${pts.length>1?`<path d="${path}" fill="none" stroke="#29b6f6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`:''}${pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p[1])}" r="5" fill="#fff" stroke="#29b6f6" stroke-width="3"/>${i===pts.length-1||i===0?`<text x="${x(i)}" y="${y(p[1])-10}" text-anchor="middle" font-size="12" font-weight="900" fill="#1590cf">${p[1]}</text>`:''}<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#7d8a96">${p[0].slice(5).replace('-','/')}</text>`).join('')}</svg>`;
+}
 function leagueV(){
-  const rows=leagueRows(P.weekKey,P.league,P.weekXp),n=rows.length,end=addDay(P.weekKey,7),[y,m,d]=end.split('-').map(Number),left=Math.max(0,Math.ceil((new Date(y,m-1,d)-Date.now())/864e5));
-  return `<div class="tiers">${TIERS.map((t,i)=>`<span class="${i===P.league?'on':''}" title="${t[0]}">${tierIcon(i,42)}</span>`).join('')}</div>
-  <div class="ph" style="margin-bottom:6px"><div><h2>${TIERS[P.league][0]}聯盟</h2><p class="sub">前 3 名晉級・後 3 名降級・還剩 ${left} 天</p></div></div>
-  <p class="sub" style="font-size:13px;margin-bottom:10px">同一台裝置上的家人會一起排名；其他對手是模擬玩家。</p>
-  <div class="league">${rows.map((r,i)=>`${i===3?'<div class="zone up">晉級區</div>':''}${i===n-3?'<div class="zone down">降級區</div>':''}<div class="lr ${r.me?'me':''} ${i<3?'top':''}"><span class="rk">${i+1}</span><span class="av" style="background:${r.c}">${esc(r.name.slice(0,1))}</span><span class="nm">${esc(r.name)}${r.fam?'<small>家人</small>':''}${r.me?'<small>你</small>':''}</span><b>${r.xp} XP</b></div>`).join('')}</div>`;
+  const up=upXP(P.league),end=addDay(P.weekKey,7),[y,m,d]=end.split('-').map(Number),left=Math.max(0,Math.ceil((new Date(y,m-1,d)-Date.now())/864e5)),pr=progress(),got=(P.awards||{})[P.weekKey]||[];
+  const t=today(),days=Array.from({length:14},(_,i)=>addDay(t,i-13)),dv=days.map(k=>P.hist[k]||0),dl=days.map(k=>k.slice(8)*1+'');
+  const wks=Array.from({length:8},(_,i)=>addDay(P.weekKey,(i-7)*7)),wv=wks.map(w=>sumDays(w,7)[0]),wl=wks.map(w=>w.slice(5).replace('-','/'));
+  const sp=Object.entries(P.sh||{}).sort((a,b)=>a[0]<b[0]?-1:1).slice(-10);
+  const msg=pr.A.length?pr.A[0].d:pr.td?`本週已經練習 ${pr.td} 天，${pr.lx?`上週同期是 ${pr.lx} XP，這週 ${pr.tw} XP，`:''}繼續保持！`:'這週還沒開始練習，今天玩一關就是好的開始！';
+  const qh=(P.qh||[]).slice(-6).reverse();
+  return `<div class="ph"><div><h2>成績歷程</h2><p class="sub">跟自己比：每一點進步都值得被看見。</p></div></div>
+  <div class="card cheer"><div style="width:64px;flex:none">${otto(pr.A.length?'cheer':'happy')}</div><p style="margin:0;font-size:16px;font-weight:900">${msg}</p></div>
+  ${pr.A.length?`<div class="list" style="margin-top:12px">${pr.A.map(a=>`<div class="row"><div class="ri">${I.chest}</div><div class="rt"><h3>${a.t}</h3><p>${a.d}</p></div>${got.includes(a.id)?'<span class="sub" style="margin:0">本週已領取</span>':`<button class="btn o" data-a="award" data-k="${a.id}" data-g="${a.g}">${I.gem} ${a.g}</button>`}</div>`).join('')}</div>`:''}
+  <div class="grid2"><div class="card stat2"><small>本週 XP</small><b>${pr.tw}</b><span class="${pr.tw>=pr.lx?'upc':'dnc'}">${pr.lx?(pr.tw>=pr.lx?'▲ ':'▼ ')+Math.abs(pr.tw-pr.lx)+' 比上週同期':'上週同期沒有紀錄'}</span></div>
+   <div class="card stat2"><small>本週練習天數</small><b>${pr.td}<i> / 7</i></b><span>${pr.td>=5?'超勤勞！':'練 5 天拿勤練獎'}</span></div>
+   <div class="card stat2"><small>預估分數</small><b>${pr.sNow??(est().L+est().R)}</b><span class="${pr.sNow!=null&&pr.sLast!=null&&pr.sNow<pr.sLast?'dnc':'upc'}">${pr.sNow!=null&&pr.sLast!=null?(pr.sNow>=pr.sLast?'▲ ':'▼ ')+Math.abs(pr.sNow-pr.sLast)+' 比上週':'多練幾關就有走勢'}</span></div></div>
+  <div class="card" style="margin-top:14px"><h3>最近 14 天的 XP</h3>${barChart(dv,dl,P.goal,'#29b6f6',13)}</div>
+  <div class="card" style="margin-top:14px"><h3>預估分數走勢</h3>${sp.length?lineChart(sp):'<p class="sub">完成第一個關卡後，這裡會開始記錄你的分數變化。</p>'}</div>
+  <div class="card" style="margin-top:14px"><h3>每週 XP</h3>${barChart(wv,wl,0,'#6cc63f',7)}</div>
+  ${qh.length?`<div class="card" style="margin-top:14px"><h3>小考紀錄</h3>${qh.map(q=>`<div class="rv" style="display:flex;justify-content:space-between"><span>${q.d.slice(5).replace('-','/')}・${(MS.find(m=>m[0]===q.m)||[0,''])[1]}小考</span><b style="color:${q.n>=14?'#4fa526':'#ff8a1f'}">${q.n} / ${q.tot}</b></div>`).join('')}</div>`:''}
+  <div class="card" style="margin-top:14px"><div style="display:flex;gap:12px;align-items:center">${tierIcon(P.league,48)}<div style="flex:1"><h3>${TIERS[P.league][0]}聯盟・本週 ${P.weekXp} / ${up} XP</h3><p class="sub" style="margin:0;font-size:13px">每週一結算，本週 XP 達到門檻就晉級並得 40 寶石，低於 ${DOWN_XP} XP 降一級。還剩 ${left} 天。</p></div></div><div class="qbar" style="height:16px"><i style="width:${Math.min(100,P.weekXp/up*100)}%"></i><s>${P.weekXp>=up?'已達晉級門檻！':`還差 ${up-P.weekXp} XP`}</s></div></div>`;
 }
 const MS=[[3,'起步',  '#ff8a1f'],[7,'一週達人','#29b6f6'],[14,'兩週堅持','#6cc63f'],[21,'習慣養成','#a678f0'],[30,'一個月','#ff6b8a'],[45,'持之以恆','#14b3a3'],[60,'兩個月','#f2b51b'],[100,'百日達人','#e5484d']];
 const msBadge=(m,on,s=64)=>`<svg viewBox="0 0 64 76" width="${s}" height="${s*76/64}" aria-hidden="true" style="${on?'':'filter:grayscale(1);opacity:.35'}"><path d="M18 40l-8 32 11-6 6 10 5-30zM46 40l8 32-11-6-6 10-5-30z" fill="#29b6f6"/><circle cx="32" cy="30" r="27" fill="#ffd23f"/><circle cx="32" cy="30" r="22" fill="${m[2]}"/><circle cx="32" cy="30" r="18" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/><text x="32" y="33" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${m[0]>=100?15:18}" fill="#fff">${m[0]}</text><text x="32" y="45" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">天</text></svg>`;
@@ -578,7 +619,7 @@ function questV(){
   return `<div class="ph"><div style="width:80px">${otto(done?'cheer':'happy')}</div><div><h2>每日打卡</h2><p class="sub">達成每天的目標 XP 就能打卡，累積打卡天數拿里程碑獎章。</p></div></div>
   <div class="card checkin"><div class="ckl"><div class="big3">${done?'今天已打卡':ok?'目標達成，可以打卡了！':'今天還沒達標'}</div><p class="sub" style="margin:4px 0 0">今日 ${P.day.xp} / ${P.goal} XP・累計打卡 ${n} 天・連續學習 ${P.streak} 天${P.freezes?`・保護 ×${P.freezes}`:''}</p>
    <div class="qbar" style="margin-top:10px"><i style="width:${Math.min(100,P.day.xp/P.goal*100)}%"></i><s>${Math.min(P.day.xp,P.goal)} / ${P.goal}</s></div></div>
-   <button class="stampbtn ${done?'on':''}" data-a="checkin" ${ok&&!done?'':'disabled'} aria-label="打卡">${done?`${I.check}<span>已打卡</span>`:`<span>打卡</span>`}</button></div>
+   <button class="stampbtn ${done?'on':ok?'':'wait'}" data-a="checkin" aria-label="打卡">${done?`${I.check}<span>已打卡</span>`:`<span>打卡</span>`}</button></div>
   <div class="card" style="margin-top:14px">${calHTML()}</div>
   <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3>里程碑獎章</h3><span class="sub" style="margin:0">${next?`再打卡 ${next[0]-n} 天拿「${next[1]}」`:'全部里程碑都達成了！'}</span></div>
    <div class="msl">${MS.map(m=>{const got=P.ms[m[0]],qz=got&&got.quiz;return `<div class="ms ${got?'got':''}">${msBadge(m,!!got,58)}<b>${m[1]}</b><small>${m[0]} 天</small>${got?`<button class="btn ${qz&&qz.pass?'g':'o'}" data-a="quiz" data-d="${m[0]}">${qz?(qz.pass?`小考 ${qz.best}/20`:'重考小考'):'開始小考'}</button>`:`<small class="sub" style="margin:0">達成後解鎖小考</small>`}</div>`}).join('')}</div>
@@ -657,8 +698,9 @@ const qCat=q=>['p1','p2','p3','p5'].includes(q.t)?q.t:'v';
 
 /* ================= 關卡畫面 ================= */
 let L=null;
-function startLesson(uid,li){const u=UNITS.find(x=>x.id===uid),ls=u.lessons[li];if(P.hearts<=0){heartModal();return}
-  L={key:uid+ls.id,title:ls.name,mix:ls.type==='mix',prac:false,qs:buildLesson(ls),i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,t0:Date.now()};openL()}
+let pend=null;
+function startLesson(uid,li,soft){const u=UNITS.find(x=>x.id===uid),ls=u.lessons[li];if(P.hearts<=0&&!soft){pend=[uid,li];heartModal();return}
+  const qs0=buildLesson(ls);L={soft:!!soft,n0:qs0.length,okN:0,key:uid+ls.id,title:ls.name,mix:ls.type==='mix',prac:false,qs:qs0,i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,t0:Date.now()};openL()}
 function startPractice(k){const qs=practiceQs(k);if(!qs.length){toast('目前沒有可以練習的題目');return}
   L={key:'prac-'+k,title:{mist:'錯題複習',v:'單字專練',p1:'Part 1 照片描述',p2:'Part 2 應答問題',p3:'Part 3 簡短對話',p5:'Part 5 句子填空'}[k],prac:k,qs,i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,t0:Date.now()};openL()}
 function openL(){P.L=L;save();document.body.style.overflow='hidden';renderL();autoplay()}
@@ -710,8 +752,8 @@ function explain(q){const w=q.i!=null?W[q.i]:null;
 function renderL(){
   if(!L)return;
   if(L.fin){$('#lesson').innerHTML=`<div class="lesson"><div class="lbody"><div class="done">${L.fin}</div></div><div class="lfoot"><div class="in" style="justify-content:center"><button class="btn" data-a="finish" style="min-width:220px">繼續</button></div></div></div>`;return}
-  const q=L.qs[L.i],pct=L.i/L.qs.length*100;
-  $('#lesson').innerHTML=`<div class="lesson"><div class="lhead"><button class="x" data-a="quit" aria-label="離開關卡">${I.x}</button><div class="pbar"><i style="width:${Math.max(4,pct)}%"></i></div>${L.combo>=3?`<span class="combo">${L.combo} 連對</span>`:''}${L.quiz?`<span class="timer" id="qt">${fmtT(L.tEnd-Date.now())}</span>`:''}<span class="stat hp" style="padding:0">${L.quiz?'<span class="sub" style="margin:0;font-size:13px">小考</span>':L.prac?'<span class="sub" style="margin:0;font-size:13px">不扣愛心</span>':I.heart+P.hearts}</span></div>
+  const q=L.qs[L.i],pct=L.n0?Math.min(100,(L.okN||0)/L.n0*100):L.i/L.qs.length*100,rl=L.qs.length-L.i-Math.max(0,(L.n0||0)-(L.okN||0));
+  $('#lesson').innerHTML=`<div class="lesson"><div class="lhead"><button class="x" data-a="quit" aria-label="離開關卡">${I.x}</button><div class="pbar"><i style="width:${Math.max(4,pct)}%"></i></div>${L.combo>=3?`<span class="combo">${L.combo} 連對</span>`:''}${L.quiz?`<span class="timer" id="qt">${fmtT(L.tEnd-Date.now())}</span>`:''}${L.n0&&L.qs.length>L.n0?`<span class="combo" style="color:var(--mute)">+${L.qs.length-L.n0} 題複習</span>`:''}<span class="stat hp" style="padding:0">${L.soft?'<span class="sub" style="margin:0;font-size:13px">不扣愛心</span>':L.quiz?'<span class="sub" style="margin:0;font-size:13px">小考</span>':L.prac?'<span class="sub" style="margin:0;font-size:13px">不扣愛心</span>':I.heart+P.hearts}</span></div>
   <div class="lbody"><div class="lin">${q.retry?'<p class="tag" style="color:var(--orange)">再試一次剛才答錯的題目</p>':''}${qBody(q)}</div></div>${footer()}</div>`;
 }
 function check(){
@@ -720,17 +762,18 @@ function check(){
   grade(q,ok);
 }
 function grade(q,ok){
-  const c=qCat(q),k=qKey(q);L.st=ok?'right':'wrong';
+  const c=qCat(q),k=qKey(q);L.st=ok?'right':'wrong';L.okN=(L.okN||0)+(q.retry?.5:ok?1:.5);
   if(!q.retry){P.stats[c][1]++;if(ok)P.stats[c][0]++}
   if(ok){L.combo++;L.maxc=Math.max(L.maxc,L.combo);P.day.combo=Math.max(P.day.combo,L.combo);if(['p1','p2','p3'].includes(c)||q.t==='aud')P.day.listen++;if(c==='p5')P.day.grammar++;
     if(P.mist[k]){const m=P.mist[k];m.box++;if(m.box>=3)delete P.mist[k];else m.due=Date.now()+[1,3,7][m.box]*864e5}sfx('ok')}
-  else{L.combo=0;L.wrong++;if(!L.prac){P.hearts=Math.max(0,P.hearts-1);if(P.hearts===4)P.heartTs=Date.now()}P.mist[k]={box:0,due:Date.now()+864e5};if(!q.retry)L.qs.push({...q,retry:true,o:q.o?shuffle(q.o):q.o,tiles:q.tiles?shuffle(q.tiles):q.tiles});sfx('no')}
+  else{L.combo=0;L.wrong++;if(!L.prac&&!L.soft){P.hearts=Math.max(0,P.hearts-1);if(P.hearts===4)P.heartTs=Date.now()}P.mist[k]={box:0,due:Date.now()+864e5};if(!q.retry)L.qs.push({...q,retry:true,o:q.o?shuffle(q.o):q.o,tiles:q.tiles?shuffle(q.tiles):q.tiles});sfx('no')}
   P.L=L;save();renderL();
   if(['p1','p2'].includes(q.t)&&!ok)play([[q.t==='p2'?P2[q.i][1]:P1[q.i][1][0],'f']]);else if(['build','fill','w2m','m2w','aud'].includes(q.t))play([[W[q.i][0],'f'],[W[q.i][3],'f']]);
 }
 function next(){playId++;try{speechSynthesis.cancel()}catch(e){}
+  if(L.qs[L.i]&&L.qs[L.i].t==='intro')L.okN=(L.okN||0)+1;
   L.i++;L.sel=null;L.ans=[];L.st='ask';L.m={a:null,done:[]};L.mz=null;
-  if(!L.prac&&P.hearts<=0&&L.i<L.qs.length){P.L=null;save();closeL();heartModal(true);return}
+  if(!L.prac&&!L.soft&&!L.quiz&&P.hearts<=0&&L.i<L.qs.length){P.L=L;save();renderL();outModal();return}
   if(L.i>=L.qs.length){finishL();return}
   P.L=L;save();renderL();$('.lbody')&&($('.lbody').scrollTop=0);autoplay();
 }
@@ -755,7 +798,7 @@ function finishQuiz(timeout){
   const rec=P.ms[L.quiz]||(P.ms[L.quiz]={at:today(),quiz:null}),first=pass&&!(rec.quiz&&rec.quiz.pass);
   rec.quiz={best:Math.max(n,(rec.quiz&&rec.quiz.best)||0),pass:pass||!!(rec.quiz&&rec.quiz.pass),last:n};
   let xp=10;if(first){P.gems+=50;xp=30}P.xp+=xp;P.weekXp+=xp;P.day.xp+=xp;P.hist[today()]=(P.hist[today()]||0)+xp;
-  P.L=null;save();sfx(pass?'win':'no');
+  P.qh=P.qh||[];P.qh.push({d:today(),m:L.quiz,n,tot});P.sh=P.sh||{};P.sh[today()]=est().L+est().R;P.L=null;save();sfx(pass?'win':'no');
   const wrong=L.res.filter(r=>!r.ok);
   L.fin=`<div class="m">${otto(pass?'cheer':'sad')}</div><h2>${timeout?'時間到！':''}${pass?'小考通過！':'再接再厲！'}</h2><p class="sub">${L.title}</p>
   <div class="tiles3"><div class="tl" style="--c:#29b6f6"><b>答對</b><span>${n} / ${tot}</span></div><div class="tl" style="--c:#ff9b2f"><b>聽力</b><span>${lc} / ${lis.length}</span></div><div class="tl" style="--c:#6cc63f"><b>閱讀</b><span>${rc} / ${tot-lis.length}</span></div></div>
@@ -765,8 +808,8 @@ function finishQuiz(timeout){
 }
 setInterval(()=>{if(L&&L.quiz&&!L.fin){const e=$('#qt');if(e)e.textContent=fmtT(L.tEnd-Date.now());if(Date.now()>=L.tEnd)finishQuiz(true)}},1000);
 function finishL(){
-  const perfect=L.wrong===0,base=L.mix?20:10,bo=P.boost>Date.now();let xp=(base+(perfect?5:0))*(bo?2:1);const gems=5+(perfect?5:0);
-  P.xp+=xp;P.weekXp+=xp;P.day.xp+=xp;P.hist[today()]=(P.hist[today()]||0)+xp;P.day.lessons++;if(perfect)P.day.perfect++;P.gems+=gems;
+  const perfect=L.wrong===0,base=L.mix?20:10,bo=P.boost>Date.now();let xp=(base+(perfect?5:0))*(bo?2:1);if(L.soft)xp=Math.ceil(xp/2);const gems=5+(perfect?5:0);
+  P.xp+=xp;P.weekXp+=xp;P.day.xp+=xp;P.hist[today()]=(P.hist[today()]||0)+xp;P.day.lessons++;P.sh=P.sh||{};P.sh[today()]=est().L+est().R;if(perfect)P.day.perfect++;P.gems+=gems;
   if(L.prac==='mist'){P.day.review++;if(P.hearts<5)P.hearts++}
   if(!L.prac)P.done[L.key]=(P.done[L.key]||0)+1;
   const t=today();let su=false;if(P.lastDay!==t){P.streak=P.lastDay===addDay(t,-1)?P.streak+1:1;P.lastDay=t;su=true;P.best=Math.max(P.best,P.streak)}
@@ -780,9 +823,14 @@ function finishL(){
 }
 function msModal(list){const m=list[list.length-1],md=$('#modal');md.innerHTML=`<div class="mbox"><div style="display:flex;justify-content:center;gap:8px">${list.map(x=>msBadge(x,1,90)).join('')}</div><h2>達成里程碑「${m[1]}」！</h2><p class="sub">累計打卡 ${m[0]} 天，獲得新獎章。里程碑小考已解鎖：20 題、15 分鐘，答對 14 題以上通過。</p>
   <div class="acts"><button class="btn o" data-a="mquiz" data-d="${m[0]}">現在就考</button><button class="btn g" data-a="mclose">晚點再考</button></div></div>`;md.classList.add('show')}
+function ckModal(){const md=$('#modal'),r=P.goal-P.day.xp;md.innerHTML=`<div class="mbox"><div class="m">${otto()}</div><h2>還差 ${r} XP 就能打卡</h2><p class="sub">打卡的條件是達成今天的目標 ${P.goal} XP，目前 ${P.day.xp} XP。一關大約 10～15 XP，再玩 ${Math.max(1,Math.ceil(r/12))} 關左右就可以了。覺得目標太高，可以到「我的」改小一點。</p>
+  <div class="acts"><button class="btn o" data-a="ckgo">去玩一關</button><button class="btn g" data-a="ckgoal">調整每日目標</button><button class="btn g" data-a="mclose">知道了</button></div></div>`;md.classList.add('show')}
+function outModal(){const md=$('#modal');md.innerHTML=`<div class="mbox"><div class="m">${otto('sad')}</div><h2>愛心用完了</h2><p class="sub">已經做到第 ${L.i+1} 題，進度都保留著。可以選一種方式繼續把這關完成：</p>
+  <div class="acts"><button class="btn o" data-a="osoft">不扣愛心繼續（這關 XP 減半）</button><button class="btn b" data-a="ofill" ${P.gems<100?'disabled':''}>${I.gem} 100 補滿愛心繼續</button><button class="btn g" data-a="oquit">先休息，之後再接著做</button></div>
+  <p class="sub" style="font-size:13px;margin-top:10px">愛心每 30 分鐘恢復 1 顆。之後回到首頁按「繼續」，會從這一題接著做。</p></div>`;md.classList.add('show')}
 function heartModal(mid){
   const md=$('#modal');md.innerHTML=`<div class="mbox"><div class="m">${otto('sad')}</div><h2>${mid?'愛心用完了':'沒有愛心了'}</h2><p class="sub">愛心每 30 分鐘恢復 1 顆。也可以去練習區做錯題複習補回愛心，或用寶石補滿。</p>
-  <div class="acts"><button class="btn b" data-a="mbuy" ${P.gems<100?'disabled':''}>${I.gem} 100 補滿愛心</button><button class="btn" data-a="mprac">去錯題複習</button><button class="btn g" data-a="mclose">稍後再說</button></div></div>`;md.classList.add('show')}
+  <div class="acts">${pend?'<button class="btn o" data-a="hsoft">不扣愛心模式開始（XP 減半）</button>':''}<button class="btn b" data-a="mbuy" ${P.gems<100?'disabled':''}>${I.gem} 100 補滿愛心</button><button class="btn" data-a="mprac">去錯題複習</button><button class="btn g" data-a="mclose">稍後再說</button></div></div>`;md.classList.add('show')}
 
 /* ================= 互動 ================= */
 document.addEventListener('click',e=>{
@@ -796,14 +844,20 @@ document.addEventListener('click',e=>{
   case 'tab':view=d.v;openNode=null;render();scrollTo(0,0);break;
   case 'node':{const u=UNITS.find(x=>x.id===d.u),k=u.id+u.lessons[+d.i].id;openNode=openNode===k?null:k;render();break}
   case 'start':openNode=null;startLesson(d.u,+d.i);break;
-  case 'resume':if(P.hearts<=0&&!P.L.prac){heartModal();break}L=P.L;if(L.quiz&&Date.now()>=L.tEnd){openL();finishQuiz(true);break}openL();break;
+  case 'resume':L=P.L;if(P.hearts<=0&&!L.prac&&!L.soft&&!L.quiz){openL();outModal();break}if(L.quiz&&Date.now()>=L.tEnd){openL();finishQuiz(true);break}openL();break;
   case 'dropL':P.L=null;save();render();break;
   case 'lrok':P.lr=null;save();render();break;
   case 'prac':startPractice(d.k);break;
-  case 'checkin':{if(checkedToday()||P.day.xp<P.goal)break;P.checks.push(today());const nw=newMilestones();save();render();sfx('win');toast(`打卡成功！累計 ${P.checks.length} 天`);if(nw.length)msModal(nw);break}
+  case 'checkin':{if(checkedToday()){toast('今天已經打過卡了，明天見！');break}if(P.day.xp<P.goal){ckModal();break}P.checks.push(today());const nw=newMilestones();save();render();sfx('win');toast(`打卡成功！累計 ${P.checks.length} 天`);if(nw.length)msModal(nw);break}
   case 'cal':calOff=Math.min(0,calOff+ +d.v);render();break;
   case 'quiz':startQuiz(+d.d);break;
   case 'mquiz':$('#modal').classList.remove('show');startQuiz(+d.d);break;
+  case 'ckgo':$('#modal').classList.remove('show');view='learn';openNode=null;render();scrollTo(0,0);break;
+  case 'ckgoal':$('#modal').classList.remove('show');view='me';render();scrollTo(0,0);break;
+  case 'copycode':{const t=$('#mycode');t.select();const ok=()=>toast('成績碼已複製，貼到家族 LINE 群組吧！');try{navigator.clipboard.writeText(t.value).then(ok,()=>{document.execCommand('copy');ok()})}catch(e){try{document.execCommand('copy');ok()}catch(_){toast('請長按上面的成績碼手動複製')}}break}
+  case 'famadd':{const v=$('#famin').value;try{const o=dec(v);if(o.n===P.name){famMsg='!這是你自己的成績碼喔，請貼姊妹傳來的。'}else{P.fam=P.fam||{};const old=P.fam[o.n];if(old&&old.at>o.at)famMsg=`!這組成績碼比目前的舊，沒有更新。`;else{P.fam[o.n]=o;famMsg=`已${old?'更新':'加入'}「${o.n}」的成績：本週 ${o.wk===P.weekKey?o.wx:0} XP`}}}catch(e){famMsg='!看不懂這組成績碼，請確認有完整複製 TQ- 開頭的整串文字。'}save();render();break}
+  case 'famdel':{if(P.fam)delete P.fam[d.n];famMsg='';save();render();break}
+  case 'award':{P.awards=P.awards||{};const a=P.awards[P.weekKey]=P.awards[P.weekKey]||[];if(!a.includes(d.k)){a.push(d.k);P.gems+=+d.g;save();render();sfx('win');toast(`獲得 ${d.g} 顆寶石，繼續加油！`)}break}
   case 'claim':{const q=QUESTS.find(x=>x.k===d.k);P.claimed.push(d.k);P.gems+=q.g;save();render();sfx('win');toast(`獲得 ${q.g} 顆寶石！`);break}
   case 'buy':{const c={heal:100,freeze:150,boost:80}[d.k];if(P.gems<c)break;P.gems-=c;if(d.k==='heal')P.hearts=5;if(d.k==='freeze')P.freezes++;if(d.k==='boost')P.boost=Date.now()+15*60000;save();render();toast({heal:'愛心補滿了！',freeze:'已加入連續天數保護',boost:'雙倍 XP 開始，15 分鐘內衝一波！'}[d.k]);break}
   case 'goal':P.goal=+d.v;save();render();break;
@@ -828,15 +882,19 @@ document.addEventListener('click',e=>{
   case 'unt':if(L.st!=='ask')break;L.ans.splice(+d.n,1);renderL();break;
   case 'mt':{if(L.st!=='ask')break;const q=L.qs[L.i],m=L.m,s=d.s,i=+d.i;m.bad=null;if(s==='e')play([[W[i][0],'f']]);
     if(!m.a||m.a[0]===s){m.a=[s,i];renderL();break}
-    if(m.a[1]===i){m.done.push(i);m.a=null;sfx('ok');if(m.done.length===q.ws.length){L.st='right';L.combo++;P.stats.v[1]+=1;P.stats.v[0]+=1;P.L=L;save()}}else{m.bad=s+i;m.a=null;sfx('no')}
+    if(m.a[1]===i){m.done.push(i);m.a=null;sfx('ok');if(m.done.length===q.ws.length){L.st='right';L.combo++;L.okN=(L.okN||0)+1;P.stats.v[1]+=1;P.stats.v[0]+=1;P.L=L;save()}}else{m.bad=s+i;m.a=null;sfx('no')}
     renderL();break}
   case 'check':check();break;
   case 'skip':if(L.quiz){quizAns(L.qs[L.i],false);break}grade(L.qs[L.i],false);break;
   case 'next':next();break;
   case 'finish':closeL();break;
+  case 'osoft':L.soft=true;$('#modal').classList.remove('show');P.L=L;save();renderL();autoplay();break;
+  case 'ofill':if(P.gems>=100){P.gems-=100;P.hearts=5;$('#modal').classList.remove('show');P.L=L;save();renderL();autoplay()}break;
+  case 'oquit':$('#modal').classList.remove('show');closeL(true);toast('進度已保存，愛心恢復後從首頁按「繼續」');break;
+  case 'hsoft':{$('#modal').classList.remove('show');const pp=pend;pend=null;if(pp)startLesson(pp[0],pp[1],true);break}
   case 'mbuy':if(P.gems>=100){P.gems-=100;P.hearts=5;save()}$('#modal').classList.remove('show');render();break;
   case 'mprac':$('#modal').classList.remove('show');view='practice';render();if(Object.keys(P.mist).length)startPractice('mist');break;
-  case 'mclose':$('#modal').classList.remove('show');render();break;}
+  case 'mclose':pend=null;$('#modal').classList.remove('show');render();break;}
 });
 document.addEventListener('change',e=>{const t=e.target;if(!P)return;if(t.dataset.a==='gslow'&&L){L.gslow=t.checked;return}if(t.dataset.a==='ptime'){P.plan.time=t.value;save();render();toast(t.value?`已設定每天 ${t.value} 學習`:'已取消學習時間');return}if(t.dataset.a==='pexam'){P.plan.exam=t.value;save();render();return}if(t.dataset.a==='vsel'){P[t.dataset.k]=t.value;save();play([[t.dataset.k==='vm'?'Sure, I will send you the report by Friday.':'Could you tell me where the conference room is?',t.dataset.k==='vm'?'m':'f']])}if(t.dataset.a==='vmix'){P.vmix=t.checked;save();render()}});
 document.addEventListener('keydown',e=>{
