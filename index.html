@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>多益大冒險</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Duolingo 風格的多益學習遊戲：每天幾分鐘，跟麻糬水獺 Otto 一起從 400 衝到 500 以上。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="多益大冒險">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 明亮、活潑、鼓勵，像每天會想打開的小遊戲
+   IDEA: 一條往下延伸的學習路徑，吉祥物水獺 Otto 陪你練到多益 500
+   PICTURE: 立體圓形關卡按鈕排成彎曲路徑，Otto 站在目前關卡旁
+   COLOUR and TYPE: 天空藍主色、清草綠表示答對與進度、橘色點綴、黃色 XP、紅色愛心、紫色寶石；Nunito 與 Noto Sans TC 粗體
+   LAYOUT: 大螢幕左側導覽＋中間內容＋右側狀態欄；手機上方狀態列＋下方導覽 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131f24);--card:light-dark(#ffffff,#1b2b33);--soft:light-dark(#f4f7f9,#20323b);--ink:light-dark(#3c3c3c,#f1f7fb);--mute:light-dark(#777f86,#9fb3bf);--line:light-dark(#e5e8eb,#2e4450);
+--teal:#29b6f6;--teal2:#1590cf;--orange:#ff9b2f;--orange2:#e07b0c;--gold:#ffc233;--heart:#ff5a5f;--gem:#6c7bff;--blue:#2fa8f0;--blue2:#1688c9;--okbg:light-dark(#e3f8d6,#1f3a17);--grass:#6cc63f;--grass2:#4fa526;--nobg:light-dark(#ffe3e3,#3b1f24);--no:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.5 "Nunito","Noto Sans TC",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:900;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:16px;background:var(--teal);color:#fff;font-weight:900;font-size:16px;letter-spacing:.3px;box-shadow:0 4px 0 var(--teal2);transition:transform .05s}
+.btn:active{transform:translateY(4px);box-shadow:none}.btn.o{background:var(--orange);box-shadow:0 4px 0 var(--orange2)}.btn.b{background:var(--blue);box-shadow:0 4px 0 var(--blue2)}.btn.r{background:var(--no);box-shadow:0 4px 0 #b8343a}
+.btn.g{background:var(--card);color:var(--teal);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}.btn[disabled]{background:var(--line);color:var(--mute);box-shadow:none;cursor:not-allowed}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.sub{color:var(--mute);font-weight:700;margin:4px 0 0}
+.ico{width:1.3em;height:1.3em;vertical-align:-.28em;flex:none}
+.ot{width:100%;height:auto;display:block}.row .ri span svg{width:26px;height:26px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:220px minmax(0,1fr) 330px;min-height:100vh;max-width:1260px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;padding:22px 14px;border-right:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;white-space:nowrap;font-weight:900;color:var(--teal);padding:0 10px 14px}.logo svg{width:44px;height:44px}
+.nav button{display:flex;align-items:center;gap:14px;width:100%;padding:10px 14px;min-height:50px;border-radius:14px;font-weight:900;font-size:15px;color:var(--mute);border:2px solid transparent;text-align:left}
+.nav button svg{width:30px;height:30px}.nav button[aria-current=true]{color:var(--blue);background:light-dark(#ddf4ff,#1a3a4d);border-color:light-dark(#84d8ff,#2b6a8c)}
+.main{padding:22px clamp(14px,3vw,40px) 120px;max-width:640px;width:100%;margin:0 auto}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.stats{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stat{display:flex;align-items:center;gap:5px;font-weight:900;font-size:17px;padding:6px 8px;border-radius:12px;min-height:44px}
+.stat:hover{background:var(--soft)}.stat.st{color:var(--orange)}.stat.gm{color:var(--gem)}.stat.hp{color:var(--heart)}
+.who{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:12px;min-height:44px}.who:hover{background:var(--soft)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;flex:none}
+.mtop{display:none}
+@media(max-width:1100px){.app{grid-template-columns:88px minmax(0,1fr)}.rail{display:none}.side .t,.logo b{display:none}.nav button{justify-content:center;padding:10px}.logo{justify-content:center;padding:0 0 14px}.mtop{display:flex}}
+@media(max-width:700px){.app{display:block}.side{position:fixed;inset:auto 0 0 0;height:auto;z-index:20;flex-direction:row;border-right:0;border-top:2px solid var(--line);background:var(--bg);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.side .logo{display:none}.nav{display:flex;width:100%;justify-content:space-around}.nav button{width:auto;min-width:56px;padding:8px}.main{padding-top:10px}}
+.mtop{position:sticky;top:0;z-index:15;background:var(--bg);padding:8px 0 10px;margin-bottom:6px;border-bottom:2px solid var(--line);justify-content:space-between;align-items:center}
+</style>
+<div class="app">
+  <aside class="side"><div class="logo" id="logo"></div><nav class="nav" id="nav"></nav></aside>
+  <main class="main" id="main"></main>
+  <aside class="rail" id="rail"></aside>
+</div>
+
+<style>
+.score{border-radius:20px;padding:18px;background:linear-gradient(135deg,#29b6f6,#6cc63f);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.score .n{font-size:46px;font-weight:900;line-height:1}.score .n small{font-size:18px;opacity:.85}.score p{margin:4px 0 0;opacity:.92;font-size:14px}
+.sbar{height:12px;background:rgb(255 255 255/.3);border-radius:9px;margin-top:10px;overflow:hidden;position:relative}.sbar i{display:block;height:100%;background:#ffc233;border-radius:9px}
+.split{display:flex;gap:14px;margin-top:8px;font-size:14px}.split b{font-size:18px}
+.unit{margin:22px 0 6px;border-radius:18px;padding:16px 18px;color:#fff;background:var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.unit h2{font-size:20px}.unit p{margin:2px 0 0;opacity:.95;font-size:15px}
+.path{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:64px 0 10px}
+.nodew{position:relative;transform:translateX(var(--x))}.nodew:has(.pop){z-index:10}
+.node{width:78px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 7px 0 color-mix(in srgb,var(--c) 68%,#000);position:relative}
+.node svg{width:38px;height:38px}.node.lock{background:var(--line);box-shadow:0 7px 0 light-dark(#cfd4d8,#24363f)}.node.lock svg{opacity:.5}
+.node.done{background:var(--gold);box-shadow:0 7px 0 #d99c0b}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 68%,#000)}
+.ring{position:absolute;inset:-10px;border-radius:50%;border:6px solid light-dark(#e5e8eb,#2e4450);pointer-events:none}
+.ring.on{border-color:var(--c)}
+.go{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--card);border:2px solid var(--line);color:var(--c);font-weight:900;padding:6px 12px;border-radius:12px;white-space:nowrap;animation:hop 1.4s ease-in-out infinite}
+.go::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line)}
+@keyframes hop{50%{transform:translateX(-50%) translateY(-5px)}}
+.crown{position:absolute;right:-6px;bottom:-8px;background:var(--card);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--line);font-size:12px;font-weight:900;color:#d99c0b}
+.mascot-side{position:absolute;width:110px;top:50%}.mascot-side svg{width:100%;height:auto}
+.pop{position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);width:min(300px,86vw);z-index:5;border-radius:18px;padding:16px;background:var(--c);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 68%,#000)}
+.pop h3{font-size:18px}.pop p{margin:4px 0 12px;font-size:14px;opacity:.95}.pop .btn{width:100%;background:#fff;color:var(--c);box-shadow:0 4px 0 rgb(0 0 0/.18)}
+.resume{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-color:var(--orange);background:light-dark(#fff4e6,#33281a);margin-bottom:14px}
+.soon{opacity:.75}
+</style>
+
+<style>
+.lesson{position:fixed;inset:0;background:var(--bg);z-index:40;display:flex;flex-direction:column}
+.lhead{display:flex;align-items:center;gap:14px;padding:16px clamp(14px,4vw,40px) 8px;max-width:1000px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;display:grid;place-items:center;color:var(--mute);border-radius:12px}.x svg{width:26px;height:26px}
+.pbar{flex:1;height:16px;background:var(--line);border-radius:10px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--grass);border-radius:10px;transition:width .35s;position:relative}
+.pbar i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:3px;background:rgb(255 255 255/.35)}
+.combo{color:var(--orange);font-weight:900;font-size:14px;min-width:0;white-space:nowrap}
+.lbody{flex:1;overflow-y:auto;padding:14px clamp(14px,4vw,40px) 24px}
+.lin{max-width:620px;margin:0 auto}
+.qh{font-size:clamp(20px,3.4vw,26px);margin:8px 0 18px}
+.tag{display:inline-flex;align-items:center;gap:6px;color:var(--gem);font-weight:900;font-size:13px;text-transform:none;margin-bottom:4px}
+.lfoot{border-top:2px solid var(--line);padding:16px clamp(14px,4vw,40px) calc(16px + env(safe-area-inset-bottom))}
+.lfoot .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.lfoot .btn{min-width:150px}.lfoot.ok{background:var(--okbg);border-color:transparent}.lfoot.no{background:var(--nobg);border-color:transparent}
+.fbt{display:flex;align-items:center;gap:12px;flex:1 1 260px}.fbt .ic{width:54px;height:54px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}.fbt .ic svg{width:34px;height:34px}
+.fbt h3{font-size:22px}.lfoot.ok h3{color:var(--grass2)}.lfoot.no h3{color:var(--no)}.fbt p{margin:2px 0 0;font-size:15px}.lfoot.no .fbt p{color:var(--no)}
+.lfoot.ok .btn{background:var(--grass);box-shadow:0 4px 0 var(--grass2)}.lfoot.no .btn{background:var(--no);box-shadow:0 4px 0 #b8343a}
+.say{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.spk{width:60px;height:60px;border-radius:16px;background:var(--blue);box-shadow:0 4px 0 var(--blue2);display:grid;place-items:center;flex:none}.spk svg{width:32px;height:32px}
+.spk.sm{width:44px;height:44px;border-radius:12px}.spk.sm svg{width:24px;height:24px}.spk.big{width:110px;height:110px;border-radius:26px}.spk.big svg{width:56px;height:56px}
+.spk.slow{background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.word{font-size:clamp(30px,6vw,42px);font-weight:900}.pos{color:var(--mute);font-size:16px;margin-left:6px}
+.opts{display:grid;gap:12px;margin-top:22px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;min-height:60px;border-radius:16px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--card);font-size:17px}
+.opt .k{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--mute);flex:none}
+.opt.sel{border-color:var(--blue);background:light-dark(#ddf4ff,#1a3a4d);box-shadow:0 4px 0 var(--blue)}.opt.sel .k{border-color:var(--blue);color:var(--blue)}
+.opt.right{border-color:var(--grass);background:var(--okbg);box-shadow:0 4px 0 var(--grass)}.opt.wrong{border-color:var(--no);background:var(--nobg);box-shadow:0 4px 0 var(--no)}
+.opt.au{justify-content:space-between}.opt .pl{width:38px;height:38px;border-radius:10px;background:var(--blue);display:grid;place-items:center}.opt .pl svg{width:22px;height:22px}
+.trans{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--soft);font-weight:700;font-size:15px}.trans b{color:var(--grass2)}
+.sent{font-size:clamp(19px,3.2vw,23px);font-weight:800;line-height:1.6;background:var(--soft);padding:16px 18px;border-radius:16px}.blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--mute);text-align:center;color:var(--blue)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.mgrid .opt{justify-content:center;text-align:center;min-height:58px}
+.opt.gone{opacity:.35;box-shadow:none;pointer-events:none}.opt.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.zh{font-size:20px;font-weight:900;background:var(--soft);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}.zh svg{width:64px;height:64px;flex:none}
+.bank,.ansline{display:flex;flex-wrap:wrap;gap:10px;min-height:64px;align-content:flex-start;padding:10px 0}
+.ansline{border-bottom:2px solid var(--line);margin-top:14px}
+.tile{padding:10px 14px;border-radius:14px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:var(--card);font-size:17px;min-height:48px}
+.tile.used{background:var(--line);color:transparent;box-shadow:none}
+.scene{width:100%;max-width:440px;border-radius:18px;overflow:hidden;border:2px solid var(--line);display:block;margin:0 auto}
+.convo{display:flex;align-items:center;gap:14px;background:var(--soft);padding:14px;border-radius:16px}.convo .ppl{display:flex}.convo .ppl span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;margin-right:-8px;border:3px solid var(--soft)}
+.lineq{font-size:19px;font-weight:900;margin-top:18px}
+.done{text-align:center;max-width:480px;margin:0 auto;padding-top:10px}.done .m{width:170px;margin:0 auto}.done h2{font-size:30px;color:var(--orange);margin-top:6px}
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.tl{border-radius:16px;border:2px solid var(--c);overflow:hidden}.tl b{display:block;background:var(--c);color:#fff;font-size:13px;padding:4px}.tl span{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;font-size:22px;font-weight:900;color:var(--c)}
+@media(max-width:520px){.mgrid{gap:8px}.mgrid .opt{font-size:15px;padding:10px}}
+</style>
+
+<style>
+.ph{display:flex;align-items:center;gap:14px;margin-bottom:16px}.ph svg.big{width:70px;height:70px;flex:none}.ph h2{font-size:26px}
+.list{display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:var(--card)}
+.row .ri{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--soft)}.row .ri svg{width:34px;height:34px}
+.row .rt{flex:1}.row h3{font-size:17px}.row p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.qbar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px;position:relative}.qbar i{display:block;height:100%;background:var(--gold);border-radius:9px}.qbar s{position:absolute;inset:0;text-decoration:none;display:grid;place-items:center;font-size:11px;font-weight:900;color:light-dark(#6b5200,#fff)}
+.league{display:grid;gap:4px}.lr{display:grid;grid-template-columns:34px 40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:14px}
+.lr.me{background:light-dark(#ddf4ff,#1a3a4d)}.lr .rk{font-weight:900;color:var(--mute);text-align:center}.lr.top .rk{color:var(--grass2)}.lr .nm{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lr .nm small{color:var(--gem);margin-left:6px}
+.zone{font-size:13px;font-weight:900;padding:6px 10px;text-align:center;border-radius:10px}.zone.up{color:var(--grass2);background:var(--okbg)}.zone.down{color:var(--no);background:var(--nobg)}
+.tiers{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.tiers span{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;opacity:.35}.tiers span.on{opacity:1;transform:scale(1.12)}
+.shop .row .btn{min-width:110px}
+.goal{display:grid;gap:10px;margin-top:12px}.goal button{display:flex;justify-content:space-between;padding:14px 16px;border-radius:16px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--card);min-height:56px}
+.goal button.on{border-color:var(--blue);background:light-dark(#ddf4ff,#1a3a4d);box-shadow:0 4px 0 var(--blue)}
+.inp{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--soft);padding:0 14px;font-size:17px;font-weight:800}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:8px 14px;border-radius:12px;border:2px solid var(--line);min-height:44px;font-weight:900}.pill.on{border-color:var(--grass);color:var(--grass2);background:var(--okbg)}
+.bars{display:grid;gap:10px;margin-top:10px}.bars div{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}.bars i{display:block;height:12px;border-radius:8px;background:var(--line);overflow:hidden}.bars i b{display:block;height:100%;background:var(--grass)}
+.ring2{width:64px;height:64px;flex:none}
+.toggle2{display:flex;gap:12px;align-items:flex-start;margin:12px 0;cursor:pointer;min-height:44px}.toggle2 input{width:24px;height:24px;margin-top:2px;accent-color:var(--teal);flex:none}
+.vrow{margin-top:12px}.vrow label{font-size:14px;color:var(--mute)}.vsel{display:flex;gap:10px;align-items:center;margin-top:6px}.vsel select{flex:1;font-size:16px}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-120px);background:#3c3c3c;color:#fff;padding:12px 18px;border-radius:14px;font-weight:900;z-index:60;transition:transform .3s;max-width:92vw;text-align:center}#toast.show{transform:translate(-50%,0)}
+#modal{position:fixed;inset:0;background:rgb(0 0 0/.5);z-index:55;display:none;place-items:center;padding:16px}#modal.show{display:grid}
+.mbox{background:var(--card);border-radius:22px;padding:22px;max-width:420px;width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;text-align:center}.mbox h2{font-size:24px;margin:8px 0}.mbox .m{width:130px;margin:0 auto}.mbox .acts{display:grid;gap:10px;margin-top:16px}
+</style>
+<style>
+/* 冒險地圖風格覆寫：明亮、輕鬆、留白多 */
+:root{--ol:light-dark(#7a5a3a,#0a1016);--paper:light-dark(#ffffff,#172632);--sea:light-dark(#ffffff,#0f2a3c);--land:light-dark(#eef8e4,#2f6a3a);--land2:light-dark(#dcefc8,#2a5f34);--bg:light-dark(#ffffff,#14222c);--card:light-dark(#ffffff,#1c2b36);--soft:light-dark(#f2f8fc,#223441);--line:light-dark(#e1ecf3,#33485a);--ink:light-dark(#3a3f45,#f1f5f8);--mute:light-dark(#7d8a96,#a9b8c4);--sh:0 4px 14px rgb(41 120 170/.12)}
+body{background:var(--sea)}
+#bgmap{position:fixed;inset:0;z-index:-1;pointer-events:none}#bgmap svg{width:100%;height:100%;display:block}
+.side,.rail{background:color-mix(in srgb,var(--paper) 88%,transparent)}.side{border-right:2px solid var(--line)}
+.logo{gap:10px}.logo svg{width:52px;height:52px}.lg{font-size:24px;line-height:1.05;color:#ff8a1f;font-weight:900;text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff,0 4px rgb(255 138 31/.35)}
+.card,.row{border:0;box-shadow:var(--sh);background:var(--card)}
+.opt,.tile,.goal button,.pill{border-color:var(--line)}
+.score{border:0;box-shadow:var(--sh);background:linear-gradient(135deg,#4cc3f7,#8fd65a)}
+.unit{border:0;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 75%,#000 10%);position:relative;overflow:hidden;padding-right:104px}
+.ustamp{position:absolute;right:14px;top:50%;width:78px;height:78px;margin-top:-39px;border-radius:50%;border:3px solid rgb(255 255 255/.8);outline:2px dashed rgb(255 255 255/.55);outline-offset:-9px;display:grid;place-items:center;font-size:12px;font-weight:900;transform:rotate(-14deg);color:#fff}
+.path{padding-top:66px;gap:28px}.route{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}.nodew{z-index:1}
+.node{width:78px;height:78px;border:4px solid #fff}.node::before{content:"";position:absolute;inset:5px;border-radius:50%;border:2px dashed rgb(255 255 255/.75)}
+.node.lock{background:light-dark(#e9eef2,#3a4a56)}.node.lock::before{border-color:light-dark(#cfd8df,#4b5d6a)}
+.node.done{background:#ffd23f;box-shadow:0 7px 0 #e0a90c}
+.ring{display:none}.crown{border:2px solid #fff;background:#ff8a1f;color:#fff}
+.go{border:0;background:#ff8a1f;color:#fff;box-shadow:0 3px 0 #e07208}.go::after{border-top-color:#ff8a1f}
+.mtop{background:color-mix(in srgb,var(--paper) 90%,transparent);border-bottom:0;border-radius:0 0 16px 16px;padding-inline:8px;box-shadow:var(--sh)}
+.ph h2{font-size:28px;color:#ff8a1f}
+.main>p.sub{background:color-mix(in srgb,var(--paper) 80%,transparent);display:inline-block;padding:2px 10px;border-radius:10px}
+.league,.tiers{background:color-mix(in srgb,var(--paper) 88%,transparent);border-radius:18px;padding:8px}
+.lesson{background:var(--bg)}.pbar{height:18px}
+.done h2{font-size:32px;color:#ff8a1f}
+.nav button[aria-current=true]{background:light-dark(#e3f5fe,#1a3a4d);border-color:light-dark(#9fdcfb,#2b6a8c);color:#1590cf}
+@media(max-width:700px){.side{background:var(--paper);border-top:2px solid var(--line)}.unit{padding-right:18px}.ustamp{display:none}}
+.nop .side,.nop .rail{visibility:hidden}
+.guide{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.guide .btn{min-height:44px;padding:0 16px}.guide .btn svg{width:22px;height:22px}
+.exs{display:flex;gap:10px;align-items:flex-start;text-align:left;margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--soft);width:100%}.exs .pl{width:30px;height:30px;border-radius:9px;background:#29b6f6;display:grid;place-items:center;flex:none}.exs .pl svg{width:18px;height:18px}
+.exs b{display:block;font-size:15px;font-weight:800;color:var(--ink)}.exs u{text-decoration:none;color:#1590cf;background:#e3f5fe;border-radius:4px;padding:0 3px}.exs small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.iw{transition:box-shadow .2s,transform .2s}.iw.on{box-shadow:0 0 0 3px #29b6f6,var(--sh);transform:scale(1.01)}
+.checkin{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.ckl{flex:1 1 240px}.big3{font-size:22px;font-weight:900}
+.stampbtn{width:112px;height:112px;border-radius:50%;border:5px solid #ff8a1f;color:#ff8a1f;display:grid;place-items:center;font-size:24px;font-weight:900;background:#fff;box-shadow:0 5px 0 #e07208;transform:rotate(-8deg);flex:none;outline:2px dashed #ffc58f;outline-offset:-14px}
+.stampbtn[disabled]{border-color:#d6dee5;color:#b3bec7;box-shadow:0 5px 0 #d6dee5;outline-color:#e6ecf0;cursor:not-allowed}
+.stampbtn.on{background:#ff8a1f;color:#fff;border-color:#ff8a1f;box-shadow:0 5px 0 #e07208;outline-color:#ffc58f;opacity:1}.stampbtn.on svg{width:34px;height:34px}.stampbtn.on span{font-size:15px;margin-top:-30px}
+.stampbtn:not([disabled]):not(.on){animation:hop2 1.2s ease-in-out infinite}@keyframes hop2{50%{transform:rotate(-8deg) scale(1.06)}}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:10px}.calh h3{text-align:center}.calh small{display:block;color:var(--mute);font-size:13px}.calh .btn{min-height:42px;min-width:44px;padding:0 12px;font-size:22px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}.cal em{font-style:normal;color:var(--mute);font-size:13px}
+.cd{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;position:relative;font-size:14px;background:var(--soft)}.cd b{font-weight:800}
+.cd.pr{background:#e3f5fe;color:#1590cf}.cd.ck{background:#ff8a1f;color:#fff}.cd.ck b{position:absolute;top:3px;left:6px;font-size:11px}.cd.ck i svg{width:22px;height:22px}.cd.td{outline:3px solid #29b6f6;outline-offset:-3px}
+.legend{display:flex;gap:16px;margin-top:10px;font-size:13px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}.lg1{background:#ff8a1f}.lg2{background:#e3f5fe;border:1px solid #9fdcfb}
+.msl{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;margin-top:12px}.ms{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:12px 8px;border-radius:16px;background:var(--soft)}.ms.got{background:#fff7ec}.ms b{font-size:15px}.ms small{font-size:12px;color:var(--mute)}.ms .btn{min-height:38px;padding:0 10px;font-size:13px;margin-top:6px;width:100%}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 8px}.plan label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+.timer{font-weight:900;color:#1590cf;background:#e3f5fe;padding:4px 10px;border-radius:10px;font-variant-numeric:tabular-nums}
+.rv{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.rv:last-child{border-bottom:0}.rv small{color:#ff8a1f;font-weight:900}
+.ot{transform-origin:50% 95%}.mascot-side .ot,.done .m .ot,.mbox .m .ot,.ph .ot{animation:mochi 2.6s ease-in-out infinite}@keyframes mochi{0%,100%{transform:scale(1,1)}45%{transform:scale(1.05,.94)}60%{transform:scale(.97,1.04)}}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+</style>
+<div id="toast" role="status"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="lesson"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================= 題庫：第 1 單元 辦公室日常 ================= */
+const W=[
+['colleague','n.','同事','My colleague will cover my shift tomorrow.','我同事明天會幫我代班。'],
+['supervisor','n.','主管','Please ask your supervisor to sign the form.','請你的主管在表格上簽名。'],
+['department','n.','部門','She works in the accounting department.','她在會計部門工作。'],
+['photocopier','n.','影印機','The photocopier on the third floor is out of order.','三樓的影印機故障了。'],
+['supplies','n.','用品','We are running low on office supplies.','我們的辦公用品快用完了。'],
+['cabinet','n.','櫃子','The files are in the cabinet next to the window.','文件在窗戶旁的櫃子裡。'],
+['deadline','n.','截止期限','The deadline for the report is Friday.','報告的截止期限是星期五。'],
+['schedule','n./v.','行程；安排','The meeting is on my schedule for Monday.','這場會議在我星期一的行程上。'],
+['extension','n.','分機','You can reach me at extension 204.','你可以打分機 204 找我。'],
+['assist','v.','協助','Could you assist me with this project?','你可以協助我做這個專案嗎？'],
+['reception','n.','接待處','Please leave the package at reception.','請把包裹留在接待處。'],
+['memo','n.','備忘錄','Did you read the memo about the new policy?','你看了關於新政策的備忘錄嗎？'],
+['assignment','n.','任務','I finished the assignment ahead of schedule.','我提前完成了這項任務。'],
+['submit','v.','提交','Please submit your expense report by Monday.','請在星期一前提交你的費用報告。'],
+['review','v./n.','審查','The manager will review the proposal this afternoon.','經理今天下午會審查提案。'],
+['approve','v.','批准','Did the director approve the budget?','總監批准預算了嗎？'],
+['revise','v.','修改','We need to revise the contract before we sign it.','簽約前我們需要修改合約。'],
+['attach','v.','附加','Please attach your resume to the e-mail.','請把你的履歷附在電子郵件裡。'],
+['confirm','v.','確認','Could you confirm the date of the meeting?','你可以確認會議日期嗎？'],
+['update','n./v.','最新消息；更新','I will send you an update on the project.','我會寄給你專案的最新進度。'],
+['responsible','adj.','負責的','Who is responsible for ordering supplies?','誰負責訂購用品？'],
+['complete','v.','完成','We will complete the renovation next month.','我們將在下個月完成整修。'],
+['urgent','adj.','緊急的','This is an urgent matter, so please reply soon.','這件事很緊急，請盡快回覆。'],
+['postpone','v.','延期','We have to postpone the training session.','我們必須把訓練課程延期。'],
+['employee','n.','員工','Every employee must wear an ID badge.','每位員工都必須配戴識別證。'],
+['hire','v.','雇用','The company plans to hire ten new staff members.','公司計劃雇用十名新員工。'],
+['applicant','n.','應徵者','Each applicant will have a short interview.','每位應徵者都會有一場簡短的面試。'],
+['position','n.','職位','She applied for the position of sales manager.','她應徵了業務經理的職位。'],
+['resume','n.','履歷','Please send your resume to the HR department.','請把你的履歷寄到人資部。'],
+['interview','n./v.','面試','The interview will last about thirty minutes.','面試大約會進行三十分鐘。'],
+['qualified','adj.','符合資格的','He is highly qualified for this job.','他非常符合這份工作的資格。'],
+['experience','n.','經驗','The job requires at least two years of experience.','這份工作需要至少兩年經驗。'],
+['promote','v.','升職；推廣','The company decided to promote Ms. Lee to director.','公司決定把李小姐升為總監。'],
+['retire','v.','退休','Mr. Brown will retire at the end of the year.','布朗先生將在年底退休。'],
+['training','n.','訓練','New employees attend a week of training.','新進員工要參加一週的訓練。'],
+['benefits','n.','福利','The company offers excellent health benefits.','公司提供很好的健康福利。'],
+['inquiry','n.','詢問','Thank you for your inquiry about our services.','感謝您詢問我們的服務。'],
+['respond','v.','回覆','Please respond to the client today.','請今天回覆客戶。'],
+['available','adj.','有空的；可取得的','Are you available for a call this afternoon?','你今天下午有空通電話嗎？'],
+['contact','v./n.','聯絡','Feel free to contact me if you have any questions.','有任何問題歡迎和我聯絡。'],
+['notify','v.','通知','We will notify you when your order ships.','你的訂單出貨時我們會通知你。'],
+['announcement','n.','公告','The CEO made an important announcement this morning.','執行長今天早上發布了重要公告。'],
+['agenda','n.','議程','The first item on the agenda is the budget.','議程的第一項是預算。'],
+['reminder','n.','提醒','This is a reminder that the office closes early today.','提醒您，辦公室今天提早關門。'],
+['forward','v.','轉寄','I will forward the message to the sales team.','我會把訊息轉寄給業務團隊。'],
+['directly','adv.','直接地','You can call the manager directly.','你可以直接打電話給經理。'],
+['regarding','prep.','關於','I am writing regarding your recent order.','我寫信是關於您最近的訂單。'],
+['appreciate','v.','感激','We appreciate your patience.','我們感謝您的耐心。']];
+
+/* Part 2 應答：[題目, 正解, 誘答1, 誘答2, 解說] */
+const P2=[
+['Where is the new photocopier?','Next to the reception desk.','Yes, I made ten copies.','It\'s a new model.','Where 問地點，要選有位置的回答。'],
+['When is the report due?','By Friday afternoon.','To the manager.','Yes, it\'s a long report.','When 問時間；Wh 問句不能用 Yes/No 回答。'],
+['Who is responsible for ordering supplies?','Ms. Chen in the admin office.','Some pens and paper.','Yes, I ordered lunch.','Who 問人，答案要有人名或職稱。'],
+['Why was the meeting postponed?','Because the director is sick.','In conference room B.','At two o\'clock.','Why 問原因，常用 Because 或說明理由。'],
+['Would you like me to help with those boxes?','Thanks, that would be great.','They\'re from the warehouse.','I\'d like a box of tea.','提供協助的問句，回答接受或婉拒；小心重複出現的 box。'],
+['How many people applied for the position?','About thirty.','For the sales position.','Yes, I applied online.','How many 問數量。'],
+['Have you sent the invoice to the client?','I\'ll do it right after lunch.','The client is in Tokyo.','No, it\'s not expensive.','間接回答也是正解：還沒寄，但說明什麼時候寄。'],
+['Could you forward me the agenda?','Sure, I\'ll send it now.','Move forward to the next page.','It was a long meeting.','請求的問句，回答答應或拒絕；小心同音字 forward。'],
+['Which printer should I use?','The one by the window.','Print two copies, please.','Yes, it\'s working.','Which 問「哪一個」，答案常用 The one...。'],
+['Isn\'t Mr. Kim joining us for dinner?','No, he has another appointment.','The dinner was delicious.','He joined the company last year.','否定疑問句照一般問句回答；小心 join 的字面陷阱。'],
+['What time does the training session start?','At nine thirty.','In the training room.','It was very useful.','What time 問時間點。'],
+['Do you want to take a break or keep working?','Let\'s finish this section first.','Yes, I do.','It broke yesterday.','選擇疑問句（A or B）不能用 Yes/No 回答。'],
+['The copier is out of paper again.','I\'ll get some from the supply room.','Yes, it\'s a good copy.','Twenty pages.','直述句要選合理的反應，例如提出解決方法。'],
+['Where should I put these files?','On my desk, please.','Yes, they fit.','I filed a complaint.','Where 問地點；小心 file 的字面陷阱。'],
+['How long will the interview take?','About thirty minutes.','It\'s a long road.','With the HR manager.','How long 問多久。'],
+['Who approved the budget?','The finance director did.','About ten thousand dollars.','It was approved yesterday.','Who 問人；小心「什麼時候」的誘答。'],
+['Can I leave a message for Ms. Park?','Of course, let me get a pen.','The message was very clear.','You can park in the back.','請求的問句；小心同音字 Park / park。'],
+['When will the new employees arrive?','Next Monday morning.','Ten new employees.','At the main entrance.','When 問時間；不要被地點或數量吸走。'],
+['Why don\'t we order lunch for the team?','Good idea. I\'ll call the restaurant.','Because I was hungry.','Please fill out the order form.','Why don\'t we... 是提議，不是問原因。'],
+['Is the conference room available this afternoon?','Let me check the schedule.','About twenty chairs.','It was a great conference.','「我查一下」這類間接回答常常是正解。']];
+
+/* Part 5 句子填空：[句子, [選項], 正解索引, 類型, 解說] */
+const P5=[
+['Please ____ the attached form and return it by Friday.',['complete','completion','completely','completed'],0,'詞性','Please 後面接原形動詞。'],
+['The new software will help employees work more ____.',['efficient','efficiency','efficiently','efficiencies'],2,'詞性','修飾動詞 work 要用副詞。'],
+['All staff members are required ____ the safety training.',['attend','to attend','attending','attended'],1,'文法','be required to + 原形動詞。'],
+['Ms. Tanaka has worked at the company ____ 2019.',['since','for','during','at'],0,'介系詞','since + 時間點，常搭配現在完成式。'],
+['The meeting was postponed ____ the manager was out of town.',['because','because of','although','despite'],0,'連接詞','空格後面是完整句子，用連接詞 because；because of 後面接名詞。'],
+['Mr. Lopez is ____ for organizing the annual sales conference.',['responsible','responsibility','responsibly','responsibilities'],0,'詞性','be responsible for 負責。'],
+['If you have any questions, please contact ____ at extension 305.',['I','me','my','mine'],1,'代名詞','動詞 contact 後面接受詞 me。'],
+['The report must be submitted ____ Monday morning.',['by','until','at','in'],0,'介系詞','截止期限用 by；until 表示持續到某時。'],
+['Our team ____ the project ahead of schedule last week.',['finish','finishes','finished','will finish'],2,'時態','last week 是過去時間，用過去式。'],
+['The company offers a ____ salary and excellent benefits.',['compete','competition','competitive','competitively'],2,'詞性','修飾名詞 salary 要用形容詞。'],
+['Applicants should have ____ three years of experience in sales.',['at least','least','less','lesser'],0,'單字','at least 至少。'],
+['Please let me know ____ you will attend the workshop.',['whether','what','which','who'],0,'連接詞','whether 是否；後面接完整句子。'],
+['The office will be closed ____ the holiday.',['during','while','when','since'],0,'介系詞','空格後是名詞 the holiday，用介系詞 during；while 後面接句子。'],
+['Mr. Chen asked his assistant to ____ the hotel reservation.',['confirm','confirmation','confirmed','confirming'],0,'文法','ask someone to + 原形動詞。'],
+['Neither the manager ____ his assistant was at the meeting.',['nor','or','and','but'],0,'連接詞','neither A nor B 兩者都不。'],
+['The new policy will take ____ next month.',['effect','affect','effective','effectively'],0,'單字','take effect 生效；affect 是動詞「影響」。'],
+['We ____ your prompt reply to our inquiry.',['appreciate','appreciation','appreciative','appreciating'],0,'詞性','主詞 We 後面需要動詞。'],
+['This year\'s training session was ____ informative than last year\'s.',['more','most','much','many'],0,'比較級','有 than 就用比較級 more。'],
+['Ms. Kim, ____ joined the company last year, was promoted yesterday.',['who','which','whom','whose'],0,'關係代名詞','先行詞是人，而且空格當主詞，用 who。'],
+['Confidential documents are kept in a ____ cabinet.',['lock','locked','locking','locks'],1,'詞性','「被鎖上的」櫃子，用過去分詞 locked 當形容詞。']];
+
+/* Part 1 照片描述：[場景, [正解, 誘答x3]] */
+const P1=[
+['typing',['A woman is typing on a laptop.','A woman is drinking from a cup.','A woman is talking on the phone.','Some files are on the floor.']],
+['present',['A man is pointing at a chart.','A man is writing a letter.','People are leaving the room.','A chart is being taken down.']],
+['copier',['He\'s using a photocopier.','He\'s fixing a window.','He\'s carrying a box.','He\'s sitting at a desk.']],
+['room',['Some chairs are arranged around a table.','People are having a meeting.','A man is moving a table.','The chairs are stacked in a corner.']],
+['water',['A woman is watering a plant.','A woman is opening a window.','A woman is planting a tree.','Some flowers are being sold.']],
+['boxes',['A man is carrying some boxes.','A man is opening a box.','Some boxes are on a truck.','A man is sweeping the floor.']]];
+
+/* Part 3 簡短對話：{lines:[[說話者,句子]], qs:[[題目,[正解,誘答x3]]]} */
+const P3=[
+{lines:[['W','Hi Tom, the projector in Room 5 isn\'t working. Do you know who can fix it?'],['M','I\'ll call the IT department right away. In the meantime, you can use Room 7.']],
+ qs:[['What problem does the woman mention?',['A projector is not working.','A room is too small.','A meeting was canceled.','A computer is missing.']],['What does the man suggest?',['Using a different room','Buying a new projector','Calling a client','Starting the meeting later']]],zh:'女：Tom，5 號會議室的投影機壞了，你知道誰能修嗎？　男：我馬上打給資訊部。在這之前你可以先用 7 號會議室。'},
+{lines:[['M','Excuse me, I have an interview with Ms. Rivera at ten.'],['W','Welcome. She\'s finishing a phone call. Please have a seat, and I\'ll let her know you\'re here.']],
+ qs:[['Why is the man at the office?',['For a job interview','To deliver a package','To repair a phone','To meet a client']],['What will the woman do next?',['Tell Ms. Rivera that he has arrived','Make a phone call to a client','Give him a tour of the office','Ask him to fill out a form']]],zh:'男：不好意思，我十點和 Rivera 小姐有面試。　女：歡迎。她正在講電話，請先坐一下，我會通知她您到了。'},
+{lines:[['W','Did you finish the sales report? The director needs it by three.'],['M','Almost. I just have to add last month\'s figures. I\'ll send it to you by two.']],
+ qs:[['What are the speakers discussing?',['A sales report','A business trip','A new product','A job opening']],['When will the man send the report?',['By two o\'clock','By three o\'clock','Tomorrow morning','Next month']]],zh:'女：銷售報告完成了嗎？總監三點前要。　男：快好了，只差加上上個月的數字。我兩點前寄給你。'}];
+
+const UNITS=[
+{id:'u1',name:'第 1 站・辦公室城',st:'OFFICE',desc:'同事、任務、人事、溝通，多益最常出現的職場情境',c:'#29b6f6',lessons:[
+ {id:'a',name:'辦公室與設備',type:'vocab',from:0,to:12,icon:'book',desc:'12 個核心單字：同事、主管、影印機…'},
+ {id:'b',name:'工作任務',type:'vocab',from:12,to:24,icon:'book',desc:'12 個核心單字：提交、批准、截止…'},
+ {id:'c',name:'應答問題 Part 2',type:'p2',from:0,to:10,icon:'ear',desc:'聽懂 Who、When、Where 開頭，避開陷阱'},
+ {id:'d',name:'句子填空 Part 5',type:'p5',from:0,to:10,icon:'pen',desc:'詞性、介系詞、時態，閱讀最好拿分'},
+ {id:'e',name:'人事與招募',type:'vocab',from:24,to:36,icon:'book',desc:'12 個核心單字：雇用、應徵者、升職…'},
+ {id:'f',name:'照片描述 Part 1',type:'p1',from:0,to:6,icon:'cam',desc:'看圖聽描述，搭配 Part 2 練習'},
+ {id:'g',name:'溝通與聯絡',type:'vocab',from:36,to:48,icon:'book',desc:'12 個核心單字：回覆、通知、議程…'},
+ {id:'h',name:'句子填空進階',type:'p5',from:10,to:20,icon:'pen',desc:'連接詞、關係代名詞、比較級'},
+ {id:'i',name:'簡短對話 Part 3',type:'p3',from:0,to:3,icon:'chat',desc:'兩人對話，練習抓關鍵字'},
+ {id:'j',name:'單元挑戰',type:'mix',icon:'trophy',desc:'綜合 15 題，雙倍 XP'}]},
+{id:'u2',name:'第 2 站・會議與出差港',st:'MEETING',desc:'會議、簡報、訂機票、飯店，下一版加入',c:'#6cc63f',soon:true,lessons:[{id:'a',name:'會議',icon:'book'},{id:'b',name:'簡報',icon:'ear'},{id:'c',name:'出差',icon:'pen'}]},
+{id:'u3',name:'第 3 站・採購客服島',st:'SERVICE',desc:'訂單、出貨、退換貨、客訴，下一版加入',c:'#6c7bff',soon:true,lessons:[{id:'a',name:'採購',icon:'book'},{id:'b',name:'客服',icon:'chat'}]}];
+
+/* ================= 圖示 ================= */
+const I={
+cal:'<svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="4" fill="#ff8a1f"/><rect x="4" y="6" width="24" height="7" rx="3" fill="#e07208"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#8a4a10"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#8a4a10"/><path d="M10 20l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+flame:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9b2f"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd24a"/></svg>',
+heart:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#ff5a5f"/><path d="M7 8a2 2 0 0 1 2-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg>',
+heartE:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#d6dbe0"/></svg>',
+gem:'<svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#6c7bff"/><path d="M2 9h20M8 3l4 18 4-18" stroke="#a9b3ff" stroke-width="1.3" fill="none"/></svg>',
+bolt:'<svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffc233"/></svg>',
+book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" fill="#fff"/><path d="M8 7h8M8 10h6" stroke="var(--c,#29b6f6)" stroke-width="2" stroke-linecap="round"/></svg>',
+ear:'<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke="#fff" stroke-width="2.6" fill="none"/><rect x="3" y="13" width="5" height="8" rx="2" fill="#fff"/><rect x="16" y="13" width="5" height="8" rx="2" fill="#fff"/></svg>',
+pen:'<svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#fff"/><path d="M14 6l4 4" stroke="var(--c,#29b6f6)" stroke-width="2"/></svg>',
+cam:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="3" fill="#fff"/><path d="M8 6l2-3h4l2 3" fill="#fff"/><circle cx="12" cy="13" r="4" fill="var(--c,#29b6f6)"/></svg>',
+chat:'<svg viewBox="0 0 24 24"><path d="M3 5h12v9H8l-4 3v-3H3z" fill="#fff"/><path d="M17 9h4v8h-1v3l-3-3h-6v-2" fill="#fff" opacity=".75"/></svg>',
+trophy:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#fff"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3" stroke="#fff" stroke-width="2" fill="none"/><path d="M10 13h4v4h3v3H7v-3h3z" fill="#fff"/></svg>',
+lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="#9aa5ae"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#9aa5ae" stroke-width="2.6" fill="none"/></svg>',
+check:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+spk:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+turtle:'<svg viewBox="0 0 24 24"><ellipse cx="11" cy="13" rx="7" ry="5" fill="#29b6f6"/><path d="M6 13h10M9 9l2 4 2-4" stroke="#1590cf" stroke-width="1.4" fill="none"/><circle cx="19.5" cy="12" r="2.3" fill="#8fd8fb"/><path d="M6 17l-1 2M15 17l1 2" stroke="#8fd8fb" stroke-width="2" stroke-linecap="round"/></svg>',
+x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+home:'<svg viewBox="0 0 32 32"><path d="M5 15 16 5l11 10v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#ff9b2f"/><rect x="13" y="19" width="6" height="10" rx="1" fill="#fff3e0"/><path d="M3 16 16 4l13 12" stroke="#e07b0c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+dumbbell:'<svg viewBox="0 0 32 32"><rect x="3" y="11" width="5" height="10" rx="2" fill="#2fa8f0"/><rect x="24" y="11" width="5" height="10" rx="2" fill="#2fa8f0"/><rect x="7" y="8" width="4" height="16" rx="2" fill="#1688c9"/><rect x="21" y="8" width="4" height="16" rx="2" fill="#1688c9"/><rect x="11" y="14" width="10" height="4" fill="#9aa5ae"/></svg>',
+shield:'<svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" fill="#ffc233"/><path d="M16 7l7 3v5c0 5-3 8-7 10z" fill="#ffd970"/><path d="M11 15l4 4 6-7" stroke="#b07d00" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+target:'<svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="22" rx="5" fill="#ff5a5f"/><rect x="5" y="6" width="22" height="7" rx="3" fill="#e5484d"/><path d="M10 19l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+store:'<svg viewBox="0 0 32 32"><path d="M5 12h22l-2 16H7z" fill="#6c7bff"/><path d="M4 8h24l-1 5H5z" fill="#8f9aff"/><path d="M11 12V9a5 5 0 0 1 10 0v3" stroke="#4a57d6" stroke-width="2.4" fill="none"/></svg>',
+chest:'<svg viewBox="0 0 32 32"><rect x="4" y="12" width="24" height="15" rx="3" fill="#c98a3c"/><path d="M4 14a12 8 0 0 1 24 0z" fill="#e0a04e"/><rect x="4" y="16" width="24" height="3" fill="#ffc233"/><rect x="14" y="15" width="4" height="6" rx="1" fill="#ffc233"/></svg>'};
+const GLOBE=`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#ffd23f" stroke="#ff8a1f" stroke-width="3"/><path d="M4 30h52M30 4v52M30 4c-12 8-12 44 0 52M30 4c12 8 12 44 0 52M8 17h44M8 43h44" stroke="#ff8a1f" stroke-width="1.6" fill="none" opacity=".6"/><path d="M14 22c6-3 10 2 8 7s-7 4-9 0zM34 34c5-2 11 1 10 7s-8 6-10 2z" fill="#8fd65a"/></svg>`;
+const TIERS=[['青銅','#cd8a4a'],['白銀','#9aa5ae'],['黃金','#f2b51b'],['藍寶石','#2f7cf0'],['紅寶石','#e5484d'],['翡翠','#14b37d'],['紫水晶','#9b5cf0'],['鑽石','#3ec7e6']];
+const tierIcon=(i,s=40)=>`<svg viewBox="0 0 40 40" width="${s}" height="${s}"><path d="M20 3l14 8v18l-14 8-14-8V11z" fill="${TIERS[i][1]}"/><path d="M20 9l9 5v12l-9 5-9-5V14z" fill="#fff" opacity=".28"/><path d="M14 20l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+
+/* ================= 吉祥物 Otto ================= */
+function otto(mood='happy'){
+  const O='#a07d64',F='#f7e4cf',B='#fffaf3',K='#3d2b22',sw=`stroke="${O}" stroke-width="2.6" stroke-linejoin="round"`;
+  const happy=mood==='happy'||mood==='cheer';
+  const eyes=happy?`<path d="M40 63q5-6 10 0M70 63q5-6 10 0" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`
+   :`<ellipse cx="45" cy="62" rx="4.6" ry="6" fill="${K}"/><ellipse cx="75" cy="62" rx="4.6" ry="6" fill="${K}"/><circle cx="46.6" cy="59.6" r="1.9" fill="#fff"/><circle cx="76.6" cy="59.6" r="1.9" fill="#fff"/><circle cx="43.8" cy="64.6" r=".9" fill="#fff"/><circle cx="73.8" cy="64.6" r=".9" fill="#fff"/>`;
+  const tear=mood==='sad'?`<path d="M84 66q4 6 1 9q-5-1-1-9z" fill="#9ad8f7" stroke="${O}" stroke-width="1.4"/>`:'';
+  const cat=`<path d="M60 72.4V74.6M53.4 74.2q3.3 4 6.6 0q3.3 4 6.6 0" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const mouth=mood==='sad'?`<path d="M60 72.4V74.6M53.4 77.6q3.3-3.6 6.6-3q3.3-.6 6.6 3" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+   :happy?`<path d="M55.6 76.4q4.4 7.6 8.8 0q-2.2 1.4-4.4-.2q-2.2 1.6-4.4.2z" fill="#f27b8e" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/>`+cat:cat;
+  const arms=mood==='cheer'?`<ellipse cx="18" cy="60" rx="7" ry="9" transform="rotate(-25 18 60)" fill="${F}" ${sw}/><ellipse cx="102" cy="60" rx="7" ry="9" transform="rotate(25 102 60)" fill="${F}" ${sw}/>`
+   :`<ellipse cx="22" cy="86" rx="6.5" ry="8.5" transform="rotate(25 22 86)" fill="${F}" ${sw}/><ellipse cx="98" cy="86" rx="6.5" ry="8.5" transform="rotate(-25 98 86)" fill="${F}" ${sw}/>`;
+  return `<svg class="ot" viewBox="0 0 120 124" aria-label="吉祥物 Otto"><ellipse cx="60" cy="118" rx="38" ry="4.5" fill="#000" opacity=".1"/>
+  <path d="M96 100q18 2 16-12q-2-7-8-3q2 8-10 9z" fill="#e9cdb2" ${sw}/>
+  <circle cx="31" cy="38" r="8" fill="${F}" ${sw}/><circle cx="89" cy="38" r="8" fill="${F}" ${sw}/><circle cx="31" cy="38" r="3.4" fill="#f9c6c9"/><circle cx="89" cy="38" r="3.4" fill="#f9c6c9"/>
+  ${mood==='cheer'?arms:''}<path d="M14 94C14 54 34 28 60 28C86 28 106 54 106 94C106 109 90 114 60 114C30 114 14 109 14 94Z" fill="${F}" ${sw}/>
+  <ellipse cx="60" cy="96" rx="25" ry="14" fill="${B}"/><ellipse cx="44" cy="114" rx="9" ry="4.5" fill="${F}" ${sw}/><ellipse cx="76" cy="114" rx="9" ry="4.5" fill="${F}" ${sw}/>${mood!=='cheer'?arms:''}
+  <path d="M80 31q6-7 11-1q-6 4-11 1z" fill="#6cc63f" ${sw}/><path d="M80 31q-3-6 3-9" stroke="${O}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  ${eyes}<ellipse cx="34" cy="73" rx="7.5" ry="4.6" fill="#ffb2c0" opacity=".85"/><ellipse cx="86" cy="73" rx="7.5" ry="4.6" fill="#ffb2c0" opacity=".85"/>
+  <ellipse cx="60" cy="70" rx="3.4" ry="2.4" fill="#7a5340"/>${mouth}${tear}</svg>`;
+}
+/* ================= Part 1 場景圖 ================= */
+const SK='#f2c7a5',HR='#3b2a22';
+const head=(x,y,h,long)=>`<circle cx="${x}" cy="${y}" r="17" fill="${SK}"/><path d="M${x-17} ${y-1}Q${x-17} ${y-20} ${x} ${y-20}Q${x+17} ${y-20} ${x+17} ${y-3}Q${x+9} ${y-12} ${x} ${y-12}Q${x-9} ${y-12} ${x-17} ${y-1}Z" fill="${h}"/>${long?`<path d="M${x-17} ${y-1}Q${x-20} ${y+20} ${x-10} ${y+24}L${x-12} ${y+2}ZM${x+17} ${y-3}Q${x+20} ${y+20} ${x+10} ${y+24}L${x+12} ${y}Z" fill="${h}"/>`:''}`;
+const legs=(x,p)=>`<rect x="${x-13}" y="140" width="11" height="44" rx="5" fill="${p}"/><rect x="${x+2}" y="140" width="11" height="44" rx="5" fill="${p}"/><ellipse cx="${x-8}" cy="185" rx="9" ry="4" fill="#333"/><ellipse cx="${x+8}" cy="185" rx="9" ry="4" fill="#333"/>`;
+const room='<rect width="320" height="200" fill="#e9f4fb"/><rect y="168" width="320" height="32" fill="#d5e1ea"/>';
+const SCN={
+typing:room+'<rect x="232" y="26" width="62" height="54" rx="4" fill="#fff" stroke="#bfd0dd" stroke-width="3"/><path d="M263 26v54M232 53h62" stroke="#bfd0dd" stroke-width="3"/><rect x="134" y="86" width="52" height="56" rx="16" fill="#ff9b2f"/>'+head(160,66,HR,1)+'<rect x="126" y="96" width="68" height="36" rx="4" fill="#8f9baa"/><circle cx="160" cy="114" r="4" fill="#c9d2da"/><circle cx="122" cy="128" r="6" fill="'+SK+'"/><circle cx="198" cy="128" r="6" fill="'+SK+'"/><rect x="66" y="132" width="190" height="11" rx="3" fill="#b9845a"/><rect x="76" y="143" width="9" height="40" fill="#9d6f49"/><rect x="236" y="143" width="9" height="40" fill="#9d6f49"/><rect x="214" y="116" width="14" height="16" rx="3" fill="#fff" stroke="#c9d2da" stroke-width="2"/>',
+present:room+'<rect x="150" y="24" width="150" height="96" rx="5" fill="#fff" stroke="#bfd0dd" stroke-width="3"/><rect x="170" y="80" width="18" height="28" fill="#29b6f6"/><rect x="196" y="64" width="18" height="44" fill="#2fa8f0"/><rect x="222" y="50" width="18" height="58" fill="#ff9b2f"/><rect x="248" y="40" width="18" height="68" fill="#6c7bff"/>'+legs(96,'#33415c')+'<rect x="76" y="86" width="40" height="58" rx="14" fill="#2fa8f0"/>'+head(96,66,HR)+'<path d="M112 96 L168 70" stroke="#2fa8f0" stroke-width="11" stroke-linecap="round"/><circle cx="170" cy="69" r="6" fill="'+SK+'"/><circle cx="130" cy="186" r="17" fill="'+HR+'"/><circle cx="190" cy="190" r="17" fill="#6b4a33"/><circle cx="250" cy="186" r="17" fill="#222"/>',
+copier:room+'<rect x="160" y="78" width="96" height="92" rx="6" fill="#c9d2da"/><rect x="156" y="70" width="104" height="14" rx="4" fill="#e3e8ec"/><rect x="236" y="96" width="14" height="10" rx="2" fill="#29b6f6"/><rect x="170" y="120" width="76" height="8" fill="#fff"/><rect x="170" y="140" width="76" height="22" rx="3" fill="#aeb9c3"/>'+legs(110,'#33415c')+'<rect x="90" y="86" width="40" height="58" rx="14" fill="#6c7bff"/>'+head(110,66,HR)+'<path d="M126 98 L232 101" stroke="#6c7bff" stroke-width="10" stroke-linecap="round"/><circle cx="236" cy="101" r="6" fill="'+SK+'"/>',
+room:room+'<rect x="40" y="24" width="80" height="60" rx="4" fill="#fff" stroke="#bfd0dd" stroke-width="3"/><rect x="200" y="24" width="80" height="60" rx="4" fill="#fff" stroke="#bfd0dd" stroke-width="3"/>'+[90,160,230].map(x=>`<rect x="${x-16}" y="92" width="32" height="34" rx="8" fill="#ff9b2f"/>`).join('')+'<rect x="56" y="118" width="208" height="34" rx="14" fill="#b9845a"/>'+[90,160,230].map(x=>`<rect x="${x-16}" y="150" width="32" height="26" rx="8" fill="#ff9b2f"/>`).join('')+'<rect x="26" y="122" width="26" height="30" rx="8" fill="#ff9b2f"/><rect x="268" y="122" width="26" height="30" rx="8" fill="#ff9b2f"/>',
+water:room+'<rect x="220" y="24" width="70" height="60" rx="4" fill="#fff" stroke="#bfd0dd" stroke-width="3"/><path d="M212 150h44l-6 34h-32z" fill="#e07b0c"/><path d="M234 150q-30-30-14-60q10 30 14 60M234 150q20-36 30-50q2 30-30 50M234 150q-4-40 4-66q12 30-4 66" fill="#14b37d"/>'+legs(110,'#6b4a33')+'<rect x="90" y="86" width="40" height="58" rx="14" fill="#14b37d"/>'+head(110,66,HR,1)+'<path d="M126 100 L158 104" stroke="#14b37d" stroke-width="10" stroke-linecap="round"/><g transform="rotate(24 175 104)"><rect x="160" y="92" width="34" height="26" rx="6" fill="#2fa8f0"/><path d="M194 98l22-8" stroke="#2fa8f0" stroke-width="5"/><path d="M158 98q-8 6 2 12" stroke="#1688c9" stroke-width="4" fill="none"/></g><circle cx="158" cy="105" r="6" fill="'+SK+'"/><path d="M216 104l2 8M222 108l2 8M210 110l2 8" stroke="#2fa8f0" stroke-width="3" stroke-linecap="round"/>',
+boxes:room+'<rect x="250" y="120" width="44" height="48" rx="3" fill="#c98a3c"/><path d="M250 136h44" stroke="#a96d26" stroke-width="2"/>'+legs(150,'#33415c')+'<rect x="130" y="86" width="40" height="58" rx="14" fill="#e5484d"/>'+head(150,66,HR)+'<rect x="122" y="96" width="56" height="34" rx="3" fill="#d79a4c"/><rect x="126" y="126" width="50" height="30" rx="3" fill="#c98a3c"/><path d="M150 96v34M151 126v30" stroke="#a96d26" stroke-width="2"/><circle cx="122" cy="128" r="6" fill="'+SK+'"/><circle cx="178" cy="128" r="6" fill="'+SK+'"/>'};
+const scene=k=>`<svg class="scene" viewBox="0 0 320 200" role="img" aria-label="照片題情境圖">${SCN[k]}</svg>`;
+
+/* ================= 存檔 ================= */
+const KEY='toeic-quest-v1';
+const today=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDay=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return today(new Date(y,m-1,d+n))};
+const weekKey=(d=new Date())=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return today(x)};
+const COLORS=['#29b6f6','#ff9b2f','#6c7bff','#e5484d'];
+const newP=(name,goal)=>({name,color:COLORS[0],goal,xp:0,weekXp:0,weekKey:weekKey(),league:0,gems:200,hearts:5,heartTs:Date.now(),freezes:0,boost:0,streak:0,lastDay:'',dayKey:today(),day:{xp:0,lessons:0,listen:0,grammar:0,perfect:0,combo:0,review:0},claimed:[],done:{},stats:{p1:[0,0],p2:[0,0],p3:[0,0],p5:[0,0],v:[0,0]},mist:{},L:null,sound:true,lr:null,best:0});
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){DB=null}
+if(!DB||!Array.isArray(DB.ps))DB={ps:[],cur:0};
+let P=DB.ps[DB.cur]||null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+
+/* 每日、每週、愛心換算 */
+const HEART_MS=30*60*1000;
+function tick(){
+  if(!P)return;const t=today();P.hist=P.hist||{};P.checks=P.checks||[];P.plan=P.plan||{time:'',exam:''};P.ms=P.ms||{};
+  if(P.hearts<5){const n=Math.floor((Date.now()-P.heartTs)/HEART_MS);if(n>0){P.hearts=Math.min(5,P.hearts+n);P.heartTs+=n*HEART_MS}}else P.heartTs=Date.now();
+  if(P.dayKey!==t){P.dayKey=t;P.day={xp:0,lessons:0,listen:0,grammar:0,perfect:0,combo:0,review:0};P.claimed=[]}
+  if(P.lastDay&&P.lastDay<addDay(t,-1)){
+    if(P.freezes>0&&P.lastDay===addDay(t,-2)){P.freezes--;P.lastDay=addDay(t,-1);setTimeout(()=>toast('連續天數保護已啟用，你的連續紀錄保住了！'),600)}else P.streak=0}
+  const wk=weekKey();if(P.weekKey!==wk){const old=P.weekKey,lg=P.league,rows=leagueRows(old,lg,P.weekXp,1),rk=rows.findIndex(r=>r.me)+1;
+    let msg='',g=0;if(P.weekXp>0&&rk<=3&&lg<TIERS.length-1){P.league++;g=[60,40,30][rk-1];msg=`上週排名第 ${rk}，晉級到${TIERS[P.league][0]}聯盟！`}else if(rk>rows.length-3&&lg>0&&P.weekXp<rows[rows.length-4].xp){P.league--;msg=`上週排名第 ${rk}，降到${TIERS[P.league][0]}聯盟，這週加油！`}else msg=`上週排名第 ${rk}，留在${TIERS[P.league][0]}聯盟。`;
+    P.gems+=g;P.lr={msg,g};P.weekXp=0;P.weekKey=wk}
+  save();
+}
+
+/* 聯盟：虛擬對手＋同一台裝置上的家人 */
+const NAMES=['Kevin','美玲','Jason','小安','Amy','志豪','Grace','阿哲','Vivian','Eric','佩君','Leo','Iris','宗翰','Mia','Tony','怡婷','Ryan','Cindy','俊宏'];
+function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function leagueRows(wk,lg,myXp,frac){
+  const r=rng(wk+'|'+lg),[y,m,d]=wk.split('-').map(Number),start=new Date(y,m-1,d).getTime();
+  const f=frac!=null?frac:Math.min(1,Math.max(0,(Date.now()-start)/(7*864e5)));
+  const pool=[...NAMES].sort(()=>r()-.5).slice(0,11);
+  const rows=pool.map((n,i)=>{const fin=Math.round(60+r()*(260+lg*90)+(i<2?lg*60:0));return {name:n,xp:Math.round(fin*Math.min(1,f*(.8+r()*.4))),c:COLORS[i%4]}});
+  DB.ps.forEach((p,i)=>{if(p!==P&&p.weekKey===wk)rows.push({name:p.name,xp:p.weekXp,c:p.color,fam:1})});
+  rows.push({name:P.name,xp:myXp,c:P.color,me:1});
+  return rows.sort((a,b)=>b.xp-a.xp||(b.me?1:-1));
+}
+
+/* 預估分數 */
+function est(){const s=P.stats,sum=ks=>ks.reduce((a,k)=>[a[0]+s[k][0],a[1]+s[k][1]],[0,0]);
+  const [lc,ln]=sum(['p1','p2','p3']),[rc,rn]=sum(['p5','v']);
+  const aL=(lc+.35*15)/(ln+15),aR=(rc+.3*15)/(rn+15),f=x=>Math.round(x/5)*5;
+  return {L:f(160+170*aL),R:f(130+170*aR),n:ln+rn}}
+
+/* 每日任務 */
+const QUESTS=[{k:'xp',t:n=>`獲得 ${n} XP`,n:p=>p.goal,g:15},{k:'lessons',t:n=>`完成 ${n} 個關卡`,n:()=>3,g:10},{k:'listen',t:n=>`答對 ${n} 題聽力題`,n:()=>12,g:15},
+{k:'grammar',t:n=>`答對 ${n} 題文法題`,n:()=>8,g:15},{k:'perfect',t:n=>`完成 ${n} 關全對`,n:()=>1,g:20},{k:'combo',t:n=>`連續答對 ${n} 題`,n:()=>10,g:15},{k:'review',t:n=>`完成 ${n} 次錯題複習`,n:()=>1,g:15}];
+function todayQuests(){const r=rng(P.dayKey+P.name),rest=QUESTS.slice(1).sort(()=>r()-.5);return [QUESTS[0],...rest.slice(0,2)]}
+
+/* ================= 聲音 ================= */
+const NOVEL=/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|princess|eddy|flo(\W|$)|grandma|grandpa|reed|rocko|sandy|shelley/i,GOODV=/enhanced|premium|natural|neural|online|google/i;
+let VO=[];const loadV=()=>{try{const all=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)),ok=all.filter(v=>!NOVEL.test(v.name));VO=(ok.length?ok:all).sort((a,b)=>(GOODV.test(b.name)?1:0)-(GOODV.test(a.name)?1:0))}catch(e){}};
+try{loadV();speechSynthesis.onvoiceschanged=()=>{loadV();if(P&&view==='me'&&!L)render()}}catch(e){}
+const ACC={US:'美式',GB:'英式',AU:'澳洲',CA:'加拿大',IE:'愛爾蘭',IN:'印度',NZ:'紐西蘭',ZA:'南非',SG:'新加坡'};
+const accOf=v=>{const m=/[-_]([A-Za-z]{2})/.exec(v.lang);return m?m[1].toUpperCase():'US'};
+const vLabel=v=>`${ACC[accOf(v)]||accOf(v)}・${v.name.replace(/^(Microsoft|Google)\s*/,'').replace(/\s*\(.*\)$/,'')}`;
+const FEM=/female|samantha|zira|aria|jenny|karen|moira|tessa|susan|victoria|serena|kate|libby|sonia|natasha|emma|ava|allison|fiona|veena|catherine|hazel|heera|michelle|nicky|martha|kathy|kathryn|shelley|sandy|flo|grandma|joanna|salli|kimberly|ivy|amy|olivia|clara|isla|linda|heather|susie|zoe|evie|nora|ana(\W|$)|aria|sara|rosa|princess|bells|google us english$/i,MAL=/(^|\W)male|daniel|alex(\W|$)|david|guy|fred|arthur|rishi|ryan|thomas|george|mark|aaron|oliver|lee|james|gordon|christopher|eric|tom(\W|$)|ralph|albert|junior|reed|rocko|eddy|grandpa|bruce|joey|justin|matthew|brian|william|liam|noah|jacob|ravi|google uk english male/i;
+const genderOf=v=>/(^|\W)male/i.test(v.name)&&!/female/i.test(v.name)?'m':FEM.test(v.name)?'f':MAL.test(v.name)?'m':'?';
+function pickV(g){if(!VO.length)loadV();if(!VO.length)return null;
+  if(P&&P.vmix){const want=['US','GB','AU','CA'],pool=VO.filter(v=>want.includes(accOf(v))),gp=pool.filter(v=>genderOf(v)===g),use=gp.length?gp:pool.length?pool:VO;return use[(playId*7+(g==='m'?3:0))%use.length]}
+  const key=g==='m'?'vm':'vf';if(P&&P[key]){const v=VO.find(x=>x.name===P[key]);if(v&&genderOf(v)!==(g==='m'?'f':'m'))return v}
+  const F=VO.filter(v=>genderOf(v)==='f'),M=VO.filter(v=>genderOf(v)==='m');return g==='m'?(M[0]||VO[1]||VO[0]):(F[0]||VO[0])}
+let playId=0;
+function sayOne(t,g,slow){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(t),v=pickV(g);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=slow?.62:((P&&P.rate)||.92);u.pitch=1;u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,9000)}catch(e){res()}})}
+async function play(list,slow){const id=++playId;try{speechSynthesis.cancel()}catch(e){}for(const [t,g] of list){if(id!==playId)return;await sayOne(t,g,slow);await wait(280)}}
+let ac;function sfx(k){if(!P||!P.sound)return;try{ac=ac||new AudioContext();const t=ac.currentTime,seq={ok:[[880,0],[1175,.09]],no:[[220,0],[180,.12]],win:[[660,0],[880,.12],[1100,.24],[1320,.36]]}[k];
+  seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=k==='no'?'square':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(k==='no'?.06:.16,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.22);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
+
+/* ================= 主畫面 ================= */
+let view='learn',openNode=null,addMode=false;
+const TABS=[['learn','學習','home'],['practice','練習','dumbbell'],['league','排行','shield'],['quests','打卡','cal'],['shop','商店','store']];
+function statsBar(){return `<div class="stats"><button class="stat st" data-a="tab" data-v="quests" title="連續天數">${I.flame}${P.streak}</button><button class="stat gm" data-a="tab" data-v="shop" title="寶石">${I.gem}${P.gems}</button><button class="stat hp" data-a="tab" data-v="shop" title="愛心">${I.heart}${P.hearts}</button><button class="who" data-a="tab" data-v="me" title="個人"><span class="av" style="background:${P.color}">${esc(P.name.slice(0,1))}</span></button></div>`}
+function render(){
+  document.body.classList.toggle('nop',!P);
+  if(!P){$('#nav').innerHTML='';$('#rail').innerHTML='';$('#logo').innerHTML='';$('#main').innerHTML=onboard();return}
+  tick();
+  $('#logo').innerHTML=`${GLOBE}<b class="lg">多益<br>大冒險</b>`;
+  $('#nav').innerHTML=TABS.map(([v,t,i])=>`<button data-a="tab" data-v="${v}" aria-current="${view===v}">${I[i]}<span class="t">${t}</span></button>`).join('');
+  $('#main').innerHTML=`<div class="mtop">${statsBar()}</div>`+({learn:learnV,practice:practiceV,league:leagueV,quests:questV,shop:shopV,me:meV})[view]();
+  $('#rail').innerHTML=statsBar()+railV();
+  if(view==='learn')requestAnimationFrame(routes);
+}
+function onboard(){
+  const g=window._g||100;
+  return `<div style="max-width:480px;margin:6vh auto 0;text-align:center"><div style="width:150px;margin:0 auto">${otto('cheer')}</div>
+  <h1 style="font-size:30px;margin-top:8px">${DB.ps.length?'新增家人':'嗨！我是 Otto'}</h1><p class="sub">${DB.ps.length?'每個人有自己的進度、連續天數和排名。':'陪你每天練一點，把多益從 400 衝到 500 以上。'}</p>
+  <div class="card" style="text-align:left;margin-top:20px"><label for="nm" style="font-weight:900">你的名字</label><input id="nm" class="inp" maxlength="10" placeholder="例如：Natty" autocomplete="off" style="margin-top:8px">
+  <p style="font-weight:900;margin:18px 0 0">每天的目標</p><div class="goal">${[[30,'輕鬆','約 10 分鐘'],[60,'一般','約 20 分鐘'],[100,'認真','約 30 分鐘'],[200,'衝刺','約 1 小時']].map(([x,n,m])=>`<button class="${g===x?'on':''}" data-a="g0" data-v="${x}"><span>${n}</span><span class="sub" style="margin:0">${m}・${x} XP</span></button>`).join('')}</div>
+  <p class="sub" style="font-size:14px;margin-top:12px">每個關卡約 3 到 5 分鐘，隨時可以中斷，下次會從中斷的地方繼續。</p></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">${DB.ps.length?'<button class="btn g" data-a="cancelAdd">取消</button>':''}<button class="btn" data-a="createP" style="min-width:200px">開始學習</button></div></div>`;
+}
+function lessonState(u,li){const ls=u.lessons[li],key=u.id+ls.id;if(u.soon)return 'lock';if(P.done[key])return 'done';const prev=li?u.id+u.lessons[li-1].id:null;return !prev||P.done[prev]?'open':'lock'}
+function learnV(){
+  const e=est(),gp=Math.min(100,P.day.xp/P.goal*100);
+  let h='';
+  {const tm=P.plan.time,nowHM=new Date().toTimeString().slice(0,5);if(!checkedToday()&&tm&&nowHM>=tm)h+=`<div class="card resume" style="border-color:#29b6f6;background:#eef9ff"><div style="width:56px;flex:none">${otto()}</div><div style="flex:1"><h3>${esc(tm)} 學習時間到了！</h3><p class="sub" style="margin:2px 0 0">今天還差 ${Math.max(0,P.goal-P.day.xp)} XP 就能打卡，玩一關吧。</p></div><button class="btn" data-a="tab" data-v="quests">去打卡</button></div>`;
+   else if(!checkedToday()&&P.day.xp>=P.goal)h+=`<div class="card resume" style="border-color:#6cc63f;background:#f1fbe9"><div style="flex:1"><h3>今天的目標達成了！</h3><p class="sub" style="margin:2px 0 0">記得去打卡，累積里程碑獎章。</p></div><button class="btn o" data-a="tab" data-v="quests">去打卡</button></div>`}
+  if(P.L)h+=`<div class="card resume"><div style="flex:1"><h3>上次的關卡還沒完成</h3><p class="sub" style="margin:2px 0 0">${esc(P.L.title)}・已完成 ${P.L.i} / ${P.L.qs.length} 題</p></div><button class="btn g" data-a="dropL">放棄</button><button class="btn o" data-a="resume">繼續</button></div>`;
+  if(P.lr)h+=`<div class="card resume" style="border-color:var(--gem)"><div style="flex:1"><h3>每週聯盟結算</h3><p class="sub" style="margin:2px 0 0">${P.lr.msg}${P.lr.g?`獲得 ${P.lr.g} 寶石。`:''}</p></div><button class="btn b" data-a="lrok">好</button></div>`;
+  h+=`<div class="score"><div><div style="font-size:14px;opacity:.9">預估多益分數（粗估）</div><div class="n">${e.L+e.R}<small> / 目標 500</small></div><div class="split"><span>聽力 <b>${e.L}</b></span><span>閱讀 <b>${e.R}</b></span>${P.plan.exam&&new Date(P.plan.exam+'T00:00')>=new Date(today()+'T00:00')?`<span>考試倒數 <b>${Math.ceil((new Date(P.plan.exam+'T00:00')-new Date(today()+'T00:00'))/864e5)}</b> 天</span>`:''}</div>
+   <div class="sbar"><i style="width:${Math.min(100,(e.L+e.R)/990*100)}%"></i><span style="position:absolute;left:${500/990*100}%;top:-2px;bottom:-2px;width:3px;background:#fff"></span></div></div>
+   <svg class="ring2" viewBox="0 0 36 36" aria-label="今日目標進度"><circle cx="18" cy="18" r="15" fill="none" stroke="rgb(255 255 255/.3)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#ffc233" stroke-width="5" stroke-linecap="round" stroke-dasharray="${gp*.942} 100" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">${P.day.xp}</text></svg></div>
+   <p class="sub" style="font-size:13px">今日 ${P.day.xp} / ${P.goal} XP・答題越多，預估分數越準（目前 ${e.n} 題）</p>`;
+  UNITS.forEach(u=>{
+    h+=`<div class="unit ${u.soon?'soon':''}" style="--c:${u.c}"><span class="ustamp">${u.st}</span><h2>${u.name}</h2><p>${u.desc}</p></div><div class="path" style="--c:${u.c}">`;
+    const cur=u.lessons.findIndex((_,i)=>lessonState(u,i)==='open');
+    u.lessons.forEach((ls,i)=>{const st=lessonState(u,i),x=[0,-55,-80,-55,0,55,80,55][i%8],key=u.id+ls.id;
+      h+=`<div class="nodew" style="--x:${x}px">${i===cur?`<div class="go">開始</div>`:''}<button class="node ${st==='lock'?'lock':st==='done'?'done':''}" data-a="node" data-u="${u.id}" data-i="${i}" aria-label="${ls.name}">${i===cur?'<span class="ring on"></span>':''}${st==='lock'?I.lock:I[ls.icon]}${st==='done'?`<span class="crown">${P.done[key]}</span>`:''}</button>
+      ${i===cur&&i%8<4?`<div class="mascot-side" style="left:${x>0?-150:130}px;transform:translateY(-60%)">${otto()}</div>`:''}
+      ${openNode===key?`<div class="pop">${st==='lock'?`<h3>${ls.name}</h3><p>${u.soon?'下一版就會加入，敬請期待！':'先完成前面的關卡就會解鎖。'}</p>`:`<h3>${ls.name}</h3><p>${ls.desc}${st==='done'?`・已完成 ${P.done[key]} 次`:''}</p><button class="btn" data-a="start" data-u="${u.id}" data-i="${i}">${st==='done'?'再練一次':'開始'} +${ls.type==='mix'?20:10} XP</button>`}</div>`:''}</div>`});
+    h+='</div>'});
+  return h;
+}
+function railV(){
+  const qs=todayQuests(),rows=leagueRows(P.weekKey,P.league,P.weekXp),rk=rows.findIndex(r=>r.me)+1;
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>${TIERS[P.league][0]}聯盟</h3><button class="btn g" style="min-height:40px;padding:0 12px" data-a="tab" data-v="league">查看</button></div><div style="display:flex;gap:12px;align-items:center;margin-top:10px">${tierIcon(P.league,48)}<div><b>目前第 ${rk} 名</b><p class="sub" style="margin:0;font-size:14px">本週 ${P.weekXp} XP・前 3 名晉級</p></div></div></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>每日打卡</h3><button class="btn ${checkedToday()?'g':'o'}" style="min-height:40px;padding:0 12px" data-a="tab" data-v="quests">${checkedToday()?'已打卡':'打卡'}</button></div><p class="sub" style="font-size:14px;margin-top:6px">累計 ${P.checks.length} 天${(()=>{const nx=MS.find(m=>m[0]>P.checks.length);return nx?`・再 ${nx[0]-P.checks.length} 天拿「${nx[1]}」獎章`:''})()}</p></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>每日任務</h3><button class="btn g" style="min-height:40px;padding:0 12px" data-a="tab" data-v="quests">全部</button></div>${qs.map(q=>{const n=q.n(P),v=Math.min(n,P.day[q.k]);return `<div style="margin-top:12px;font-size:15px">${q.t(n)}<div class="qbar"><i style="width:${v/n*100}%"></i><s>${v} / ${n}</s></div></div>`}).join('')}</div>
+  <div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:70px;flex:none">${otto(P.day.xp>=P.goal?'cheer':'happy')}</div><p style="margin:0;font-size:15px">${P.day.xp>=P.goal?'今天的目標達成了！多練的每一題都在幫你加分。':`今天還差 ${P.goal-P.day.xp} XP 就達成目標，零碎時間玩一關剛剛好！`}</p></div>`;
+}
+function practiceV(){
+  const due=Object.entries(P.mist).filter(([,m])=>m.due<=Date.now()).length,total=Object.keys(P.mist).length,unl=unlockedPool();
+  const row=(k,ic,c,t,d,n,dis)=>`<div class="row"><div class="ri" style="background:${c}22;--c:${c}"><span style="display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:${c}">${I[ic]}</span></div><div class="rt"><h3>${t}</h3><p>${d}</p></div><button class="btn ${dis?'':'b'}" data-a="prac" data-k="${k}" ${dis?'disabled':''}>${n}</button></div>`;
+  return `<div class="ph"><div style="width:80px">${otto()}</div><div><h2>練習區</h2><p class="sub">不扣愛心。完成錯題複習可以補回 1 顆愛心。</p></div></div><div class="list">
+  ${row('mist','target','#ff5a5f','錯題複習',total?`共 ${total} 題，${due} 題到了該複習的時間`:'目前沒有錯題，太棒了！','練習',!total)}
+  ${row('v','book','#29b6f6','單字專練',`已解鎖 ${unl.v.length} 個單字`,'練習',!unl.v.length)}
+  ${row('p1','cam','#ff9b2f','Part 1 照片描述',`已解鎖 ${unl.p1.length} 題`,'練習',!unl.p1.length)}
+  ${row('p2','ear','#2fa8f0','Part 2 應答問題',`已解鎖 ${unl.p2.length} 題`,'練習',!unl.p2.length)}
+  ${row('p3','chat','#6c7bff','Part 3 簡短對話',`已解鎖 ${unl.p3.length} 組`,'練習',!unl.p3.length)}
+  ${row('p5','pen','#e5484d','Part 5 句子填空',`已解鎖 ${unl.p5.length} 題`,'練習',!unl.p5.length)}</div>
+  <p class="sub" style="font-size:14px;margin-top:14px">錯題會在答錯後 1 天、3 天、7 天自動回到「該複習」清單，答對 3 次就會畢業。</p>`;
+}
+function leagueV(){
+  const rows=leagueRows(P.weekKey,P.league,P.weekXp),n=rows.length,end=addDay(P.weekKey,7),[y,m,d]=end.split('-').map(Number),left=Math.max(0,Math.ceil((new Date(y,m-1,d)-Date.now())/864e5));
+  return `<div class="tiers">${TIERS.map((t,i)=>`<span class="${i===P.league?'on':''}" title="${t[0]}">${tierIcon(i,42)}</span>`).join('')}</div>
+  <div class="ph" style="margin-bottom:6px"><div><h2>${TIERS[P.league][0]}聯盟</h2><p class="sub">前 3 名晉級・後 3 名降級・還剩 ${left} 天</p></div></div>
+  <p class="sub" style="font-size:13px;margin-bottom:10px">同一台裝置上的家人會一起排名；其他對手是模擬玩家。</p>
+  <div class="league">${rows.map((r,i)=>`${i===3?'<div class="zone up">晉級區</div>':''}${i===n-3?'<div class="zone down">降級區</div>':''}<div class="lr ${r.me?'me':''} ${i<3?'top':''}"><span class="rk">${i+1}</span><span class="av" style="background:${r.c}">${esc(r.name.slice(0,1))}</span><span class="nm">${esc(r.name)}${r.fam?'<small>家人</small>':''}${r.me?'<small>你</small>':''}</span><b>${r.xp} XP</b></div>`).join('')}</div>`;
+}
+const MS=[[3,'起步',  '#ff8a1f'],[7,'一週達人','#29b6f6'],[14,'兩週堅持','#6cc63f'],[21,'習慣養成','#a678f0'],[30,'一個月','#ff6b8a'],[45,'持之以恆','#14b3a3'],[60,'兩個月','#f2b51b'],[100,'百日達人','#e5484d']];
+const msBadge=(m,on,s=64)=>`<svg viewBox="0 0 64 76" width="${s}" height="${s*76/64}" aria-hidden="true" style="${on?'':'filter:grayscale(1);opacity:.35'}"><path d="M18 40l-8 32 11-6 6 10 5-30zM46 40l8 32-11-6-6 10-5-30z" fill="#29b6f6"/><circle cx="32" cy="30" r="27" fill="#ffd23f"/><circle cx="32" cy="30" r="22" fill="${m[2]}"/><circle cx="32" cy="30" r="18" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/><text x="32" y="33" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${m[0]>=100?15:18}" fill="#fff">${m[0]}</text><text x="32" y="45" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">天</text></svg>`;
+let calOff=0;
+function checkedToday(){return P.checks.includes(today())}
+function newMilestones(){const n=P.checks.length,nw=[];MS.forEach(m=>{if(n>=m[0]&&!P.ms[m[0]]){P.ms[m[0]]={at:today(),quiz:null};nw.push(m)}});return nw}
+function calHTML(){
+  const now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+calOff,1),y=base.getFullYear(),m=base.getMonth(),days=new Date(y,m+1,0).getDate(),lead=(base.getDay()+6)%7,t=today();
+  let c='';for(let k=0;k<lead;k++)c+='<span></span>';
+  for(let d=1;d<=days;d++){const key=today(new Date(y,m,d)),ck=P.checks.includes(key),xp=P.hist[key]||0;c+=`<span class="cd ${ck?'ck':xp?'pr':''} ${key===t?'td':''}" title="${key}${xp?`・${xp} XP`:''}">${ck?`<i>${I.check}</i>`:''}<b>${d}</b></span>`}
+  const mc=P.checks.filter(k=>k.startsWith(`${y}-${String(m+1).padStart(2,'0')}`)).length;
+  return `<div class="calh"><button class="btn g" data-a="cal" data-v="-1" aria-label="上個月">‹</button><h3>${y} 年 ${m+1} 月<small>本月打卡 ${mc} 天</small></h3><button class="btn g" data-a="cal" data-v="1" aria-label="下個月" ${calOff>=0?'disabled':''}>›</button></div>
+  <div class="cal">${['一','二','三','四','五','六','日'].map(w=>`<em>${w}</em>`).join('')}${c}</div>
+  <div class="legend"><span><i class="lg1"></i>達標打卡</span><span><i class="lg2"></i>有練習</span></div>`;
+}
+function questV(){
+  const qs=todayQuests(),ok=P.day.xp>=P.goal,done=checkedToday(),n=P.checks.length,next=MS.find(m=>m[0]>n);
+  const exam=P.plan.exam?Math.ceil((new Date(P.plan.exam+'T00:00')-new Date(today()+'T00:00'))/864e5):null;
+  return `<div class="ph"><div style="width:80px">${otto(done?'cheer':'happy')}</div><div><h2>每日打卡</h2><p class="sub">達成每天的目標 XP 就能打卡，累積打卡天數拿里程碑獎章。</p></div></div>
+  <div class="card checkin"><div class="ckl"><div class="big3">${done?'今天已打卡':ok?'目標達成，可以打卡了！':'今天還沒達標'}</div><p class="sub" style="margin:4px 0 0">今日 ${P.day.xp} / ${P.goal} XP・累計打卡 ${n} 天・連續學習 ${P.streak} 天${P.freezes?`・保護 ×${P.freezes}`:''}</p>
+   <div class="qbar" style="margin-top:10px"><i style="width:${Math.min(100,P.day.xp/P.goal*100)}%"></i><s>${Math.min(P.day.xp,P.goal)} / ${P.goal}</s></div></div>
+   <button class="stampbtn ${done?'on':''}" data-a="checkin" ${ok&&!done?'':'disabled'} aria-label="打卡">${done?`${I.check}<span>已打卡</span>`:`<span>打卡</span>`}</button></div>
+  <div class="card" style="margin-top:14px">${calHTML()}</div>
+  <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3>里程碑獎章</h3><span class="sub" style="margin:0">${next?`再打卡 ${next[0]-n} 天拿「${next[1]}」`:'全部里程碑都達成了！'}</span></div>
+   <div class="msl">${MS.map(m=>{const got=P.ms[m[0]],qz=got&&got.quiz;return `<div class="ms ${got?'got':''}">${msBadge(m,!!got,58)}<b>${m[1]}</b><small>${m[0]} 天</small>${got?`<button class="btn ${qz&&qz.pass?'g':'o'}" data-a="quiz" data-d="${m[0]}">${qz?(qz.pass?`小考 ${qz.best}/20`:'重考小考'):'開始小考'}</button>`:`<small class="sub" style="margin:0">達成後解鎖小考</small>`}</div>`}).join('')}</div>
+   <p class="sub" style="font-size:13px;margin-top:10px">每個里程碑後有一場 20 題、15 分鐘的小考，題型照多益順序（先聽力、後閱讀），答對 14 題以上算通過，可得 50 寶石和 30 XP。</p></div>
+  <div class="card" style="margin-top:14px"><h3>學習計畫</h3>
+   <div class="plan"><label>每天的學習時間<input type="time" class="inp" data-a="ptime" value="${esc(P.plan.time)}"></label><label>多益考試日期<input type="date" class="inp" data-a="pexam" value="${esc(P.plan.exam)}"></label></div>
+   <p class="sub" style="font-size:13px">${P.plan.time?`每天 ${esc(P.plan.time)} 後還沒打卡，首頁會提醒你。`:'設定後，時間到還沒打卡，首頁會出現提醒。'}${exam!=null?(exam>=0?`距離考試還有 <b style="color:#ff8a1f">${exam}</b> 天。`:'考試日期已經過了，可以設定下一次。'):''}因為遊戲是網頁，提醒只會在打開遊戲時看到，不會推播到手機。</p></div>
+  <h3 style="margin:22px 0 10px">每日任務</h3>
+  <div class="list">${qs.map(q=>{const n=q.n(P),v=Math.min(n,P.day[q.k]),ok=v>=n,cl=P.claimed.includes(q.k);
+   return `<div class="row"><div class="ri">${I.chest}</div><div class="rt"><h3>${q.t(n)}</h3><div class="qbar"><i style="width:${v/n*100}%"></i><s>${v} / ${n}</s></div></div>${cl?'<span class="sub" style="margin:0">已領取</span>':`<button class="btn ${ok?'o':''}" data-a="claim" data-k="${q.k}" ${ok?'':'disabled'}>${I.gem} ${q.g}</button>`}</div>`}).join('')}</div>`;
+}
+function shopV(){
+  const it=(k,ic,t,d,c,dis)=>`<div class="row"><div class="ri">${ic}</div><div class="rt"><h3>${t}</h3><p>${d}</p></div><button class="btn ${dis?'':'b'}" data-a="buy" data-k="${k}" ${dis?'disabled':''}>${I.gem} ${c}</button></div>`;
+  const bo=P.boost>Date.now();
+  return `<div class="ph"><div style="width:80px">${otto()}</div><div><h2>商店</h2><p class="sub">你有 ${P.gems} 顆寶石。完成關卡、任務和聯盟晉級都能拿到寶石。</p></div></div><div class="list shop">
+  ${it('heal',I.heart.replace('class="ico"','width="36" height="36"'),'補滿愛心',`目前 ${P.hearts} / 5 顆。愛心每 30 分鐘自動恢復 1 顆。`,100,P.hearts>=5||P.gems<100)}
+  ${it('freeze',I.shield.replace('<svg','<svg width="36" height="36"'),'連續天數保護',`忘了練習的那天自動保住連續紀錄。目前持有 ${P.freezes} / 2。`,150,P.freezes>=2||P.gems<150)}
+  ${it('boost',I.bolt.replace('class="ico"','width="36" height="36"'),'雙倍 XP 15 分鐘',bo?`使用中，還剩 ${Math.ceil((P.boost-Date.now())/60000)} 分鐘`:'接下來 15 分鐘獲得的 XP 加倍，衝排行榜好幫手。',80,bo||P.gems<80)}</div>`;
+}
+function voiceCard(){
+  if(!VO.length)loadV();
+  if(!VO.length)return `<div class="card" style="margin-top:14px"><h3>聲音設定</h3><p class="sub" style="font-size:14px">這台裝置目前沒有找到英文語音。可以到手機或電腦的「設定 → 語言 / 語音」下載英文語音，重新開啟遊戲就能選。</p></div>`;
+  const grp=(g,lab,sel)=>{const vs=VO.filter(v=>genderOf(v)===g);return vs.length?`<optgroup label="${lab}">${vs.map(v=>`<option value="${esc(v.name)}" ${sel===v.name?'selected':''}>${esc(vLabel(v))}${g==='?'?'':g==='f'?'（女）':'（男）'}</option>`).join('')}</optgroup>`:''},opts=(sel,g)=>g==='f'?grp('f','女聲',sel)+grp('?','無法判斷性別',sel)+grp('m','男聲',sel):grp('m','男聲',sel)+grp('?','無法判斷性別',sel)+grp('f','女聲',sel),cur=g=>{const v=pickV(g);return v?v.name:''},accs=[...new Set(VO.map(accOf))].map(a=>ACC[a]||a);
+  return `<div class="card" style="margin-top:14px"><h3>聲音設定</h3><p class="sub" style="font-size:14px">這台裝置有 ${VO.length} 種英文聲音：${accs.join('、')}。選單會把女聲、男聲分開列；瀏覽器不會告訴遊戲聲音的性別，是依名字判斷，少數聲音會列在「無法判斷性別」，可以先試聽。</p>
+  <label class="toggle2"><input type="checkbox" data-a="vmix" ${P.vmix?'checked':''}> <span><b>多國口音輪流</b><br><small class="sub" style="margin:0">像正式多益一樣，每題隨機換成美、英、澳、加口音</small></span></label>
+  <div class="vrow" ${P.vmix?'style="opacity:.45;pointer-events:none"':''}><label for="vf">女聲（題目、對話中的女性）</label><div class="vsel"><select id="vf" class="inp" data-a="vsel" data-k="vf">${opts(cur('f'),'f')}</select><button class="spk sm" data-a="vtest" data-g="f" aria-label="試聽女聲">${I.spk}</button></div></div>
+  <div class="vrow" ${P.vmix?'style="opacity:.45;pointer-events:none"':''}><label for="vm">男聲（回應選項、對話中的男性）</label><div class="vsel"><select id="vm" class="inp" data-a="vsel" data-k="vm">${opts(cur('m'),'m')}</select><button class="spk sm" data-a="vtest" data-g="m" aria-label="試聽男聲">${I.spk}</button></div></div>
+  <p style="font-weight:900;margin:14px 0 6px">語速</p><div class="pills">${[[.8,'慢一點'],[.92,'正常'],[1.05,'接近考試']].map(([r,t])=>`<button class="pill ${(P.rate||.92)===r?'on':''}" data-a="rate" data-v="${r}">${t}</button>`).join('')}</div></div>`;
+}
+function meV(){
+  const e=est(),s=P.stats,pc=k=>s[k][1]?Math.round(s[k][0]/s[k][1]*100):0;
+  return `<div class="ph"><span class="av" style="width:64px;height:64px;font-size:28px;background:${P.color}">${esc(P.name.slice(0,1))}</span><div><h2>${esc(P.name)}</h2><p class="sub">總共 ${P.xp} XP・最長連續 ${Math.max(P.best,P.streak)} 天</p></div></div>
+  <div class="card"><h3>預估分數 ${e.L+e.R}</h3><p class="sub" style="font-size:14px">依各題型的答對率粗估。目前題庫難度約在 400 到 600 分之間，所以預估上限約 630 分；之後加入更難的題目和模擬測驗，預估會更準。</p>
+  <div class="bars">${[['Part 1 照片','p1'],['Part 2 應答','p2'],['Part 3 對話','p3'],['Part 5 填空','p5'],['單字','v']].map(([n,k])=>`<div><span>${n}</span><i><b style="width:${pc(k)}%"></b></i><span>${s[k][1]?pc(k)+'%':'—'}</span></div>`).join('')}</div></div>
+  <div class="card" style="margin-top:14px"><h3>每天的目標</h3><div class="goal">${[[30,'輕鬆','約 10 分鐘'],[60,'一般','約 20 分鐘'],[100,'認真','約 30 分鐘'],[200,'衝刺','約 1 小時']].map(([x,n,m])=>`<button class="${P.goal===x?'on':''}" data-a="goal" data-v="${x}"><span>${n}</span><span class="sub" style="margin:0">${m}・${x} XP</span></button>`).join('')}</div></div>
+  <div class="card" style="margin-top:14px"><h3>家人檔案</h3><p class="sub" style="font-size:14px">共用同一台裝置時切換使用；各自的進度分開保存。</p><div class="pills" style="margin-top:10px">${DB.ps.map((p,i)=>`<button class="pill ${i===DB.cur?'on':''}" data-a="switch" data-i="${i}">${esc(p.name)}</button>`).join('')}${DB.ps.length<4?'<button class="pill" data-a="addP">＋ 新增</button>':''}</div>
+  <p style="font-weight:900;margin:16px 0 6px">檔案顏色</p><div class="pills">${COLORS.map(c=>`<button class="pill ${P.color===c?'on':''}" data-a="color" data-v="${c}" style="width:44px;background:${c}" aria-label="顏色"></button>`).join('')}</div></div>
+  ${voiceCard()}
+  <div class="card" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>音效</h3><button class="btn g" data-a="sound">${P.sound?'開啟中':'已關閉'}</button></div>
+  <p class="sub" style="font-size:13px;margin-top:14px">聽力題使用裝置內建的英文語音，不同手機、電腦的聲音會不太一樣。進度只存在這台裝置的瀏覽器裡。</p>
+  <p style="text-align:center"><button class="sub" style="text-decoration:underline;min-height:44px" data-a="delP">${window._del?'再按一次確認刪除這個檔案':'刪除這個檔案'}</button></p>`;
+}
+
+/* ================= 出題 ================= */
+const wordFits=i=>new RegExp('\\b'+W[i][0]+'\\b','i').test(W[i][3]);
+function optsFrom(ans,pool,n=4){return shuffle([ans,...shuffle(pool.filter(x=>x!==ans)).slice(0,n-1)])}
+function mkVocab(i,pool,kind){
+  const ks=kind?[kind]:['w2m','m2w','aud','build'].concat(wordFits(i)?['fill','fill']:[]);
+  const t=ks[Math.random()*ks.length|0];
+  if(t==='build'){const tok=W[i][3].split(' '),others=shuffle(W.filter((_,j)=>j!==i).flatMap(w=>w[3].split(' ')).filter(x=>!tok.includes(x))).slice(0,3);return {t,i,tiles:shuffle([...tok,...others])}}
+  return {t,i,o:optsFrom(i,pool)};
+}
+function unlockedPool(){const r={v:[],p1:[],p2:[],p3:[],p5:[]};UNITS[0].lessons.forEach((ls,li)=>{if(lessonState(UNITS[0],li)==='lock'&&!P.done['u1'+ls.id])return;if(ls.type==='vocab')r.v.push(...range(ls.from,ls.to));else if(ls.type in r)r[ls.type].push(...range(ls.from,ls.to))});
+  if(r.p1.length&&!r.p2.length)r.p2.push(...range(10,20));if(P.done.u1f)r.p2.push(...range(10,20));r.p2=[...new Set(r.p2)];return r}
+const mkP=(t,i)=>t==='p3'?{t,i:i[0],q:i[1],o:shuffle([0,1,2,3])}:{t,i,o:shuffle(t==='p2'?[0,1,2]:[0,1,2,3])};
+function buildLesson(ls){
+  const R=range(ls.from||0,ls.to||0);
+  if(ls.type==='vocab'){const ws=shuffle(R),intro=P.done['u1'+ls.id]?[]:[{t:'intro',ws:R.slice(0,6)},{t:'intro',ws:R.slice(6,12)}];return [...intro,{t:'match',ws:ws.slice(0,5)},...ws.slice(0,11).map((i,k)=>mkVocab(i,R,['w2m','m2w','aud','fill','build','w2m','aud','m2w','build','fill','w2m'][k]==='fill'&&!wordFits(i)?'w2m':['w2m','m2w','aud','fill','build','w2m','aud','m2w','build','fill','w2m'][k]))]}
+  if(ls.type==='p2')return [...shuffle(R).map(i=>mkP('p2',i)),...shuffle(range(0,24)).slice(0,2).map(i=>mkVocab(i,range(0,24),'aud'))];
+  if(ls.type==='p5')return shuffle(R).map(i=>mkP('p5',i));
+  if(ls.type==='p1')return [...shuffle(R).map(i=>mkP('p1',i)),...shuffle(range(10,20)).slice(0,4).map(i=>mkP('p2',i))];
+  if(ls.type==='p3')return [...R.flatMap(c=>[0,1].map(q=>mkP('p3',[c,q]))),...shuffle(range(36,48)).slice(0,4).map(i=>mkVocab(i,range(36,48),'aud'))];
+  const v=shuffle(range(0,48)).slice(0,5).map(i=>mkVocab(i,range(0,48))),p2=shuffle(range(0,20)).slice(0,3).map(i=>mkP('p2',i)),p5=shuffle(range(0,20)).slice(0,3).map(i=>mkP('p5',i)),p1=shuffle(range(0,6)).slice(0,2).map(i=>mkP('p1',i)),p3=[mkP('p3',[Math.random()*3|0,Math.random()*2|0])];
+  return shuffle([...v,...p2,...p5,...p1,...p3]);
+}
+function practiceQs(k){
+  const u=unlockedPool();
+  if(k==='mist'){const now=Date.now(),ent=Object.entries(P.mist).sort((a,b)=>a[1].due-b[1].due),pick=[...ent.filter(e=>e[1].due<=now),...ent.filter(e=>e[1].due>now)].slice(0,10);
+    return pick.map(([key])=>{const [t,a,b]=key.split(':');const i=+a;if(t==='v')return mkVocab(i,range(0,48));if(t==='p3')return mkP('p3',[i,+b]);return mkP(t,i)})}
+  if(k==='v')return shuffle(u.v).slice(0,10).map(i=>mkVocab(i,u.v.length>=4?u.v:range(0,12)));
+  if(k==='p3')return shuffle(u.p3.flatMap(c=>[[c,0],[c,1]])).slice(0,6).map(x=>mkP('p3',x));
+  return shuffle(u[k]).slice(0,10).map(i=>mkP(k,i));
+}
+const qKey=q=>q.t==='p3'?`p3:${q.i}:${q.q}`:['p1','p2','p5'].includes(q.t)?`${q.t}:${q.i}`:`v:${q.i!=null?q.i:q.ws[0]}`;
+const qCat=q=>['p1','p2','p3','p5'].includes(q.t)?q.t:'v';
+
+/* ================= 關卡畫面 ================= */
+let L=null;
+function startLesson(uid,li){const u=UNITS.find(x=>x.id===uid),ls=u.lessons[li];if(P.hearts<=0){heartModal();return}
+  L={key:uid+ls.id,title:ls.name,mix:ls.type==='mix',prac:false,qs:buildLesson(ls),i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,t0:Date.now()};openL()}
+function startPractice(k){const qs=practiceQs(k);if(!qs.length){toast('目前沒有可以練習的題目');return}
+  L={key:'prac-'+k,title:{mist:'錯題複習',v:'單字專練',p1:'Part 1 照片描述',p2:'Part 2 應答問題',p3:'Part 3 簡短對話',p5:'Part 5 句子填空'}[k],prac:k,qs,i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,t0:Date.now()};openL()}
+function openL(){P.L=L;save();document.body.style.overflow='hidden';renderL();autoplay()}
+function closeL(keep){$('#lesson').innerHTML='';document.body.style.overflow='';playId++;try{speechSynthesis.cancel()}catch(e){}if(!keep){P.L=null}L=null;save();render()}
+async function introRead(ws){const id=++playId;try{speechSynthesis.cancel()}catch(e){}L.reading=1;const sl=!!L.gslow;for(const i of ws){if(id!==playId)break;document.querySelectorAll('.iw').forEach(r=>r.classList.toggle('on',r.id==='iw'+i));const el=$('#iw'+i);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});await sayOne(W[i][0],'f',sl);await wait(350);if(id!==playId)break;await sayOne(W[i][3],'f',sl);await wait(650)}if(id===playId)document.querySelectorAll('.iw').forEach(r=>r.classList.remove('on'))}
+function autoplay(){if(!L||L.st!=='ask'||L.fin)return;const q=L.qs[L.i];if(!q)return;if(q.t==='intro'){introRead(q.ws);return}
+  if(q.t==='aud'||q.t==='w2m')play([[W[q.i][0],'f']]);
+  if(q.t==='p2'){const p=P2[q.i];play([[p[0],'f'],...q.o.flatMap((j,k)=>[[`${'ABC'[k]}.`,'m'],[p[1+j],'m']])])}
+  if(q.t==='p1')play(q.o.map((j,k)=>[`${'ABCD'[k]}. ${P1[q.i][1][j]}`,k%2?'m':'f']));
+  if(q.t==='p3')play(P3[q.i].lines.map(([s,t])=>[t,s==='W'?'f':'m']));}
+const spkBtn=(a,extra='',cls='')=>`<button class="spk ${cls}" data-a="${a}" ${extra} aria-label="播放">${I.spk}</button>`;
+const slowBtn=a=>`<button class="spk sm slow" data-a="${a}" data-slow="1" aria-label="慢速播放">${I.turtle}</button>`;
+function optB(i,html,extra=''){const s=L.st,q=L.qs[L.i],cls=s==='ask'?(L.sel===i?'sel':''):(i===ansIdx(q)?'right':L.sel===i?'wrong':'');return `<button class="opt ${cls}" data-a="pick" data-i="${i}" ${extra}><span class="k">${i+1}</span><span style="flex:1">${html}</span></button>`}
+function ansIdx(q){if(q.t==='w2m'||q.t==='m2w'||q.t==='aud'||q.t==='fill')return q.o.indexOf(q.i);if(q.t==='p5')return q.o.indexOf(P5[q.i][2]);return q.o.indexOf(0)}
+function qBody(q){
+  const s=L.st,w=q.i!=null&&W[q.i];
+  switch(q.t){
+  case 'intro':return `<p class="tag">${I.bolt} 新單字預習</p><h2 class="qh">先認識這幾個單字，跟著語音導讀聽一遍</h2>
+    <div class="guide"><button class="btn b" data-a="introAll">${I.spk} ${L.reading?'重新導讀':'全部導讀'}</button><button class="btn g" data-a="introStop">停止</button><label class="toggle2" style="margin:0"><input type="checkbox" data-a="gslow" ${L.gslow?'checked':''}> <span>慢速</span></label></div>
+    <div class="list">${q.ws.map(i=>`<div class="row iw" id="iw${i}" style="padding:12px 14px;align-items:flex-start"><button class="spk sm" data-a="swi" data-i="${i}" aria-label="播放單字 ${W[i][0]}">${I.spk}</button><div class="rt"><h3>${W[i][0]} <span class="pos">${W[i][1]}</span> <span style="font-weight:800;color:var(--mute);font-size:15px">${W[i][2]}</span></h3>
+      <button class="exs" data-a="sse" data-i="${i}" aria-label="播放例句"><span class="pl">${I.spk}</span><span><b>${esc(W[i][3]).replace(new RegExp('\\b('+W[i][0]+')\\b','i'),'<u>$1</u>')}</b><small>${W[i][4]}</small></span></button></div></div>`).join('')}</div>`;
+  case 'match':{const L2=L.m,zh=L.mz||(L.mz=shuffle(q.ws));return `<p class="tag">${I.bolt} 新單字配對</p><h2 class="qh">點選配對的英文和中文</h2><div class="mgrid"><div style="display:grid;gap:12px">${q.ws.map(i=>`<button class="opt ${L2.done.includes(i)?'gone':''} ${L2.a&&L2.a[0]==='e'&&L2.a[1]===i?'sel':''} ${L2.bad==='e'+i?'bad':''}" data-a="mt" data-s="e" data-i="${i}">${W[i][0]}</button>`).join('')}</div><div style="display:grid;gap:12px">${zh.map(i=>`<button class="opt ${L2.done.includes(i)?'gone':''} ${L2.a&&L2.a[0]==='z'&&L2.a[1]===i?'sel':''} ${L2.bad==='z'+i?'bad':''}" data-a="mt" data-s="z" data-i="${i}">${W[i][2]}</button>`).join('')}</div></div>`}
+  case 'w2m':return `<h2 class="qh">這個單字是什麼意思？</h2><div class="say">${spkBtn('sw')}<span class="word">${w[0]}</span><span class="pos">${w[1]}</span></div><div class="opts">${q.o.map((j,k)=>optB(k,W[j][2])).join('')}</div>`;
+  case 'm2w':return `<h2 class="qh">選出正確的英文單字</h2><div class="zh"><span style="width:64px">${otto()}</span><span>「${w[2]}」</span></div><div class="opts">${q.o.map((j,k)=>optB(k,W[j][0])).join('')}</div>`;
+  case 'aud':return `<h2 class="qh">聽到的是哪個單字？</h2><div class="say">${spkBtn('sw','','big')}${slowBtn('sw')}</div><div class="opts">${q.o.map((j,k)=>optB(k,W[j][0])).join('')}</div>`;
+  case 'fill':{const sen=w[3].replace(new RegExp('\\b'+w[0]+'\\b','i'),'<span class="blank">'+(s==='ask'?(L.sel!=null?W[q.o[L.sel]][0]:'　'):w[0])+'</span>');return `<h2 class="qh">選出最適合填入空格的單字</h2><div class="sent">${sen}</div><p class="sub">${w[4]}</p><div class="opts">${q.o.map((j,k)=>optB(k,W[j][0])).join('')}</div>`}
+  case 'build':return `<h2 class="qh">把這句翻成英文</h2><div class="zh"><span style="width:64px">${otto()}</span><span>${w[4]}</span></div><div class="ansline">${L.ans.map((k,n)=>`<button class="tile" data-a="unt" data-n="${n}">${esc(q.tiles[k])}</button>`).join('')}</div><div class="bank">${q.tiles.map((t,k)=>`<button class="tile ${L.ans.includes(k)?'used':''}" data-a="tile" data-k="${k}" ${L.ans.includes(k)?'disabled':''}>${esc(t)}</button>`).join('')}</div>`;
+  case 'p1':{const p=P1[q.i];return `<p class="tag">Part 1・照片描述</p><h2 class="qh">聽四句描述，選出最符合照片的一句</h2>${scene(p[0])}<div class="say" style="margin-top:14px">${spkBtn('rep')}${slowBtn('rep')}<span class="sub" style="margin:0">正式考試只播一次，練習時可以重播</span></div>
+    <div class="opts" style="grid-template-columns:repeat(4,minmax(0,1fr))">${q.o.map((j,k)=>`<button class="opt au ${s==='ask'?(L.sel===k?'sel':''):(j===0?'right':L.sel===k?'wrong':'')}" data-a="pick" data-i="${k}" style="justify-content:center;font-size:22px">${'ABCD'[k]}</button>`).join('')}</div>
+    ${s!=='ask'?`<div class="trans">${q.o.map((j,k)=>`<div>${j===0?'<b>':''}(${'ABCD'[k]}) ${p[1][j]}${j===0?'</b>':''}</div>`).join('')}</div>`:''}`}
+  case 'p2':{const p=P2[q.i];return `<p class="tag">Part 2・應答問題</p><h2 class="qh">聽問題和三個回應，選出最適當的回應</h2><div class="say">${spkBtn('rep','','big')}${slowBtn('rep')}${L.quiz?'':`<button class="pill ${P.p2txt?'on':''}" data-a="p2txt">${P.p2txt?'隱藏文字':'聽不清楚？顯示文字'}</button>`}</div>${s==='ask'&&P.p2txt&&!L.quiz?`<div class="trans" style="margin-top:12px">Q: ${esc(p[0])}</div>`:''}
+    <div class="opts">${q.o.map((j,k)=>`<button class="opt au ${s==='ask'?(L.sel===k?'sel':''):(j===0?'right':L.sel===k?'wrong':'')}" data-a="pick" data-i="${k}"><span style="display:flex;align-items:center;gap:12px"><span class="k">${'ABC'[k]}</span>${s==='ask'&&!(P.p2txt&&!L.quiz)?'<span class="sub" style="margin:0">回應 '+'ABC'[k]+'</span>':esc(p[1+j])}</span><span class="pl" data-a="p2one" data-j="${j}" role="button" aria-label="播放回應 ${'ABC'[k]}">${I.spk}</span></button>`).join('')}</div>
+    ${s!=='ask'?`<div class="trans">Q: ${esc(p[0])}<br><span style="color:var(--mute)">${p[4]}</span></div>`:''}`}
+  case 'p3':{const c=P3[q.i],qq=c.qs[q.q];return `<p class="tag">Part 3・簡短對話</p><div class="convo"><div class="ppl"><span style="background:#ff9b2f">W</span><span style="background:#2fa8f0">M</span></div>${spkBtn('rep')}${slowBtn('rep')}<span class="sub" style="margin:0">先聽對話，再回答問題</span></div>
+    <p class="lineq">${esc(qq[0])}</p><div class="opts">${q.o.map((j,k)=>optB(k,esc(qq[1][j]))).join('')}</div>${s!=='ask'?`<div class="trans">${c.lines.map(([sp,t])=>`<div><b>${sp==='W'?'女':'男'}：</b>${esc(t)}</div>`).join('')}<div style="color:var(--mute);margin-top:6px">${c.zh}</div></div>`:''}`}
+  case 'p5':{const p=P5[q.i];return `<p class="tag">Part 5・句子填空・${p[3]}</p><h2 class="qh">選出最適合填入空格的答案</h2><div class="sent">${esc(p[0]).replace('____','<span class="blank">'+(s==='ask'?(L.sel!=null?p[1][q.o[L.sel]]:'　'):p[1][p[2]])+'</span>')}</div><div class="opts">${q.o.map((j,k)=>optB(k,p[1][j])).join('')}</div>`}}
+}
+function footer(){
+  const q=L.qs[L.i];if(L.quiz)return `<div class="lfoot"><div class="in"><button class="btn g" data-a="skip">不會，跳過</button><button class="btn" data-a="check" ${L.sel!=null?'':'disabled'}>下一題</button></div></div>`;
+  if(q.t==='intro')return `<div class="lfoot"><div class="in"><span></span><button class="btn" data-a="next">我記住了，繼續</button></div></div>`;
+  if(L.st==='ask'){const can=q.t==='build'?L.ans.length>0:L.sel!=null;return `<div class="lfoot"><div class="in"><button class="btn g" data-a="skip">${q.t==='match'?'':'略過'}</button><button class="btn" data-a="check" ${can?'':'disabled'}>檢查</button></div></div>`.replace('<button class="btn g" data-a="skip"></button>','<span></span>')}
+  const ok=L.st==='right',msg=ok?pick(['太棒了！','完全正確！','Excellent!','Nice!','做得好！']):'正確答案：';
+  return `<div class="lfoot ${ok?'ok':'no'}"><div class="in"><div class="fbt"><span class="ic">${ok?I.check.replace('#fff','#6cc63f'):I.x.replace('currentColor','#e5484d')}</span><div><h3>${msg}</h3>${ok?(L.combo>=3?`<p>連續答對 ${L.combo} 題！</p>`:''):`<p>${explain(q)}</p>`}</div></div><button class="btn" data-a="next">繼續</button></div></div>`;
+}
+const pick=a=>a[Math.random()*a.length|0];
+function explain(q){const w=q.i!=null?W[q.i]:null;
+  if(q.t==='build')return esc(w[3]);if(q.t==='w2m'||q.t==='m2w'||q.t==='aud'||q.t==='fill')return `${w[0]}（${w[1]}）${w[2]}`;
+  if(q.t==='p5')return `${P5[q.i][1][P5[q.i][2]]}・${P5[q.i][4]}`;if(q.t==='p2')return `${esc(P2[q.i][1])}・${P2[q.i][4]}`;if(q.t==='p1')return esc(P1[q.i][1][0]);if(q.t==='p3')return esc(P3[q.i].qs[q.q][1][0]);return ''}
+function renderL(){
+  if(!L)return;
+  if(L.fin){$('#lesson').innerHTML=`<div class="lesson"><div class="lbody"><div class="done">${L.fin}</div></div><div class="lfoot"><div class="in" style="justify-content:center"><button class="btn" data-a="finish" style="min-width:220px">繼續</button></div></div></div>`;return}
+  const q=L.qs[L.i],pct=L.i/L.qs.length*100;
+  $('#lesson').innerHTML=`<div class="lesson"><div class="lhead"><button class="x" data-a="quit" aria-label="離開關卡">${I.x}</button><div class="pbar"><i style="width:${Math.max(4,pct)}%"></i></div>${L.combo>=3?`<span class="combo">${L.combo} 連對</span>`:''}${L.quiz?`<span class="timer" id="qt">${fmtT(L.tEnd-Date.now())}</span>`:''}<span class="stat hp" style="padding:0">${L.quiz?'<span class="sub" style="margin:0;font-size:13px">小考</span>':L.prac?'<span class="sub" style="margin:0;font-size:13px">不扣愛心</span>':I.heart+P.hearts}</span></div>
+  <div class="lbody"><div class="lin">${q.retry?'<p class="tag" style="color:var(--orange)">再試一次剛才答錯的題目</p>':''}${qBody(q)}</div></div>${footer()}</div>`;
+}
+function check(){
+  const q=L.qs[L.i];let ok;if(L.quiz){quizAns(q,L.sel===ansIdx(q));return}
+  if(q.t==='build'){const norm=s=>s.toLowerCase().replace(/[^a-z0-9' ]/g,'').trim();ok=norm(L.ans.map(k=>q.tiles[k]).join(' '))===norm(W[q.i][3])}else ok=L.sel===ansIdx(q);
+  grade(q,ok);
+}
+function grade(q,ok){
+  const c=qCat(q),k=qKey(q);L.st=ok?'right':'wrong';
+  if(!q.retry){P.stats[c][1]++;if(ok)P.stats[c][0]++}
+  if(ok){L.combo++;L.maxc=Math.max(L.maxc,L.combo);P.day.combo=Math.max(P.day.combo,L.combo);if(['p1','p2','p3'].includes(c)||q.t==='aud')P.day.listen++;if(c==='p5')P.day.grammar++;
+    if(P.mist[k]){const m=P.mist[k];m.box++;if(m.box>=3)delete P.mist[k];else m.due=Date.now()+[1,3,7][m.box]*864e5}sfx('ok')}
+  else{L.combo=0;L.wrong++;if(!L.prac){P.hearts=Math.max(0,P.hearts-1);if(P.hearts===4)P.heartTs=Date.now()}P.mist[k]={box:0,due:Date.now()+864e5};if(!q.retry)L.qs.push({...q,retry:true,o:q.o?shuffle(q.o):q.o,tiles:q.tiles?shuffle(q.tiles):q.tiles});sfx('no')}
+  P.L=L;save();renderL();
+  if(['p1','p2'].includes(q.t)&&!ok)play([[q.t==='p2'?P2[q.i][1]:P1[q.i][1][0],'f']]);else if(['build','fill','w2m','m2w','aud'].includes(q.t))play([[W[q.i][0],'f'],[W[q.i][3],'f']]);
+}
+function next(){playId++;try{speechSynthesis.cancel()}catch(e){}
+  L.i++;L.sel=null;L.ans=[];L.st='ask';L.m={a:null,done:[]};L.mz=null;
+  if(!L.prac&&P.hearts<=0&&L.i<L.qs.length){P.L=null;save();closeL();heartModal(true);return}
+  if(L.i>=L.qs.length){finishL();return}
+  P.L=L;save();renderL();$('.lbody')&&($('.lbody').scrollTop=0);autoplay();
+}
+const fmtT=ms=>{ms=Math.max(0,ms);const s=Math.round(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function quizQs(d){
+  const r=rng('quiz'+d+P.name+Date.now()),pk=(a,n)=>[...a].sort(()=>r()-.5).slice(0,n);
+  const vk=i=>wordFits(i)&&r()<.4?'fill':['w2m','m2w'][r()*2|0];
+  const lis=[...pk(range(0,6),2).map(i=>mkP('p1',i)),...pk(range(0,20),4).map(i=>mkP('p2',i)),...pk([[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]],2).map(x=>mkP('p3',x)),...pk(range(0,48),2).map(i=>mkVocab(i,range(0,48),'aud'))];
+  const rea=[...pk(range(0,20),6).map(i=>mkP('p5',i)),...pk(range(0,48),4).map(i=>mkVocab(i,range(0,48),vk(i)))];
+  return [...lis,...shuffle(rea)];
+}
+function startQuiz(d){const m=MS.find(x=>x[0]===d);L={key:'quiz-'+d,title:`${m[1]}里程碑小考`,quiz:d,prac:'quiz',qs:quizQs(d),i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,res:[],t0:Date.now(),tEnd:Date.now()+15*60000};openL()}
+function quizAns(q,ok){
+  const c=qCat(q);P.stats[c][1]++;if(ok)P.stats[c][0]++;else P.mist[qKey(q)]={box:0,due:Date.now()+864e5};
+  L.res.push({q,ok});L.i++;L.sel=null;L.ans=[];sfx(ok?'ok':'no');
+  if(L.i>=L.qs.length){finishQuiz();return}P.L=L;save();renderL();$('.lbody')&&($('.lbody').scrollTop=0);autoplay();
+}
+function finishQuiz(timeout){
+  if(!L||L.fin)return;
+  for(let k=L.res.length;k<L.qs.length;k++)L.res.push({q:L.qs[k],ok:false,skip:1});
+  const n=L.res.filter(r=>r.ok).length,tot=L.qs.length,lis=L.res.filter(r=>['p1','p2','p3'].includes(qCat(r.q))||r.q.t==='aud'),lc=lis.filter(r=>r.ok).length,rc=n-lc,pass=n>=Math.ceil(tot*.7);
+  const rec=P.ms[L.quiz]||(P.ms[L.quiz]={at:today(),quiz:null}),first=pass&&!(rec.quiz&&rec.quiz.pass);
+  rec.quiz={best:Math.max(n,(rec.quiz&&rec.quiz.best)||0),pass:pass||!!(rec.quiz&&rec.quiz.pass),last:n};
+  let xp=10;if(first){P.gems+=50;xp=30}P.xp+=xp;P.weekXp+=xp;P.day.xp+=xp;P.hist[today()]=(P.hist[today()]||0)+xp;
+  P.L=null;save();sfx(pass?'win':'no');
+  const wrong=L.res.filter(r=>!r.ok);
+  L.fin=`<div class="m">${otto(pass?'cheer':'sad')}</div><h2>${timeout?'時間到！':''}${pass?'小考通過！':'再接再厲！'}</h2><p class="sub">${L.title}</p>
+  <div class="tiles3"><div class="tl" style="--c:#29b6f6"><b>答對</b><span>${n} / ${tot}</span></div><div class="tl" style="--c:#ff9b2f"><b>聽力</b><span>${lc} / ${lis.length}</span></div><div class="tl" style="--c:#6cc63f"><b>閱讀</b><span>${rc} / ${tot-lis.length}</span></div></div>
+  <p class="sub" style="margin-top:12px">${first?'通過獎勵：50 寶石＋30 XP':pass?'已經通過過了，獲得 10 XP':'答對 14 題就能通過，可以隨時重考'}・用時 ${Math.max(1,Math.round((Date.now()-L.t0)/60000))} 分鐘</p>
+  ${wrong.length?`<div class="card" style="text-align:left;margin-top:14px"><h3>錯題解析（已加入錯題本）</h3>${wrong.map(r=>`<div class="rv"><small>${{p1:'Part 1',p2:'Part 2',p3:'Part 3',p5:'Part 5',v:'單字'}[qCat(r.q)]}${r.skip?'・未作答':''}</small><div>${explain(r.q)}</div></div>`).join('')}</div>`:''}`;
+  renderL();
+}
+setInterval(()=>{if(L&&L.quiz&&!L.fin){const e=$('#qt');if(e)e.textContent=fmtT(L.tEnd-Date.now());if(Date.now()>=L.tEnd)finishQuiz(true)}},1000);
+function finishL(){
+  const perfect=L.wrong===0,base=L.mix?20:10,bo=P.boost>Date.now();let xp=(base+(perfect?5:0))*(bo?2:1);const gems=5+(perfect?5:0);
+  P.xp+=xp;P.weekXp+=xp;P.day.xp+=xp;P.hist[today()]=(P.hist[today()]||0)+xp;P.day.lessons++;if(perfect)P.day.perfect++;P.gems+=gems;
+  if(L.prac==='mist'){P.day.review++;if(P.hearts<5)P.hearts++}
+  if(!L.prac)P.done[L.key]=(P.done[L.key]||0)+1;
+  const t=today();let su=false;if(P.lastDay!==t){P.streak=P.lastDay===addDay(t,-1)?P.streak+1:1;P.lastDay=t;su=true;P.best=Math.max(P.best,P.streak)}
+  const mins=Math.max(1,Math.round((Date.now()-L.t0)/60000)),acc=Math.round((L.qs.length-L.wrong-L.qs.filter(q=>q.retry).length+L.qs.filter(q=>q.retry).length)/L.qs.length*100);
+  const firstN=L.qs.filter(q=>!q.retry&&q.t!=='intro').length,acc2=Math.round((firstN-L.wrong)/firstN*100);
+  P.L=null;save();sfx('win');
+  L.fin=`<div class="m">${otto('cheer')}</div><h2>${perfect?'完美過關！':'關卡完成！'}</h2>${su?`<p style="font-size:18px;color:var(--orange);font-weight:900">${I.flame} 連續學習 ${P.streak} 天！</p>`:''}${L.prac==='mist'?'<p class="sub">錯題複習完成，補回 1 顆愛心。</p>':''}
+  <div class="tiles3"><div class="tl" style="--c:#ffc233"><b>獲得 XP</b><span>${I.bolt}${xp}</span></div><div class="tl" style="--c:#6cc63f"><b>答對率</b><span>${Math.max(0,acc2)}%</span></div><div class="tl" style="--c:#6c7bff"><b>寶石</b><span>${I.gem}${gems}</span></div></div>
+  <p class="sub" style="margin-top:14px">用時約 ${mins} 分鐘${bo?'・雙倍 XP 加成中':''}・今日 ${P.day.xp} / ${P.goal} XP</p>`;
+  renderL();
+}
+function msModal(list){const m=list[list.length-1],md=$('#modal');md.innerHTML=`<div class="mbox"><div style="display:flex;justify-content:center;gap:8px">${list.map(x=>msBadge(x,1,90)).join('')}</div><h2>達成里程碑「${m[1]}」！</h2><p class="sub">累計打卡 ${m[0]} 天，獲得新獎章。里程碑小考已解鎖：20 題、15 分鐘，答對 14 題以上通過。</p>
+  <div class="acts"><button class="btn o" data-a="mquiz" data-d="${m[0]}">現在就考</button><button class="btn g" data-a="mclose">晚點再考</button></div></div>`;md.classList.add('show')}
+function heartModal(mid){
+  const md=$('#modal');md.innerHTML=`<div class="mbox"><div class="m">${otto('sad')}</div><h2>${mid?'愛心用完了':'沒有愛心了'}</h2><p class="sub">愛心每 30 分鐘恢復 1 顆。也可以去練習區做錯題複習補回愛心，或用寶石補滿。</p>
+  <div class="acts"><button class="btn b" data-a="mbuy" ${P.gems<100?'disabled':''}>${I.gem} 100 補滿愛心</button><button class="btn" data-a="mprac">去錯題複習</button><button class="btn g" data-a="mclose">稍後再說</button></div></div>`;md.classList.add('show')}
+
+/* ================= 互動 ================= */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,d=b.dataset;
+  if(a==='p2one'){e.stopPropagation();play([[P2[L.qs[L.i].i][1+ +d.j],'m']]);return}
+  if(a!=='delP')window._del=0;
+  switch(a){
+  case 'g0':window._g=+d.v;{const nm=$('#nm').value;render();$('#nm').value=nm}break;
+  case 'createP':{const nm=($('#nm').value||'').trim().slice(0,10);if(!nm){toast('請先輸入名字');$('#nm').focus();break}const p=newP(nm,window._g||100);p.color=COLORS[DB.ps.length%4];DB.ps.push(p);DB.cur=DB.ps.length-1;P=p;save();view='learn';render();toast(`歡迎，${nm}！從第一個關卡開始吧`);break}
+  case 'cancelAdd':P=DB.ps[DB.cur];render();break;
+  case 'tab':view=d.v;openNode=null;render();scrollTo(0,0);break;
+  case 'node':{const u=UNITS.find(x=>x.id===d.u),k=u.id+u.lessons[+d.i].id;openNode=openNode===k?null:k;render();break}
+  case 'start':openNode=null;startLesson(d.u,+d.i);break;
+  case 'resume':if(P.hearts<=0&&!P.L.prac){heartModal();break}L=P.L;if(L.quiz&&Date.now()>=L.tEnd){openL();finishQuiz(true);break}openL();break;
+  case 'dropL':P.L=null;save();render();break;
+  case 'lrok':P.lr=null;save();render();break;
+  case 'prac':startPractice(d.k);break;
+  case 'checkin':{if(checkedToday()||P.day.xp<P.goal)break;P.checks.push(today());const nw=newMilestones();save();render();sfx('win');toast(`打卡成功！累計 ${P.checks.length} 天`);if(nw.length)msModal(nw);break}
+  case 'cal':calOff=Math.min(0,calOff+ +d.v);render();break;
+  case 'quiz':startQuiz(+d.d);break;
+  case 'mquiz':$('#modal').classList.remove('show');startQuiz(+d.d);break;
+  case 'claim':{const q=QUESTS.find(x=>x.k===d.k);P.claimed.push(d.k);P.gems+=q.g;save();render();sfx('win');toast(`獲得 ${q.g} 顆寶石！`);break}
+  case 'buy':{const c={heal:100,freeze:150,boost:80}[d.k];if(P.gems<c)break;P.gems-=c;if(d.k==='heal')P.hearts=5;if(d.k==='freeze')P.freezes++;if(d.k==='boost')P.boost=Date.now()+15*60000;save();render();toast({heal:'愛心補滿了！',freeze:'已加入連續天數保護',boost:'雙倍 XP 開始，15 分鐘內衝一波！'}[d.k]);break}
+  case 'goal':P.goal=+d.v;save();render();break;
+  case 'switch':DB.cur=+d.i;P=DB.ps[DB.cur];save();view='learn';render();break;
+  case 'addP':P=null;window._g=100;render();break;
+  case 'color':P.color=d.v;save();render();break;
+  case 'sound':P.sound=!P.sound;save();render();break;
+  case 'vtest':playId++;play([[d.g==='m'?'Sure, I will send you the report by Friday.':'Could you tell me where the conference room is?',d.g]]);break;
+  case 'rate':P.rate=+d.v;save();render();play([['This is how fast the questions will be read.','f']]);break;
+  case 'delP':if(!window._del){window._del=1;render();break}window._del=0;DB.ps.splice(DB.cur,1);DB.cur=0;P=DB.ps[0]||null;save();view='learn';render();break;
+  /* 關卡內 */
+  case 'quit':closeL(L&&!L.fin);if(P.L)toast('進度已保存，下次可以從這題繼續');break;
+  case 'p2txt':P.p2txt=!P.p2txt;save();renderL();break;
+  case 'swi':play([[W[+d.i][0],'f']],!!(L&&L.gslow));break;
+  case 'sse':{const i=+d.i;document.querySelectorAll('.iw').forEach(r=>r.classList.toggle('on',r.id==='iw'+i));play([[W[i][3],'f']],!!(L&&L.gslow));break}
+  case 'introAll':introRead(L.qs[L.i].ws);break;
+  case 'introStop':playId++;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.iw').forEach(r=>r.classList.remove('on'));break;
+  case 'sw':play([[W[L.qs[L.i].i][0],'f']],!!d.slow);break;
+  case 'rep':{const q=L.qs[L.i],sl=!!d.slow;if(q.t==='p2'){const p=P2[q.i];play([[p[0],'f'],...q.o.flatMap((j,k)=>[[`${'ABC'[k]}.`,'m'],[p[1+j],'m']])],sl)}else if(q.t==='p1')play(q.o.map((j,k)=>[`${'ABCD'[k]}. ${P1[q.i][1][j]}`,k%2?'m':'f']),sl);else play(P3[q.i].lines.map(([s,t])=>[t,s==='W'?'f':'m']),sl);break}
+  case 'pick':if(L.st!=='ask')break;L.sel=+d.i;{const q=L.qs[L.i];if(q.t==='m2w'||q.t==='fill'||q.t==='aud')play([[W[q.o[L.sel]][0],'f']])}renderL();break;
+  case 'tile':if(L.st!=='ask')break;L.ans.push(+d.k);play([[L.qs[L.i].tiles[+d.k],'f']]);renderL();break;
+  case 'unt':if(L.st!=='ask')break;L.ans.splice(+d.n,1);renderL();break;
+  case 'mt':{if(L.st!=='ask')break;const q=L.qs[L.i],m=L.m,s=d.s,i=+d.i;m.bad=null;if(s==='e')play([[W[i][0],'f']]);
+    if(!m.a||m.a[0]===s){m.a=[s,i];renderL();break}
+    if(m.a[1]===i){m.done.push(i);m.a=null;sfx('ok');if(m.done.length===q.ws.length){L.st='right';L.combo++;P.stats.v[1]+=1;P.stats.v[0]+=1;P.L=L;save()}}else{m.bad=s+i;m.a=null;sfx('no')}
+    renderL();break}
+  case 'check':check();break;
+  case 'skip':if(L.quiz){quizAns(L.qs[L.i],false);break}grade(L.qs[L.i],false);break;
+  case 'next':next();break;
+  case 'finish':closeL();break;
+  case 'mbuy':if(P.gems>=100){P.gems-=100;P.hearts=5;save()}$('#modal').classList.remove('show');render();break;
+  case 'mprac':$('#modal').classList.remove('show');view='practice';render();if(Object.keys(P.mist).length)startPractice('mist');break;
+  case 'mclose':$('#modal').classList.remove('show');render();break;}
+});
+document.addEventListener('change',e=>{const t=e.target;if(!P)return;if(t.dataset.a==='gslow'&&L){L.gslow=t.checked;return}if(t.dataset.a==='ptime'){P.plan.time=t.value;save();render();toast(t.value?`已設定每天 ${t.value} 學習`:'已取消學習時間');return}if(t.dataset.a==='pexam'){P.plan.exam=t.value;save();render();return}if(t.dataset.a==='vsel'){P[t.dataset.k]=t.value;save();play([[t.dataset.k==='vm'?'Sure, I will send you the report by Friday.':'Could you tell me where the conference room is?',t.dataset.k==='vm'?'m':'f']])}if(t.dataset.a==='vmix'){P.vmix=t.checked;save();render()}});
+document.addEventListener('keydown',e=>{
+  if(!L||e.target.tagName==='INPUT')return;const q=L.qs[L.i];
+  if(e.key==='Enter'){e.preventDefault();if(L.fin)closeL();else if(q&&q.t==='intro')next();else if(L.quiz){if(L.sel!=null)check()}else if(L.st==='ask'){if(q.t==='build'?L.ans.length:L.sel!=null)check()}else next();return}
+  const n=+e.key;if(n>=1&&n<=4&&L.st==='ask'&&q&&q.o&&n<=q.o.length&&q.t!=='build'){L.sel=n-1;renderL()}
+  if(e.key===' '&&q&&['aud','p1','p2','p3','w2m'].includes(q.t)){e.preventDefault();autoplay()}
+});
+function routes(){document.querySelectorAll('.path').forEach(p=>{const o=p.querySelector('svg.route');if(o)o.remove();const r=p.getBoundingClientRect(),ns=[...p.querySelectorAll('.node')];if(ns.length<2)return;
+  const pts=ns.map(n=>{const b=n.getBoundingClientRect();return [b.left-r.left+b.width/2,b.top-r.top+b.height/2,n.classList.contains('done')]});let h='';
+  for(let i=1;i<pts.length;i++){const [x0,y0,d0]=pts[i-1],[x1,y1]=pts[i],my=(y0+y1)/2;h+=`<path d="M${x0} ${y0}C${x0} ${my} ${x1} ${my} ${x1} ${y1}" stroke="${d0?'#ff8a1f':'#cfdde6'}" stroke-width="6" stroke-dasharray="1 12" stroke-linecap="round" fill="none"/>`}
+  p.insertAdjacentHTML('afterbegin',`<svg class="route" width="${r.width}" height="${r.height}" aria-hidden="true">${h}</svg>`)})}
+addEventListener('resize',()=>{if(view==='learn'&&!L)routes()});
+const STAMP=(x,y,r,t,c,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot})" opacity=".6"><circle r="${r}" fill="none" stroke="${c}" stroke-width="5"/><circle r="${r-9}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/><text y="7" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="${r*.42}" fill="${c}">${t}</text></g>`;
+document.body.insertAdjacentHTML('afterbegin',`<div id="bgmap" aria-hidden="true"><svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="760" fill="var(--sea)"/>
+<g stroke="#d6eaf5" stroke-opacity=".8" stroke-width="2" stroke-dasharray="2 12" fill="none">${[120,240,360,480,600].map(y=>`<path d="M0 ${y}H1200"/>`).join('')}${[150,350,550,750,950].map(x=>`<path d="M${x} 0Q${x+60} 380 ${x} 760"/>`).join('')}</g>
+<g fill="var(--land)" stroke="var(--land2)" stroke-width="3" stroke-linejoin="round">
+<path d="M90 150C140 100 260 90 330 120C380 140 370 180 330 200C300 220 310 260 270 280C240 300 220 330 200 340C180 310 150 290 130 250C100 220 70 190 90 150Z"/><path d="M380 80C410 65 450 70 455 95C450 120 410 125 390 110Z"/>
+<path d="M260 350C300 340 340 360 345 400C350 450 320 500 290 570C275 600 260 580 262 540C265 490 240 440 245 400C248 375 250 360 260 350Z"/>
+<path d="M540 130C580 110 640 110 660 140C670 160 640 180 610 185C580 190 550 175 540 160Z"/><path d="M560 220C610 200 680 210 700 250C720 300 690 340 670 390C650 440 630 480 610 490C590 480 590 430 575 390C560 350 520 310 530 270C535 245 545 230 560 220Z"/>
+<path d="M670 120C740 80 880 80 980 100C1060 115 1110 150 1090 190C1070 220 1020 220 1000 250C980 280 950 310 900 310C860 310 840 290 800 300C770 310 760 280 730 270C700 260 690 220 690 190C690 160 660 140 670 120Z"/><path d="M800 300C820 310 830 340 815 370C800 360 790 330 800 300Z"/>
+<path d="M1062 205C1072 200 1080 212 1074 232C1068 247 1056 242 1059 226Z"/><path d="M930 330C960 325 990 340 980 355C960 360 935 350 930 330Z"/><path d="M960 430C1010 410 1080 420 1095 460C1105 500 1060 520 1010 510C970 505 945 480 960 430Z"/></g>
+<circle cx="1036" cy="272" r="7" fill="#ff8a1f" stroke="#fff" stroke-width="3"/>
+<path d="M1036 272Q880 120 620 150" stroke="#ff8a1f" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 10" fill="none" stroke-linecap="round"/>
+${STAMP(1110,640,60,'TOEIC 500','#7fb8dc',12)}${STAMP(80,90,48,'START','#f2a65a',-10)}</svg></div>`);
+setInterval(()=>{if(P&&!L&&!$('#modal').classList.contains('show')){const h=P.hearts;tick();if(P.hearts!==h)render()}},60000);
+render();
+}
+</script>
+</body>
+</html>
