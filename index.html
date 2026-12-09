@@ -211,6 +211,12 @@ body{background:var(--sea)}
 .grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.stat2{display:flex;flex-direction:column;gap:2px;padding:14px}.stat2 small{color:var(--mute);font-size:13px}.stat2 b{font-size:30px;line-height:1.1}.stat2 b i{font-size:16px;font-style:normal;color:var(--mute)}.stat2 span{font-size:13px;color:var(--mute)}.upc{color:#4fa526!important}.dnc{color:#ff8a1f!important}
 .chartsvg{width:100%;height:auto;display:block;margin-top:8px}
 @media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.nav button{position:relative}.ndot{position:absolute;top:8px;left:36px;width:12px;height:12px;border-radius:50%;background:#ff5a5f;border:2px solid #fff}
+.bdg{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:900;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:4px}.bdg svg{width:12px;height:12px}.bdg.ok{background:#e3f8d6;color:#4fa526}.bdg.ok svg path{stroke:#4fa526}.bdg.new{background:#fff1e3;color:#e07208;animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.6}}
+.row.fin{background:#f7fcf3}.row.lockd{opacity:.65}.row .qbar{height:8px;margin-top:6px}
+.wbk{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#eef9ff,#f4fbec)}.wgh{margin:20px 0 10px;font-size:18px;color:#1590cf}
+.st{font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px;vertical-align:3px}.st-weak{background:#ffe3e3;color:#e5484d}.st-mid{background:#e3f5fe;color:#1590cf}.st-good{background:#e3f8d6;color:#4fa526}
+.newnote{margin-top:14px;padding:10px 14px;border-radius:14px;background:#fff1e3;color:#e07208;font-weight:900;display:flex;gap:8px;align-items:center;justify-content:center}.newnote svg{width:26px;height:26px}
 .timer{font-weight:900;color:#1590cf;background:#e3f5fe;padding:4px 10px;border-radius:10px;font-variant-numeric:tabular-nums}
 .rv{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.rv:last-child{border-bottom:0}.rv small{color:#ff8a1f;font-weight:900}
 .ot{transform-origin:50% 95%}.mascot-side .ot,.done .m .ot,.mbox .m .ot,.ph .ot{animation:mochi 2.6s ease-in-out infinite}@keyframes mochi{0%,100%{transform:scale(1,1)}45%{transform:scale(1.05,.94)}60%{transform:scale(.97,1.04)}}
@@ -343,20 +349,238 @@ const P3=[
 {lines:[['W','Did you finish the sales report? The director needs it by three.'],['M','Almost. I just have to add last month\'s figures. I\'ll send it to you by two.']],
  qs:[['What are the speakers discussing?',['A sales report','A business trip','A new product','A job opening']],['When will the man send the report?',['By two o\'clock','By three o\'clock','Tomorrow morning','Next month']]],zh:'女：銷售報告完成了嗎？總監三點前要。　男：快好了，只差加上上個月的數字。我兩點前寄給你。'}];
 
+/* ===== 第 2 站：會議與出差港（W 48–95、P2 20–39、P5 20–39、P1 6–11、P3 3–5） ===== */
+W.push(
+['conference','n.','會議；研討會','The annual conference will be held in Singapore.','年度研討會將在新加坡舉行。'],
+['attend','v.','出席','Twenty managers will attend the meeting.','二十位經理會出席這場會議。'],
+['participant','n.','參與者','Each participant received a name tag.','每位參與者都拿到一個名牌。'],
+['minutes','n.','會議紀錄','Who will take the minutes today?','今天誰負責做會議紀錄？'],
+['reschedule','v.','重新安排時間','We need to reschedule the meeting to Friday.','我們需要把會議改到星期五。'],
+['cancel','v.','取消','The client decided to cancel the appointment.','客戶決定取消會面。'],
+['discuss','v.','討論','Let\'s discuss the budget after lunch.','午餐後我們來討論預算。'],
+['propose','v.','提議','She wants to propose a new marketing plan.','她想提出一個新的行銷計畫。'],
+['decision','n.','決定','The board will make a final decision next week.','董事會下週會做出最終決定。'],
+['opinion','n.','意見','Could you share your opinion on this design?','你可以分享對這個設計的意見嗎？'],
+['agree','v.','同意','Do you agree with the new schedule?','你同意新的時程嗎？'],
+['chair','v./n.','主持；主席','Mr. Wong will chair the meeting.','黃先生將主持會議。'],
+['presentation','n.','簡報','Her presentation about sales was very clear.','她關於業績的簡報非常清楚。'],
+['slide','n.','投影片','Please look at the next slide.','請看下一張投影片。'],
+['projector','n.','投影機','The projector in Room 3 is not working.','三號會議室的投影機壞了。'],
+['figure','n.','數字','This figure shows our sales for May.','這個數字是我們五月的銷售額。'],
+['increase','v./n.','增加','We expect a large increase in profits.','我們預期利潤會大幅增加。'],
+['decrease','v./n.','減少','Costs will decrease next quarter.','下一季成本會減少。'],
+['summary','n.','摘要','Please send me a summary of the report.','請寄給我報告的摘要。'],
+['handout','n.','講義','Please take a handout before you sit down.','坐下前請拿一份講義。'],
+['suggest','v.','建議','I suggest that we take a short break.','我建議我們休息一下。'],
+['brief','adj.','簡短的','Let\'s keep this meeting brief.','我們讓這次會議簡短一點。'],
+['detail','n.','細節','Every detail of the plan is important.','計畫的每個細節都很重要。'],
+['goal','n.','目標','Our goal is to finish by June.','我們的目標是在六月前完成。'],
+['business trip','n.','出差','She is on a business trip to Tokyo.','她正在東京出差。'],
+['flight','n.','航班','My flight leaves at seven in the morning.','我的班機早上七點起飛。'],
+['depart','v.','出發；離開','The train will depart from Platform 2.','火車將從第二月台出發。'],
+['arrive','v.','抵達','What time will we arrive in Seoul?','我們幾點會抵達首爾？'],
+['delay','n./v.','延誤','There is a two-hour delay because of the storm.','因為暴風雨延誤了兩小時。'],
+['boarding pass','n.','登機證','Please show your boarding pass at the gate.','請在登機門出示登機證。'],
+['luggage','n.','行李','You can leave your luggage at the front desk.','你可以把行李寄放在櫃台。'],
+['destination','n.','目的地','Our final destination is Bangkok.','我們的最終目的地是曼谷。'],
+['itinerary','n.','行程表','I sent you the itinerary for the trip.','我把這次出差的行程表寄給你了。'],
+['fare','n.','票價','The train fare is cheaper on weekdays.','平日的火車票價比較便宜。'],
+['transportation','n.','交通運輸','The hotel provides free transportation to the airport.','飯店提供免費的機場接駁。'],
+['passenger','n.','乘客','Every passenger must show a ticket.','每位乘客都必須出示車票。'],
+['reservation','n.','預訂','I made a reservation for two nights.','我訂了兩晚的房間。'],
+['accommodation','n.','住宿','The company will pay for your accommodation.','公司會支付你的住宿費。'],
+['check in','v.','辦理入住；報到','You can check in after three in the afternoon.','你下午三點後可以辦理入住。'],
+['front desk','n.','櫃台','Please call the front desk if you need anything.','有需要請打電話到櫃台。'],
+['receipt','n.','收據','Keep the receipt for your expense report.','請保留收據報帳用。'],
+['reimburse','v.','核銷；退還費用','The company will reimburse your travel costs.','公司會核銷你的差旅費。'],
+['expense','n.','費用','A taxi to the airport is a business expense.','搭計程車去機場是業務費用。'],
+['vacancy','n.','空房；職缺','The hotel has no vacancy this weekend.','這家飯店這週末沒有空房。'],
+['local','adj.','當地的','We tried some local food in Hanoi.','我們在河內嚐了一些當地食物。'],
+['overseas','adv./adj.','在海外；國外的','He often travels overseas for work.','他常常因為工作出國。'],
+['rent','v.','租','We will rent a car at the airport.','我們會在機場租車。'],
+['directions','n.','路線指引','Can you give me directions to the hotel?','你可以告訴我去飯店的路怎麼走嗎？'],
+/* ===== 第 3 站：採購客服島（W 96–143） ===== */
+['order','n./v.','訂單；訂購','I would like to order fifty chairs.','我想訂購五十張椅子。'],
+['purchase','v./n.','購買','We purchase paper from a local supplier.','我們向本地供應商購買紙張。'],
+['supplier','n.','供應商','We are looking for a new supplier.','我們正在找新的供應商。'],
+['quote','n.','報價','Could you send us a quote for one hundred units?','可以給我們一百件的報價嗎？'],
+['price','n.','價格','The price includes shipping.','價格包含運費。'],
+['discount','n.','折扣','We offer a discount for large orders.','大量訂購我們有提供折扣。'],
+['invoice','n.','請款單；發票','The invoice is attached to this e-mail.','請款單附在這封電子郵件裡。'],
+['payment','n.','付款','Payment is due within thirty days.','款項須在三十天內支付。'],
+['budget','n.','預算','This purchase is within our budget.','這筆採購在我們的預算內。'],
+['estimate','n./v.','估價','The estimate for the repairs is five hundred dollars.','修繕的估價是五百美元。'],
+['bulk','n.','大量','Buying in bulk saves money.','大量購買可以省錢。'],
+['contract','n.','合約','Both sides signed the contract yesterday.','雙方昨天簽了合約。'],
+['shipment','n.','貨物；出貨','The shipment will arrive on Monday.','這批貨星期一會到。'],
+['deliver','v.','運送','We deliver to all areas of the city.','我們送貨到市區所有地方。'],
+['warehouse','n.','倉庫','The boxes are stored in the warehouse.','箱子存放在倉庫裡。'],
+['inventory','n.','庫存','We check the inventory every Friday.','我們每週五檢查庫存。'],
+['stock','n.','存貨','That item is out of stock right now.','那個商品目前缺貨。'],
+['package','n.','包裹','A package arrived for you this morning.','今天早上有你的包裹。'],
+['track','v.','追蹤','You can track your order online.','你可以在網路上追蹤訂單。'],
+['shipping','n.','運送；運費','Shipping is free for large orders.','大量訂購免運費。'],
+['item','n.','品項','Each item is checked before it leaves.','每個品項出貨前都會檢查。'],
+['quantity','n.','數量','Please check the quantity before you sign.','簽收前請確認數量。'],
+['damaged','adj.','損壞的','Two of the boxes were damaged.','有兩個箱子損壞了。'],
+['replace','v.','更換','We will replace the broken parts for free.','我們會免費更換壞掉的零件。'],
+['customer','n.','顧客','Every customer receives a free gift.','每位顧客都會收到一份贈品。'],
+['complaint','n.','抱怨；客訴','We received a complaint about the noise.','我們收到一則關於噪音的客訴。'],
+['refund','n./v.','退款','You can get a full refund within two weeks.','兩週內可以全額退款。'],
+['exchange','v./n.','換貨；交換','Can I exchange this shirt for a larger size?','我可以把這件襯衫換成大一號的嗎？'],
+['warranty','n.','保固','This printer has a two-year warranty.','這台印表機有兩年保固。'],
+['policy','n.','政策；規定','Please read our return policy.','請閱讀我們的退貨規定。'],
+['apologize','v.','道歉','We apologize for the late delivery.','我們為延遲送達致歉。'],
+['inconvenience','n.','不便','Sorry for the inconvenience.','造成不便很抱歉。'],
+['satisfied','adj.','滿意的','Most customers are satisfied with our service.','大多數顧客對我們的服務感到滿意。'],
+['feedback','n.','意見回饋','Thank you for your feedback.','謝謝您的意見回饋。'],
+['issue','n.','問題','Please describe the issue in detail.','請詳細描述這個問題。'],
+['solve','v.','解決','We will solve the problem as soon as possible.','我們會盡快解決問題。'],
+['product','n.','產品','The new product will be launched in March.','新產品將在三月上市。'],
+['launch','v./n.','推出','We plan to launch the website next week.','我們計劃下週推出網站。'],
+['advertise','v.','打廣告','We advertise on social media.','我們在社群媒體上打廣告。'],
+['brochure','n.','小冊子','Please take a brochure at the entrance.','請在入口處拿一份小冊子。'],
+['sample','n.','樣品','Can you send us a free sample?','可以寄給我們免費樣品嗎？'],
+['competitor','n.','競爭對手','Our competitor lowered its prices.','我們的競爭對手降價了。'],
+['sales','n.','銷售額；銷售','Our sales went up by twenty percent.','我們的銷售額成長了百分之二十。'],
+['market','n.','市場','The company wants to enter the Asian market.','公司想進入亞洲市場。'],
+['client','n.','客戶','I have lunch with a client today.','我今天和一位客戶吃午餐。'],
+['survey','n.','問卷調查','Please fill out this short survey.','請填寫這份簡短的問卷。'],
+['promotion','n.','促銷；升遷','The holiday promotion ends on Sunday.','假期促銷星期日結束。'],
+['trend','n.','趨勢','Online shopping is a growing trend.','網路購物是逐漸成長的趨勢。']);
+
+P2.push(
+['When does the conference start?','Next Tuesday at nine.','In the main hall.','About two hundred people.','When 問時間，不要被地點或人數吸走。'],
+['Who is going to chair the meeting?','Ms. Patel will.','In Room 4.','It was very long.','Who 問人，答案要有人名或職稱。'],
+['Where is the sales conference being held this year?','In Singapore.','Next month.','Yes, I will attend.','Where 問地點；Wh 問句不能用 Yes/No 回答。'],
+['Why was the flight delayed?','Because of the bad weather.','At gate twelve.','Two tickets, please.','Why 問原因，常用 Because 開頭。'],
+['Should we take a taxi or the train to the airport?','The train is faster.','Yes, we should.','It is a long flight.','選擇疑問句（A or B）不能用 Yes/No 回答。'],
+['Have you booked a hotel for the trip?','Not yet, I will do it today.','The trip was great.','Yes, I read that book.','間接回答也是正解；小心 book 的另一個意思「書」。'],
+['Could you make copies of the handout?','Sure, how many do you need?','Hand it to me.','The copy room is small.','請求的問句，回答答應或拒絕；小心 hand 的字面陷阱。'],
+['How long is the flight to London?','About twelve hours.','Two hundred dollars.','On Friday morning.','How long 問時間長短。'],
+['Would you like to present first?','I would prefer to go last.','It is a nice present.','Yes, they were all present.','邀請的問句；小心 present 的其他意思「禮物」「出席的」。'],
+['Isn\'t the meeting in Room 3?','No, it was moved to Room 5.','The room is very bright.','At three o\'clock.','否定疑問句照一般問句回答；不要被數字 3 吸走。'],
+['What did you think of the presentation?','It was very informative.','In the meeting room.','Mr. Kim gave it.','What did you think 問意見，要選評價。'],
+['Where can I pick up my boarding pass?','At the check-in counter.','Ten minutes ago.','Yes, I passed it.','Where 問地點；小心 pass 的字面陷阱。'],
+['Let\'s discuss this at tomorrow\'s meeting.','That sounds like a good idea.','Yesterday afternoon.','It is on the second floor.','提議句，回答同意或不同意。'],
+['Who is picking up the clients at the airport?','I asked Tom to do it.','Their flight number is 205.','It is a big airport.','Who 問人；「我請 Tom 去了」這種間接回答也對。'],
+['When will you be back from Tokyo?','On Thursday evening.','By plane.','For a conference.','When 問時間；By plane 是方式、For a conference 是目的。'],
+['How did you get to the hotel?','I took a shuttle bus.','It was very comfortable.','Room 512.','How 問方式。'],
+['Do you have the minutes from last week\'s meeting?','Yes, I will e-mail them to you.','About thirty minutes.','It was last Friday.','minutes 有兩個意思：會議紀錄／分鐘，這裡是會議紀錄。'],
+['Why don\'t we take a short break?','Good idea, I need some coffee.','Because it broke.','It is very short.','Why don\'t we... 是提議，不是問原因。'],
+['Is there a direct flight to Seattle?','No, you have to change planes in Tokyo.','Directly to my office.','The flight attendant.','先回答 Yes/No 再補充說明。'],
+['The projector is not working.','Let me call the technician.','It is a great project.','Twelve slides.','直述句要選合理反應；小心 project 和 projector。'],
+/* 第 3 站 */
+['When will the shipment arrive?','By the end of the week.','From our supplier in Ohio.','Twenty boxes.','When 問時間，不要被地點和數量吸走。'],
+['Who is our contact at the supplier?','Mr. Lee in the sales department.','Yes, I will contact them.','About five suppliers.','Who 問人；Wh 問句不能用 Yes 回答。'],
+['Where should I send the invoice?','To the accounting office.','Last Monday.','It is two hundred dollars.','Where 問地點。'],
+['Why was my order canceled?','The item was out of stock.','Order number 52.','In the warehouse.','Why 問原因，不一定以 Because 開頭。'],
+['Would you like to pay by cash or credit card?','Credit card, please.','Yes, I would.','It is in my wallet.','選擇疑問句不能用 Yes/No 回答。'],
+['How much is the shipping fee?','It is free for large orders.','It takes three days.','By express mail.','How much 問價錢。'],
+['Can I return this jacket?','Yes, if you have the receipt.','It is a nice jacket.','I will return at five.','請求的問句；小心 return 的另一個意思「回來」。'],
+['Have you checked the inventory yet?','I am doing it now.','In the stock room.','It is a long list.','「正在做」這種間接回答也是正解。'],
+['Isn\'t this item on sale?','Yes, it is twenty percent off.','The salesperson just left.','It is in aisle six.','否定疑問句照一般問句回答；小心 sale 和 salesperson。'],
+['Which supplier offers the best price?','Greenfield Paper does.','About ten percent.','Yes, it is a good price.','Which 問「哪一個」，答案要指出對象。'],
+['Could you track this package for me?','Sure, what is the tracking number?','We packed it yesterday.','The train track is closed.','請求的問句；小心 track 的另一個意思「軌道」。'],
+['How many units should we order?','About five hundred.','Order them online.','Next week.','How many 問數量。'],
+['The printer we bought is broken.','Let\'s ask for a replacement.','It is a brown printer.','Print it twice.','直述句選合理反應，例如提出解決方法。'],
+['When does the warranty expire?','Next March.','At the service center.','It is a good warranty.','When 問時間。'],
+['Why don\'t we ask for a discount?','That is worth a try.','Because it was cheap.','Count them again.','Why don\'t we... 是提議；小心 discount 和 count。'],
+['Who handles customer complaints?','Our service team does.','Yes, many customers.','The complaint was long.','Who 問人或部門。'],
+['Do you want the brochure in color or black and white?','Color would be better.','Yes, please.','It is a new brochure.','選擇疑問句不能用 Yes/No 回答。'],
+['Where is the closest warehouse?','Near the harbor.','Since last year.','It is very large.','Where 問地點。'],
+['Has the client signed the contract?','She will sign it this afternoon.','The sign is on the door.','A one-year contract.','間接回答也是正解；小心 sign 的另一個意思「招牌」。'],
+['We received a complaint about late deliveries.','I will look into it right away.','Late at night.','Yes, I received it.','直述句選合理反應；小心重複出現的 late、received。']);
+
+P5.push(
+['The meeting has been ____ until next Monday.',['postponed','postpone','postponing','postpones'],0,'被動語態','has been + 過去分詞，表示「被延期」。'],
+['Please ____ your seat belt during the flight.',['fasten','fastening','fastened','to fasten'],0,'文法','Please 後面接原形動詞。'],
+['All participants must register ____ the conference begins.',['before','during','between','among'],0,'連接詞','空格後是完整句子，用連接詞 before；during 後面接名詞。'],
+['Mr. Park gave a very ____ presentation.',['impress','impressed','impressive','impression'],2,'詞性','修飾名詞要用形容詞 impressive「令人印象深刻的」。'],
+['The flight to Paris was delayed ____ two hours.',['for','since','at','on'],0,'介系詞','for + 一段時間。'],
+['We need a room that is ____ enough for fifty people.',['large','largely','largest','enlarge'],0,'詞性','enough 前面放形容詞。'],
+['Ms. Diaz is ____ to arrive at the airport at 6 p.m.',['expected','expect','expecting','expectation'],0,'被動語態','be expected to 預計會。'],
+['The hotel is located ____ the train station.',['near','nearly','nearby','nearest'],0,'介系詞','near 是介系詞，後面接名詞；nearly 是「幾乎」。'],
+['If the weather is bad, the flight ____ canceled.',['will be','was','has','being'],0,'時態','if 子句用現在式，主要子句用未來式，被動用 will be。'],
+['Each employee ____ a copy of the agenda.',['receives','receive','receiving','have received'],0,'主詞動詞一致','Each + 單數名詞，動詞要加 s。'],
+['Travel costs will be reimbursed ____ you submit the receipts.',['once','despite','during','because of'],0,'連接詞','once「一旦…就」後面接句子。'],
+['The manager asked us to keep the meeting ____.',['brief','briefly','briefing','briefs'],0,'詞性','keep + 受詞 + 形容詞。'],
+['Both the train ____ the bus go to the airport.',['and','or','nor','but'],0,'連接詞','both A and B 兩者都。'],
+['The conference room is ____ booked for Friday.',['already','yet','still','ever'],0,'副詞','already 已經，用在肯定句。'],
+['Please let me know ____ you need a ride to the airport.',['if','unless','although','so'],0,'連接詞','let me know if…「如果…請告訴我」。'],
+['This is the ____ hotel I have ever stayed at.',['best','better','good','well'],0,'最高級','I have ever… 常搭配最高級 best。'],
+['Mr. Tan prefers flying ____ taking the train.',['to','than','with','for'],0,'文法','prefer A to B 比較喜歡 A 勝過 B。'],
+['The presentation slides were prepared ____ Ms. Lopez.',['by','with','from','of'],0,'被動語態','被動語態的動作者用 by。'],
+['We should leave early ____ we do not miss the flight.',['so that','such as','even if','as well'],0,'連接詞','so that「以便」後面接句子。'],
+['Ms. Cho, ____ team won the award, will speak first.',['whose','who','which','whom'],0,'關係代名詞','後面接名詞 team，表示「她的團隊」用 whose。'],
+/* 第 3 站 */
+['We offer free shipping on orders ____ 100 dollars.',['over','during','between','among'],0,'介系詞','over「超過」。'],
+['The customer asked for a ____ because the item was damaged.',['refund','refunded','refunding','refundable'],0,'詞性','冠詞 a 後面接名詞。'],
+['Please contact us if you are not ____ with our service.',['satisfied','satisfy','satisfying','satisfaction'],0,'詞性','be satisfied with「對…滿意」。'],
+['The supplier ____ the order last Friday.',['shipped','ships','will ship','shipping'],0,'時態','last Friday 是過去時間，用過去式。'],
+['Our new printer is ____ cheaper than the old one.',['much','very','many','most'],0,'比較級','修飾比較級用 much，不能用 very。'],
+['We apologize ____ the delay in your delivery.',['for','to','with','at'],0,'介系詞','apologize for「為…道歉」。'],
+['All our products come ____ a one-year warranty.',['with','by','at','on'],0,'介系詞','come with「附有」。'],
+['The price ____ tax and delivery.',['includes','including','include','inclusion'],0,'主詞動詞一致','主詞 The price 是單數，動詞要加 s。'],
+['Customers can return items ____ thirty days of purchase.',['within','during','until','since'],0,'介系詞','within「在…之內」。'],
+['Ms. Reed handled the complaint very ____.',['professionally','professional','profession','professionals'],0,'詞性','修飾動詞 handled 要用副詞。'],
+['The shipment was delayed ____ a problem at the port.',['because of','because','although','so'],0,'連接詞','後面是名詞片語，用 because of。'],
+['Our sales ____ by fifteen percent last quarter.',['increased','increase','increasing','will increase'],0,'時態','last quarter 是過去時間，用過去式。'],
+['If you have any questions, ____ free to call us.',['feel','feeling','felt','to feel'],0,'文法','祈使句用原形動詞：feel free to…'],
+['We need ____ more paper before Friday.',['to order','ordering','ordered','order'],0,'文法','need to + 原形動詞。'],
+['The new product was ____ received by customers.',['well','good','better','best'],0,'詞性','修飾過去分詞 received 用副詞 well。'],
+['Mr. Kim is the person ____ handles all large orders.',['who','which','whose','whom'],0,'關係代名詞','先行詞是人，而且空格當主詞，用 who。'],
+['The damaged boxes ____ replaced tomorrow.',['will be','will','have','being'],0,'被動語態','箱子「被」更換，用 will be + 過去分詞。'],
+['Our prices are lower than ____ of our competitors.',['those','that','these','this'],0,'代名詞','代替複數名詞 prices，用 those。'],
+['Please fill out the survey ____ we can improve our service.',['so that','such as','as if','even though'],0,'連接詞','so that「以便」。'],
+['The supplier gave us a discount ____ we ordered in bulk.',['because','because of','despite','due to'],0,'連接詞','後面是完整句子，用 because。']);
+
+P1.push(
+['handshake',['Two people are shaking hands.','Two people are sitting at a desk.','A man is opening a door.','A woman is pouring some water.']],
+['suitcase',['A man is pulling a suitcase.','A man is lifting a suitcase onto a shelf.','A man is opening a suitcase.','A man is buying a ticket.']],
+['whiteboard',['A woman is writing on a whiteboard.','A woman is hanging a picture.','A woman is reading a newspaper.','A woman is closing the blinds.']],
+['seated',['Some people are seated around a table.','Some people are standing in line.','Chairs are stacked against the wall.','A man is serving coffee.']],
+['schedule',['A man is looking at a schedule board.','A man is talking to a ticket agent.','A man is sitting on a bench.','A man is fixing a sign.']],
+['hotel',['A woman is handing over a key card.','A woman is cleaning a room.','A woman is carrying some luggage.','A woman is making a bed.']],
+/* 第 3 站 */
+['cart',['A man is pushing a cart.','A man is loading a truck.','A man is climbing a ladder.','A man is counting money.']],
+['shelf',['A woman is putting items on a shelf.','A woman is taking off her coat.','Some shelves are being removed.','A woman is paying at a register.']],
+['cashier',['A customer is paying at a counter.','A customer is trying on a jacket.','A cashier is locking the door.','A customer is opening a box.']],
+['headset',['A woman is wearing a headset.','A woman is putting on glasses.','A woman is filing some documents.','A woman is walking outside.']],
+['deliver',['A man is delivering a package.','A man is opening an envelope.','A woman is mailing a letter.','Some packages are on a truck.']],
+['clipboard',['A man is checking a list.','A man is lifting some boxes.','A man is painting a wall.','Some boxes are being unloaded.']]);
+
+P3.push(
+{lines:[['W','Hi Mark, are you ready for the client presentation this afternoon?'],['M','Almost. I am still updating the sales figures on the last two slides.']],
+ qs:[['What is the man preparing?',['A presentation','A sales contract','A job interview','A business trip']],['What does the man still need to do?',['Update some figures','Book a meeting room','Call a client','Print the handouts']]],zh:'女：Mark，今天下午的客戶簡報準備好了嗎？　男：快好了，我還在更新最後兩張投影片的銷售數字。'},
+{lines:[['M','Excuse me, my flight to Osaka was canceled. Can I get on another flight today?'],['W','Let me check. There is one at 6 p.m., but you will need to change planes in Taipei.']],
+ qs:[['What problem does the man have?',['His flight was canceled.','He lost his luggage.','He missed his train.','His hotel is full.']],['What does the woman say about the 6 p.m. flight?',['It is not a direct flight.','It is fully booked.','It leaves from another airport.','It costs more money.']]],zh:'男：不好意思，我飛大阪的班機取消了，今天可以改搭別班嗎？　女：我查一下。晚上六點有一班，不過要在台北轉機。'},
+{lines:[['W','Front desk, how can I help you?'],['M','Hi, this is Room 805. Could I have a wake-up call at six tomorrow? I need to catch an early train.']],
+ qs:[['Where does the woman most likely work?',['At a hotel','At a train station','At a restaurant','At an airport']],['Why does the man need to get up early?',['To catch a train','To attend a meeting','To go jogging','To meet a client']]],zh:'女：櫃台您好，請問需要什麼服務？　男：你好，我是 805 號房。明天六點可以打電話叫我起床嗎？我要趕早班火車。'},
+{lines:[['M','Hello, I am calling about order 4521. It was supposed to arrive yesterday, but I have not received it.'],['W','I am sorry about that. It looks like the shipment was delayed. It should arrive tomorrow morning.']],
+ qs:[['Why is the man calling?',['His order has not arrived.','He wants to cancel an order.','He received the wrong item.','He needs a refund.']],['When will the order arrive?',['Tomorrow morning','This afternoon','Next week','Yesterday']]],zh:'男：你好，我打來問 4521 號訂單，應該昨天到，但我還沒收到。　女：很抱歉，看起來出貨延誤了，明天早上應該會送到。'},
+{lines:[['W','We need to order more printer paper. Should we buy from the same supplier?'],['M','Actually, Office Plus gave us a lower quote, and they offer free shipping.']],
+ qs:[['What are the speakers discussing?',['Ordering supplies','Repairing a printer','Hiring a new employee','Planning a trip']],['Why does the man suggest Office Plus?',['It has a lower price.','It is closer to the office.','It delivers on weekends.','It has more products.']]],zh:'女：我們要再訂印表機紙了，要跟同一家供應商買嗎？　男：其實 Office Plus 的報價比較低，而且免運費。'},
+{lines:[['M','Hi, I bought this coffee maker last week, but it stopped working.'],['W','It is still under warranty, so we can replace it for free. Do you have your receipt?']],
+ qs:[['What is the problem?',['A product is broken.','A bill is wrong.','A store is closed.','An order is late.']],['What does the woman ask for?',['A receipt','A phone number','A credit card','An order number']]],zh:'男：你好，我上週買了這台咖啡機，可是它壞了。　女：還在保固期內，我們可以免費換新。請問有收據嗎？'});
+
+const mkU=(id,name,st,desc,c,o,nm)=>({id,name,st,desc,c,v:[o.w,o.w+48],p2:[o.p2,o.p2+20],p5:[o.p5,o.p5+20],p1:[o.p1,o.p1+6],p3:[o.p3,o.p3+3],lessons:[
+ {id:'a',name:nm[0],type:'vocab',from:o.w,to:o.w+12,icon:'book',desc:nm[1]},
+ {id:'b',name:nm[2],type:'vocab',from:o.w+12,to:o.w+24,icon:'book',desc:nm[3]},
+ {id:'c',name:'應答問題 Part 2',type:'p2',from:o.p2,to:o.p2+10,vp:[o.w,o.w+24],icon:'ear',desc:nm[10]||'聽懂開頭的疑問詞，避開常見陷阱'},
+ {id:'d',name:'句子填空 Part 5',type:'p5',from:o.p5,to:o.p5+10,icon:'pen',desc:nm[8]},
+ {id:'e',name:nm[4],type:'vocab',from:o.w+24,to:o.w+36,icon:'book',desc:nm[5]},
+ {id:'f',name:'照片描述 Part 1',type:'p1',from:o.p1,to:o.p1+6,p2x:[o.p2+10,o.p2+20],icon:'cam',desc:'看圖聽描述，搭配 Part 2 練習'},
+ {id:'g',name:nm[6],type:'vocab',from:o.w+36,to:o.w+48,icon:'book',desc:nm[7]},
+ {id:'h',name:'句子填空進階',type:'p5',from:o.p5+10,to:o.p5+20,icon:'pen',desc:nm[9]},
+ {id:'i',name:'簡短對話 Part 3',type:'p3',from:o.p3,to:o.p3+3,vp:[o.w+36,o.w+48],icon:'chat',desc:'兩人對話，練習抓關鍵字'},
+ {id:'j',name:'單元挑戰',type:'mix',icon:'trophy',desc:'綜合 15 題，雙倍 XP'}]});
 const UNITS=[
-{id:'u1',name:'第 1 站・辦公室城',st:'OFFICE',desc:'同事、任務、人事、溝通，多益最常出現的職場情境',c:'#29b6f6',lessons:[
- {id:'a',name:'辦公室與設備',type:'vocab',from:0,to:12,icon:'book',desc:'12 個核心單字：同事、主管、影印機…'},
- {id:'b',name:'工作任務',type:'vocab',from:12,to:24,icon:'book',desc:'12 個核心單字：提交、批准、截止…'},
- {id:'c',name:'應答問題 Part 2',type:'p2',from:0,to:10,icon:'ear',desc:'聽懂 Who、When、Where 開頭，避開陷阱'},
- {id:'d',name:'句子填空 Part 5',type:'p5',from:0,to:10,icon:'pen',desc:'詞性、介系詞、時態，閱讀最好拿分'},
- {id:'e',name:'人事與招募',type:'vocab',from:24,to:36,icon:'book',desc:'12 個核心單字：雇用、應徵者、升職…'},
- {id:'f',name:'照片描述 Part 1',type:'p1',from:0,to:6,icon:'cam',desc:'看圖聽描述，搭配 Part 2 練習'},
- {id:'g',name:'溝通與聯絡',type:'vocab',from:36,to:48,icon:'book',desc:'12 個核心單字：回覆、通知、議程…'},
- {id:'h',name:'句子填空進階',type:'p5',from:10,to:20,icon:'pen',desc:'連接詞、關係代名詞、比較級'},
- {id:'i',name:'簡短對話 Part 3',type:'p3',from:0,to:3,icon:'chat',desc:'兩人對話，練習抓關鍵字'},
- {id:'j',name:'單元挑戰',type:'mix',icon:'trophy',desc:'綜合 15 題，雙倍 XP'}]},
-{id:'u2',name:'第 2 站・會議與出差港',st:'MEETING',desc:'會議、簡報、訂機票、飯店，下一版加入',c:'#6cc63f',soon:true,lessons:[{id:'a',name:'會議',icon:'book'},{id:'b',name:'簡報',icon:'ear'},{id:'c',name:'出差',icon:'pen'}]},
-{id:'u3',name:'第 3 站・採購客服島',st:'SERVICE',desc:'訂單、出貨、退換貨、客訴，下一版加入',c:'#6c7bff',soon:true,lessons:[{id:'a',name:'採購',icon:'book'},{id:'b',name:'客服',icon:'chat'}]}];
+mkU('u1','第 1 站・辦公室城','OFFICE','同事、任務、人事、溝通，多益最常出現的職場情境','#29b6f6',{w:0,p2:0,p5:0,p1:0,p3:0},['辦公室與設備','12 個核心單字：同事、主管、影印機…','工作任務','12 個核心單字：提交、批准、截止…','人事與招募','12 個核心單字：雇用、應徵者、升職…','溝通與聯絡','12 個核心單字：回覆、通知、議程…','詞性、介系詞、時態，閱讀最好拿分','連接詞、關係代名詞、比較級','聽懂 Who、When、Where 開頭，避開陷阱']),
+mkU('u2','第 2 站・會議與出差港','MEETING','會議、簡報、出差、飯店，商務往來必備','#6cc63f',{w:48,p2:20,p5:20,p1:6,p3:3},['會議','12 個核心單字：出席、會議紀錄、改期…','簡報與討論','12 個核心單字：投影片、數字、摘要…','出差與交通','12 個核心單字：航班、登機證、行程表…','住宿與報帳','12 個核心單字：預訂、收據、核銷…','被動語態、介系詞、詞性','連接詞、關係代名詞、最高級']),
+mkU('u3','第 3 站・採購客服島','SERVICE','訂單、出貨、退換貨、客訴，客服採購一次搞定','#6c7bff',{w:96,p2:40,p5:40,p1:12,p3:6},['採購與訂單','12 個核心單字：供應商、報價、請款單…','出貨與庫存','12 個核心單字：倉庫、庫存、追蹤…','客戶服務','12 個核心單字：客訴、退款、保固…','銷售與行銷','12 個核心單字：產品、推出、促銷…','介系詞、詞性、時態','被動語態、代名詞、連接詞'])];
+const unitOf=i=>UNITS.find(u=>i>=u.v[0]&&i<u.v[1])||UNITS[0];
+const vpoolOf=i=>{const u=unitOf(i);return range(u.v[0],u.v[1])};
 
 /* ================= 圖示 ================= */
 const I={
@@ -422,6 +646,28 @@ room:room+'<rect x="40" y="24" width="80" height="60" rx="4" fill="#fff" stroke=
 water:room+'<rect x="220" y="24" width="70" height="60" rx="4" fill="#fff" stroke="#bfd0dd" stroke-width="3"/><path d="M212 150h44l-6 34h-32z" fill="#e07b0c"/><path d="M234 150q-30-30-14-60q10 30 14 60M234 150q20-36 30-50q2 30-30 50M234 150q-4-40 4-66q12 30-4 66" fill="#14b37d"/>'+legs(110,'#6b4a33')+'<rect x="90" y="86" width="40" height="58" rx="14" fill="#14b37d"/>'+head(110,66,HR,1)+'<path d="M126 100 L158 104" stroke="#14b37d" stroke-width="10" stroke-linecap="round"/><g transform="rotate(24 175 104)"><rect x="160" y="92" width="34" height="26" rx="6" fill="#2fa8f0"/><path d="M194 98l22-8" stroke="#2fa8f0" stroke-width="5"/><path d="M158 98q-8 6 2 12" stroke="#1688c9" stroke-width="4" fill="none"/></g><circle cx="158" cy="105" r="6" fill="'+SK+'"/><path d="M216 104l2 8M222 108l2 8M210 110l2 8" stroke="#2fa8f0" stroke-width="3" stroke-linecap="round"/>',
 boxes:room+'<rect x="250" y="120" width="44" height="48" rx="3" fill="#c98a3c"/><path d="M250 136h44" stroke="#a96d26" stroke-width="2"/>'+legs(150,'#33415c')+'<rect x="130" y="86" width="40" height="58" rx="14" fill="#e5484d"/>'+head(150,66,HR)+'<rect x="122" y="96" width="56" height="34" rx="3" fill="#d79a4c"/><rect x="126" y="126" width="50" height="30" rx="3" fill="#c98a3c"/><path d="M150 96v34M151 126v30" stroke="#a96d26" stroke-width="2"/><circle cx="122" cy="128" r="6" fill="'+SK+'"/><circle cx="178" cy="128" r="6" fill="'+SK+'"/>'};
 const scene=k=>`<svg class="scene" viewBox="0 0 320 200" role="img" aria-label="照片題情境圖">${SCN[k]}</svg>`;
+/* ===== 第 2、3 站照片題場景 ===== */
+{
+const arm=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="10" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="6" fill="${SK}"/>`;
+const body=(x,c)=>`<rect x="${x-20}" y="86" width="40" height="58" rx="14" fill="${c}"/>`;
+const person=(x,shirt,pants,hr,long)=>legs(x,pants)+body(x,shirt)+head(x,66,hr,long);
+const win='<rect x="24" y="22" width="272" height="70" rx="6" fill="#dff1fb" stroke="#bfd0dd" stroke-width="3"/><path d="M92 22v70M160 22v70M228 22v70" stroke="#bfd0dd" stroke-width="3"/>';
+const shelves=(x,w)=>`<rect x="${x}" y="24" width="${w}" height="146" fill="#d9b98a"/>`+[60,104,148].map(y=>`<rect x="${x}" y="${y}" width="${w}" height="6" fill="#a67c4e"/>`).join('');
+Object.assign(SCN,{
+handshake:room+'<rect x="230" y="26" width="60" height="50" rx="4" fill="#fff" stroke="#bfd0dd" stroke-width="3"/>'+person(118,'#2fa8f0','#33415c',HR)+person(202,'#ff9b2f','#6b4a33',HR,1)+arm(134,98,158,114,'#2fa8f0')+arm(186,98,163,114,'#ff9b2f'),
+suitcase:room+win+person(130,'#6c7bff','#33415c',HR)+'<path d="M146 98L186 122" stroke="#6c7bff" stroke-width="10" stroke-linecap="round"/><path d="M190 124V112" stroke="#555" stroke-width="3"/><rect x="176" y="124" width="40" height="52" rx="6" fill="#e5484d"/><path d="M188 128v44M204 128v44" stroke="#b8343a" stroke-width="2"/><circle cx="182" cy="180" r="4" fill="#333"/><circle cx="210" cy="180" r="4" fill="#333"/><circle cx="188" cy="122" r="6" fill="'+SK+'"/>',
+whiteboard:room+'<rect x="138" y="26" width="160" height="102" rx="5" fill="#fff" stroke="#bfd0dd" stroke-width="3"/><path d="M156 50h70M156 66h96M156 82h52M156 98h84" stroke="#2fa8f0" stroke-width="4" stroke-linecap="round"/>'+person(100,'#14b37d','#6b4a33',HR,1)+arm(116,96,150,62,'#14b37d')+'<rect x="148" y="52" width="5" height="14" rx="2" fill="#e5484d" transform="rotate(30 150 59)"/>',
+seated:room+'<rect x="40" y="22" width="80" height="56" rx="4" fill="#fff" stroke="#bfd0dd" stroke-width="3"/>'+[[90,'#2fa8f0',0],[160,'#ff9b2f',1],[230,'#6c7bff',0]].map(([x,c,l])=>body(x,c).replace('y="86"','y="96"')+head(x,76,l?'#6b4a33':HR,l)).join('')+'<rect x="40" y="128" width="240" height="16" rx="5" fill="#b9845a"/><rect x="56" y="144" width="10" height="40" fill="#9d6f49"/><rect x="254" y="144" width="10" height="40" fill="#9d6f49"/>'+[90,160,230].map(x=>`<path d="M${x-18} 128l6-20h24l6 20z" fill="#8f9baa"/>`).join(''),
+schedule:room+'<rect x="24" y="18" width="186" height="96" rx="6" fill="#26323f"/>'+[34,52,70,88].map(y=>`<rect x="36" y="${y}" width="66" height="8" rx="2" fill="#ffc233"/><rect x="110" y="${y}" width="34" height="8" rx="2" fill="#7fd6cb"/><rect x="152" y="${y}" width="46" height="8" rx="2" fill="#fff" opacity=".7"/>`).join('')+legs(252,'#33415c')+body(252,'#e5484d')+'<circle cx="252" cy="66" r="17" fill="'+SK+'"/><path d="M235 66Q233 46 252 46Q271 46 269 64Q262 56 252 56Q242 56 235 66Z" fill="'+HR+'"/><path d="M262 110l14 26" stroke="#e5484d" stroke-width="10" stroke-linecap="round"/><rect x="270" y="132" width="26" height="36" rx="5" fill="#29b6f6"/>',
+hotel:room+'<rect x="52" y="28" width="80" height="40" rx="4" fill="#fff" stroke="#bfd0dd" stroke-width="3"/><path d="M62 42h60M62 54h40" stroke="#ffc233" stroke-width="4"/>'+body(110,'#6c7bff').replace('y="86"','y="80"')+head(110,62,HR,1)+'<rect x="30" y="118" width="170" height="60" rx="4" fill="#b9845a"/><rect x="30" y="112" width="170" height="10" rx="3" fill="#d6a46c"/>'+arm(126,94,176,108,'#6c7bff')+'<rect x="172" y="98" width="20" height="13" rx="2" fill="#fff" stroke="#29b6f6" stroke-width="2"/>'+person(250,'#ff9b2f','#33415c',HR)+arm(234,98,200,110,'#ff9b2f'),
+cart:'<rect width="320" height="200" fill="#f1eadf"/><rect y="168" width="320" height="32" fill="#d8cdbd"/>'+shelves(220,90)+'<rect x="232" y="36" width="24" height="22" fill="#c98a3c"/><rect x="262" y="80" width="30" height="22" fill="#c98a3c"/><rect x="236" y="124" width="26" height="22" fill="#c98a3c"/>'+person(100,'#ff9b2f','#33415c',HR)+arm(116,100,150,112,'#ff9b2f')+'<path d="M150 112h10l8 38h56l6-30h-64" stroke="#555" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="172" y="124" width="22" height="22" fill="#c98a3c"/><rect x="196" y="118" width="24" height="28" fill="#d79a4c"/><circle cx="176" cy="160" r="6" fill="#333"/><circle cx="216" cy="160" r="6" fill="#333"/>',
+shelf:room+shelves(180,120)+'<rect x="196" y="38" width="24" height="22" fill="#e5484d"/><rect x="250" y="36" width="30" height="24" fill="#29b6f6"/><rect x="190" y="82" width="28" height="22" fill="#6cc63f"/><rect x="262" y="124" width="26" height="24" fill="#ffc233"/>'+person(120,'#e5484d','#33415c',HR,1)+arm(136,96,226,90,'#e5484d')+'<rect x="222" y="76" width="26" height="24" fill="#6c7bff"/>',
+cashier:room+'<rect x="170" y="120" width="150" height="58" fill="#b9845a"/><rect x="170" y="114" width="150" height="10" fill="#d6a46c"/><rect x="236" y="84" width="52" height="32" rx="4" fill="#8f9baa"/><rect x="242" y="90" width="40" height="12" rx="2" fill="#7fd6cb"/><circle cx="296" cy="72" r="15" fill="'+SK+'"/><path d="M281 72Q281 54 296 54Q311 54 311 70Q304 62 296 62Q288 62 281 72Z" fill="'+HR+'"/><rect x="280" y="86" width="34" height="30" rx="10" fill="#14b37d"/>'+person(110,'#6c7bff','#6b4a33',HR,1)+arm(126,98,176,110,'#6c7bff')+'<rect x="172" y="102" width="20" height="13" rx="2" fill="#ffc233"/>',
+headset:room+'<rect x="196" y="58" width="76" height="52" rx="5" fill="#26323f"/><rect x="202" y="64" width="64" height="40" rx="3" fill="#7fd6cb"/><rect x="228" y="110" width="12" height="18" fill="#8f9baa"/>'+body(150,'#ff9b2f').replace('y="86"','y="90"')+head(150,70,HR,1)+'<path d="M131 70Q131 44 150 44Q169 44 169 70" stroke="#26323f" stroke-width="5" fill="none"/><rect x="125" y="64" width="9" height="16" rx="4" fill="#26323f"/><rect x="166" y="64" width="9" height="16" rx="4" fill="#26323f"/><path d="M130 78Q132 92 146 90" stroke="#26323f" stroke-width="3" fill="none"/><circle cx="147" cy="90" r="3.5" fill="#26323f"/><rect x="60" y="128" width="230" height="12" rx="3" fill="#b9845a"/><rect x="70" y="140" width="9" height="40" fill="#9d6f49"/><rect x="270" y="140" width="9" height="40" fill="#9d6f49"/>',
+deliver:room+'<rect x="226" y="20" width="80" height="150" fill="#fff" stroke="#bfd0dd" stroke-width="4"/><rect x="232" y="26" width="68" height="144" fill="#cfe6ee"/>'+person(266,'#14b37d','#6b4a33',HR,1)+person(130,'#8a6a52','#33415c',HR)+'<path d="M146 100H184" stroke="#8a6a52" stroke-width="10" stroke-linecap="round"/><path d="M250 100H222" stroke="#14b37d" stroke-width="10" stroke-linecap="round"/><rect x="182" y="84" width="44" height="34" rx="3" fill="#d79a4c"/><path d="M182 96h44M204 84v34" stroke="#a96d26" stroke-width="2"/>',
+clipboard:'<rect width="320" height="200" fill="#f1eadf"/><rect y="168" width="320" height="32" fill="#d8cdbd"/><rect x="30" y="118" width="50" height="50" fill="#c98a3c"/><rect x="82" y="118" width="50" height="50" fill="#d79a4c"/><rect x="54" y="70" width="50" height="48" fill="#d79a4c"/><path d="M30 134h50M82 134h50M54 86h50" stroke="#a96d26" stroke-width="2"/>'+person(200,'#2fa8f0','#33415c',HR)+'<rect x="212" y="88" width="34" height="44" rx="3" fill="#8a6a52"/><rect x="216" y="94" width="26" height="34" fill="#fff"/><path d="M220 102h18M220 110h18M220 118h12" stroke="#29b6f6" stroke-width="2.5"/>'+arm(186,98,214,116,'#2fa8f0')+arm(214,98,242,110,'#2fa8f0')});
+}
+
 
 /* ================= 存檔 ================= */
 const KEY='toeic-quest-v1';
@@ -504,8 +750,9 @@ function render(){
   if(!P){$('#nav').innerHTML='';$('#rail').innerHTML='';$('#logo').innerHTML='';$('#main').innerHTML=onboard();return}
   tick();
   $('#logo').innerHTML=`${GLOBE}<b class="lg">多益<br>大冒險</b>`;
-  $('#nav').innerHTML=TABS.map(([v,t,i])=>`<button data-a="tab" data-v="${v}" aria-current="${view===v}">${I[i]}<span class="t">${t}</span></button>`).join('');
-  $('#main').innerHTML=`<div class="mtop">${statsBar()}</div>`+({learn:learnV,practice:practiceV,league:leagueV,quests:questV,shop:shopV,me:meV})[view]();
+  const nv=view==='words'?'practice':view,dot=newPractice()>0;
+  $('#nav').innerHTML=TABS.map(([v,t,i])=>`<button data-a="tab" data-v="${v}" aria-current="${nv===v}">${I[i]}<span class="t">${t}</span>${v==='practice'&&dot?'<em class="ndot" aria-label="有新內容"></em>':''}</button>`).join('');
+  $('#main').innerHTML=`<div class="mtop">${statsBar()}</div>`+({learn:learnV,practice:practiceV,words:wordsV,league:leagueV,quests:questV,shop:shopV,me:meV})[view]();
   $('#rail').innerHTML=statsBar()+railV();
   if(view==='learn')requestAnimationFrame(routes);
 }
@@ -518,7 +765,7 @@ function onboard(){
   <p class="sub" style="font-size:14px;margin-top:12px">每個關卡約 3 到 5 分鐘，隨時可以中斷，下次會從中斷的地方繼續。</p></div>
   <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">${DB.ps.length?'<button class="btn g" data-a="cancelAdd">取消</button>':''}<button class="btn" data-a="createP" style="min-width:200px">開始學習</button></div></div>`;
 }
-function lessonState(u,li){const ls=u.lessons[li],key=u.id+ls.id;if(u.soon)return 'lock';if(P.done[key])return 'done';const prev=li?u.id+u.lessons[li-1].id:null;return !prev||P.done[prev]?'open':'lock'}
+function lessonState(u,li){const ls=u.lessons[li],key=u.id+ls.id;if(u.soon)return 'lock';if(P.done[key])return 'done';const ui=UNITS.indexOf(u),prev=li?u.id+u.lessons[li-1].id:ui>0?UNITS[ui-1].id+'j':null;return !prev||P.done[prev]?'open':'lock'}
 function learnV(){
   const e=est(),gp=Math.min(100,P.day.xp/P.goal*100);
   let h='';
@@ -536,7 +783,7 @@ function learnV(){
     u.lessons.forEach((ls,i)=>{const st=lessonState(u,i),x=[0,-55,-80,-55,0,55,80,55][i%8],key=u.id+ls.id;
       h+=`<div class="nodew" style="--x:${x}px">${i===cur?`<div class="go">開始</div>`:''}<button class="node ${st==='lock'?'lock':st==='done'?'done':''}" data-a="node" data-u="${u.id}" data-i="${i}" aria-label="${ls.name}">${i===cur?'<span class="ring on"></span>':''}${st==='lock'?I.lock:I[ls.icon]}${st==='done'?`<span class="crown">${P.done[key]}</span>`:''}</button>
       ${i===cur&&i%8<4?`<div class="mascot-side" style="left:${x>0?-150:130}px;transform:translateY(-60%)">${otto()}</div>`:''}
-      ${openNode===key?`<div class="pop">${st==='lock'?`<h3>${ls.name}</h3><p>${u.soon?'下一版就會加入，敬請期待！':'先完成前面的關卡就會解鎖。'}</p>`:`<h3>${ls.name}</h3><p>${ls.desc}${st==='done'?`・已完成 ${P.done[key]} 次`:''}</p><button class="btn" data-a="start" data-u="${u.id}" data-i="${i}">${st==='done'?'再練一次':'開始'} +${ls.type==='mix'?20:10} XP</button>`}</div>`:''}</div>`});
+      ${openNode===key?`<div class="pop">${st==='lock'?`<h3>${ls.name}</h3><p>${u.soon?'下一版就會加入，敬請期待！':(i===0&&UNITS.indexOf(u)>0?`完成「${UNITS[UNITS.indexOf(u)-1].name}」的單元挑戰就會解鎖。`:'先完成前面的關卡就會解鎖。')}</p>`:`<h3>${ls.name}</h3><p>${ls.desc}${st==='done'?`・已完成 ${P.done[key]} 次`:''}</p><button class="btn" data-a="start" data-u="${u.id}" data-i="${i}">${st==='done'?'再練一次':'開始'} +${ls.type==='mix'?20:10} XP</button>`}</div>`:''}</div>`});
     h+='</div>'});
   return h;
 }
@@ -548,16 +795,30 @@ function railV(){
   <div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:70px;flex:none">${otto(P.day.xp>=P.goal?'cheer':'happy')}</div><p style="margin:0;font-size:15px">${P.day.xp>=P.goal?'今天的目標達成了！多練的每一題都在幫你加分。':`今天還差 ${P.goal-P.day.xp} XP 就達成目標，零碎時間玩一關剛剛好！`}</p></div>`;
 }
 function practiceV(){
-  const due=Object.entries(P.mist).filter(([,m])=>m.due<=Date.now()).length,total=Object.keys(P.mist).length,unl=unlockedPool();
-  const row=(k,ic,c,t,d,n,dis)=>`<div class="row"><div class="ri" style="background:${c}22;--c:${c}"><span style="display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:${c}">${I[ic]}</span></div><div class="rt"><h3>${t}</h3><p>${d}</p></div><button class="btn ${dis?'':'b'}" data-a="prac" data-k="${k}" ${dis?'disabled':''}>${n}</button></div>`;
-  return `<div class="ph"><div style="width:80px">${otto()}</div><div><h2>練習區</h2><p class="sub">不扣愛心。完成錯題複習可以補回 1 顆愛心。</p></div></div><div class="list">
-  ${row('mist','target','#ff5a5f','錯題複習',total?`共 ${total} 題，${due} 題到了該複習的時間`:'目前沒有錯題，太棒了！','練習',!total)}
-  ${row('v','book','#29b6f6','單字專練',`已解鎖 ${unl.v.length} 個單字`,'練習',!unl.v.length)}
-  ${row('p1','cam','#ff9b2f','Part 1 照片描述',`已解鎖 ${unl.p1.length} 題`,'練習',!unl.p1.length)}
-  ${row('p2','ear','#2fa8f0','Part 2 應答問題',`已解鎖 ${unl.p2.length} 題`,'練習',!unl.p2.length)}
-  ${row('p3','chat','#6c7bff','Part 3 簡短對話',`已解鎖 ${unl.p3.length} 組`,'練習',!unl.p3.length)}
-  ${row('p5','pen','#e5484d','Part 5 句子填空',`已解鎖 ${unl.p5.length} 題`,'練習',!unl.p5.length)}</div>
-  <p class="sub" style="font-size:14px;margin-top:14px">錯題會在答錯後 1 天、3 天、7 天自動回到「該複習」清單，答對 3 次就會畢業。</p>`;
+  const due=Object.entries(P.mist).filter(([,m])=>m.due<=Date.now()).length,total=Object.keys(P.mist).length,u=unlockedPool(),wl=u.v.length,weak=u.v.filter(i=>wordStatus(i)==='weak').length;
+  const ic=(icn,c)=>`<div class="ri" style="background:${c}22"><span style="display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:${c}">${I[icn]}</span></div>`;
+  const row=(k,icn,c,t,unit)=>{const st=pStat(k);if(!st.n)return `<div class="row lockd">${ic(icn,'#b8c4cc')}<div class="rt"><h3>${t}</h3><p>${LOCKMSG[k]}</p></div><span class="sub" style="margin:0">尚未解鎖</span></div>`;
+    const badge=st.nw&&(P.pknown||{})[k]!=null?`<span class="bdg new">新內容 +${st.nw}</span>`:st.nw?`<span class="bdg new">新解鎖</span>`:st.done?`<span class="bdg ok">${I.check} 已完成</span>`:'';
+    return `<div class="row ${st.done&&!st.nw?'fin':''}">${ic(icn,c)}<div class="rt"><h3>${t} ${badge}</h3><p>${st.done?`${st.n} ${unit}全部練過了，${st.nw?'有新內容加入！':'破下一關會加入新內容'}`:`已練 ${st.s} / ${st.n} ${unit}`}</p><div class="qbar"><i style="width:${st.n?st.s/st.n*100:0}%;background:${st.done?'#6cc63f':'#29b6f6'}"></i></div></div><button class="btn ${st.done&&!st.nw?'g':'b'}" data-a="prac" data-k="${k}">${st.done&&!st.nw?'再練一次':st.s?'繼續':'開始'}</button></div>`};
+  return `<div class="ph"><div style="width:80px">${otto()}</div><div><h2>練習區</h2><p class="sub">不扣愛心。完成錯題複習可以補回 1 顆愛心。</p></div></div>
+  <div class="card wbk"><div style="width:58px;flex:none">${I.book.replace('<svg','<svg style="width:58px;height:58px;background:#29b6f6;border-radius:16px;padding:8px"')}</div><div style="flex:1"><h3>我的單字本</h3><p class="sub" style="margin:2px 0 0;font-size:14px">${wl?`已學 ${wl} 個單字${weak?`・${weak} 個待加強`:''}`:'完成第一個單字關卡後，學過的單字會收在這裡'}</p></div><button class="btn" data-a="tab" data-v="words" ${wl?'':'disabled'}>打開</button></div>
+  <div class="list" style="margin-top:14px">
+  <div class="row ${total&&!due?'fin':''}">${ic('target','#ff5a5f')}<div class="rt"><h3>錯題複習 ${total&&!due?`<span class="bdg ok">${I.check} 今日完成</span>`:due?`<span class="bdg new">${due} 題待複習</span>`:''}</h3><p>${total?(due?`共 ${total} 題錯題，${due} 題到了該複習的時間`:`共 ${total} 題，今天該複習的都做完了`):'目前沒有錯題，太棒了！'}</p></div><button class="btn ${due?'b':'g'}" data-a="prac" data-k="mist" ${total?'':'disabled'}>${due?'複習':'再練一次'}</button></div>
+  ${row('v','book','#29b6f6','單字專練','個單字')}${row('p1','cam','#ff9b2f','Part 1 照片描述','題')}${row('p2','ear','#2fa8f0','Part 2 應答問題','題')}${row('p3','chat','#6c7bff','Part 3 簡短對話','題')}${row('p5','pen','#e5484d','Part 5 句子填空','題')}</div>
+  <p class="sub" style="font-size:14px;margin-top:14px">每次練習會先出還沒練過的題目。全部練過會打勾，破下一關解鎖新題目時，會再出現「新內容」提醒。錯題會在答錯後 1 天、3 天、7 天回到複習清單，答對 3 次就畢業。</p>`;
+}
+let wFilter='all';
+function wordsV(){
+  const u=unlockedPool(),ls=UNITS.flatMap(un=>un.lessons.filter(l=>l.type==='vocab'&&P.done[un.id+l.id]).map(l=>({...l,name:`${un.name.split('・')[1]}・${l.name}`}))),cnt={all:u.v.length,weak:0,mid:0,good:0};u.v.forEach(i=>cnt[wordStatus(i)]++);
+  const lab={weak:'待加強',mid:'學習中',good:'已熟練'};
+  return `<button class="btn g" data-a="tab" data-v="practice" style="min-height:40px;margin-bottom:12px">← 回練習區</button>
+  <div class="ph"><div><h2>我的單字本</h2><p class="sub">已學 ${cnt.all} 個多益單字。點喇叭聽發音，點例句聽整句。</p></div></div>
+  <div class="card" style="padding:14px"><input class="inp" id="wsearch" placeholder="搜尋英文或中文，例如 deadline、截止" autocomplete="off">
+   <div class="pills" style="margin-top:10px">${[['all','全部'],['weak','待加強'],['mid','學習中'],['good','已熟練']].map(([k,t])=>`<button class="pill ${wFilter===k?'on':''}" data-a="wf" data-v="${k}">${t} ${cnt[k]}</button>`).join('')}</div>
+   ${cnt.weak+cnt.mid?`<button class="btn o" data-a="prac" data-k="weak" style="width:100%;margin-top:12px">練習待加強和學習中的單字</button>`:''}</div>
+  ${ls.map(l=>{const ws=range(l.from,l.to).filter(i=>wFilter==='all'||wordStatus(i)===wFilter);return ws.length?`<h3 class="wgh">${l.name}</h3><div class="list">${ws.map(i=>{const w=W[i],st=wordStatus(i),r=(P.wst||{})[i];return `<div class="row wcard" data-w="${esc((w[0]+' '+w[2]).toLowerCase())}" style="align-items:flex-start"><button class="spk sm" data-a="wsay" data-i="${i}" aria-label="播放 ${w[0]}">${I.spk}</button><div class="rt"><h3>${w[0]} <span class="pos">${w[1]}</span> <span class="st st-${st}">${lab[st]}</span></h3><p style="color:var(--ink);font-weight:800">${w[2]}</p>
+   <button class="exs" data-a="wex" data-i="${i}" aria-label="播放例句"><span class="pl">${I.spk}</span><span><b>${esc(w[3]).replace(new RegExp('\\b('+w[0]+')\\b','i'),'<u>$1</u>')}</b><small>${w[4]}</small></span></button>${r?`<p style="font-size:12px;margin-top:6px">答對 ${r[0]} / ${r[1]} 次</p>`:''}</div></div>`}).join('')}</div>`:''}).join('')||'<p class="sub">這個分類目前沒有單字。</p>'}
+  <p class="sub" id="wnone" style="display:none;text-align:center;margin-top:14px">找不到符合的單字。</p>`;
 }
 const sumDays=(from,n)=>{let t=0,d=0;for(let k=0;k<n;k++){const v=P.hist[addDay(from,k)]||0;t+=v;if(v)d++}return [t,d]};
 function scoreAt(k){const ks=Object.keys(P.sh||{}).filter(x=>x<=k).sort();return ks.length?P.sh[ks[ks.length-1]]:null}
@@ -672,26 +933,32 @@ function mkVocab(i,pool,kind){
   if(t==='build'){const tok=W[i][3].split(' '),others=shuffle(W.filter((_,j)=>j!==i).flatMap(w=>w[3].split(' ')).filter(x=>!tok.includes(x))).slice(0,3);return {t,i,tiles:shuffle([...tok,...others])}}
   return {t,i,o:optsFrom(i,pool)};
 }
-function unlockedPool(){const r={v:[],p1:[],p2:[],p3:[],p5:[]};UNITS[0].lessons.forEach((ls,li)=>{if(lessonState(UNITS[0],li)==='lock'&&!P.done['u1'+ls.id])return;if(ls.type==='vocab')r.v.push(...range(ls.from,ls.to));else if(ls.type in r)r[ls.type].push(...range(ls.from,ls.to))});
-  if(r.p1.length&&!r.p2.length)r.p2.push(...range(10,20));if(P.done.u1f)r.p2.push(...range(10,20));r.p2=[...new Set(r.p2)];return r}
+function unlockedPool(){const r={v:[],p1:[],p2:[],p3:[],p5:[]};UNITS.forEach(u=>u.lessons.forEach(ls=>{if(!P.done[u.id+ls.id])return;if(ls.type==='vocab')r.v.push(...range(ls.from,ls.to));else if(ls.type in r)r[ls.type].push(...range(ls.from,ls.to));if(ls.p2x)r.p2.push(...range(...ls.p2x))}));r.p2=[...new Set(r.p2)];return r}
+const LOCKMSG={v:'完成「辦公室與設備」後解鎖',p1:'完成「照片描述 Part 1」後解鎖',p2:'完成「應答問題 Part 2」後解鎖',p3:'完成「簡短對話 Part 3」後解鎖',p5:'完成「句子填空 Part 5」後解鎖'};
+function poolItems(k,u=unlockedPool()){return k==='p3'?u.p3.flatMap(c=>[c+':0',c+':1']):u[k].map(String)}
+function pStat(k){const it=poolItems(k),sn=new Set((P.pseen||{})[k]||[]),s=it.filter(x=>sn.has(x)).length,kn=(P.pknown||{})[k]||0;return {n:it.length,s,done:it.length>0&&s>=it.length,nw:Math.max(0,it.length-kn)}}
+function newPractice(){if(!P)return 0;return ['v','p1','p2','p3','p5'].reduce((a,k)=>a+pStat(k).nw,0)}
+function wordStatus(i){if(P.mist&&P.mist['v:'+i])return 'weak';const w=(P.wst||{})[i];return w&&w[0]>=3&&w[0]/w[1]>=.8?'good':'mid'}
 const mkP=(t,i)=>t==='p3'?{t,i:i[0],q:i[1],o:shuffle([0,1,2,3])}:{t,i,o:shuffle(t==='p2'?[0,1,2]:[0,1,2,3])};
-function buildLesson(ls){
-  const R=range(ls.from||0,ls.to||0);
-  if(ls.type==='vocab'){const ws=shuffle(R),intro=P.done['u1'+ls.id]?[]:[{t:'intro',ws:R.slice(0,6)},{t:'intro',ws:R.slice(6,12)}];return [...intro,{t:'match',ws:ws.slice(0,5)},...ws.slice(0,11).map((i,k)=>mkVocab(i,R,['w2m','m2w','aud','fill','build','w2m','aud','m2w','build','fill','w2m'][k]==='fill'&&!wordFits(i)?'w2m':['w2m','m2w','aud','fill','build','w2m','aud','m2w','build','fill','w2m'][k]))]}
-  if(ls.type==='p2')return [...shuffle(R).map(i=>mkP('p2',i)),...shuffle(range(0,24)).slice(0,2).map(i=>mkVocab(i,range(0,24),'aud'))];
+function buildLesson(ls,u=UNITS[0]){
+  const R=range(ls.from||0,ls.to||0),V=range(u.v[0],u.v[1]);
+  if(ls.type==='vocab'){const K=['w2m','m2w','aud','fill','build','w2m','aud','m2w','build','fill','w2m'],ws=shuffle(R),intro=P.done[u.id+ls.id]?[]:[{t:'intro',ws:R.slice(0,6)},{t:'intro',ws:R.slice(6,12)}];return [...intro,{t:'match',ws:ws.slice(0,5)},...ws.slice(0,11).map((i,k)=>mkVocab(i,R,K[k]==='fill'&&!wordFits(i)?'w2m':K[k]))]}
+  if(ls.type==='p2'){const vp=range(...ls.vp);return [...shuffle(R).map(i=>mkP('p2',i)),...shuffle(vp).slice(0,2).map(i=>mkVocab(i,vp,'aud'))]}
   if(ls.type==='p5')return shuffle(R).map(i=>mkP('p5',i));
-  if(ls.type==='p1')return [...shuffle(R).map(i=>mkP('p1',i)),...shuffle(range(10,20)).slice(0,4).map(i=>mkP('p2',i))];
-  if(ls.type==='p3')return [...R.flatMap(c=>[0,1].map(q=>mkP('p3',[c,q]))),...shuffle(range(36,48)).slice(0,4).map(i=>mkVocab(i,range(36,48),'aud'))];
-  const v=shuffle(range(0,48)).slice(0,5).map(i=>mkVocab(i,range(0,48))),p2=shuffle(range(0,20)).slice(0,3).map(i=>mkP('p2',i)),p5=shuffle(range(0,20)).slice(0,3).map(i=>mkP('p5',i)),p1=shuffle(range(0,6)).slice(0,2).map(i=>mkP('p1',i)),p3=[mkP('p3',[Math.random()*3|0,Math.random()*2|0])];
+  if(ls.type==='p1')return [...shuffle(R).map(i=>mkP('p1',i)),...shuffle(range(...ls.p2x)).slice(0,4).map(i=>mkP('p2',i))];
+  if(ls.type==='p3'){const vp=range(...ls.vp);return [...R.flatMap(c=>[0,1].map(q=>mkP('p3',[c,q]))),...shuffle(vp).slice(0,4).map(i=>mkVocab(i,vp,'aud'))]}
+  const v=shuffle(V).slice(0,5).map(i=>mkVocab(i,V)),p2=shuffle(range(...u.p2)).slice(0,3).map(i=>mkP('p2',i)),p5=shuffle(range(...u.p5)).slice(0,3).map(i=>mkP('p5',i)),p1=shuffle(range(...u.p1)).slice(0,2).map(i=>mkP('p1',i)),p3=[mkP('p3',[u.p3[0]+(Math.random()*3|0),Math.random()*2|0])];
   return shuffle([...v,...p2,...p5,...p1,...p3]);
 }
 function practiceQs(k){
   const u=unlockedPool();
   if(k==='mist'){const now=Date.now(),ent=Object.entries(P.mist).sort((a,b)=>a[1].due-b[1].due),pick=[...ent.filter(e=>e[1].due<=now),...ent.filter(e=>e[1].due>now)].slice(0,10);
-    return pick.map(([key])=>{const [t,a,b]=key.split(':');const i=+a;if(t==='v')return mkVocab(i,range(0,48));if(t==='p3')return mkP('p3',[i,+b]);return mkP(t,i)})}
-  if(k==='v')return shuffle(u.v).slice(0,10).map(i=>mkVocab(i,u.v.length>=4?u.v:range(0,12)));
-  if(k==='p3')return shuffle(u.p3.flatMap(c=>[[c,0],[c,1]])).slice(0,6).map(x=>mkP('p3',x));
-  return shuffle(u[k]).slice(0,10).map(i=>mkP(k,i));
+    return pick.map(([key])=>{const [t,a,b]=key.split(':');const i=+a;if(t==='v')return mkVocab(i,vpoolOf(i));if(t==='p3')return mkP('p3',[i,+b]);return mkP(t,i)})}
+  if(k==='weak'){const ws=u.v.filter(i=>wordStatus(i)!=='good');return shuffle(ws.length?ws:u.v).slice(0,10).map(i=>mkVocab(i,u.v.length>=4?u.v:range(0,12)))}
+  const it=poolItems(k,u),sn=new Set((P.pseen||{})[k]||[]),ord=[...shuffle(it.filter(x=>!sn.has(x))),...shuffle(it.filter(x=>sn.has(x)))].slice(0,k==='p3'?6:10);
+  if(k==='v')return ord.map(x=>mkVocab(+x,u.v.length>=4?u.v:range(0,12)));
+  if(k==='p3')return ord.map(x=>{const [c,q]=x.split(':');return mkP('p3',[+c,+q])});
+  return ord.map(x=>mkP(k,+x));
 }
 const qKey=q=>q.t==='p3'?`p3:${q.i}:${q.q}`:['p1','p2','p5'].includes(q.t)?`${q.t}:${q.i}`:`v:${q.i!=null?q.i:q.ws[0]}`;
 const qCat=q=>['p1','p2','p3','p5'].includes(q.t)?q.t:'v';
@@ -700,9 +967,9 @@ const qCat=q=>['p1','p2','p3','p5'].includes(q.t)?q.t:'v';
 let L=null;
 let pend=null;
 function startLesson(uid,li,soft){const u=UNITS.find(x=>x.id===uid),ls=u.lessons[li];if(P.hearts<=0&&!soft){pend=[uid,li];heartModal();return}
-  const qs0=buildLesson(ls);L={soft:!!soft,n0:qs0.length,okN:0,key:uid+ls.id,title:ls.name,mix:ls.type==='mix',prac:false,qs:qs0,i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,t0:Date.now()};openL()}
-function startPractice(k){const qs=practiceQs(k);if(!qs.length){toast('目前沒有可以練習的題目');return}
-  L={key:'prac-'+k,title:{mist:'錯題複習',v:'單字專練',p1:'Part 1 照片描述',p2:'Part 2 應答問題',p3:'Part 3 簡短對話',p5:'Part 5 句子填空'}[k],prac:k,qs,i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,t0:Date.now()};openL()}
+  const qs0=buildLesson(ls,u);L={soft:!!soft,n0:qs0.length,okN:0,key:uid+ls.id,title:ls.name,mix:ls.type==='mix',prac:false,qs:qs0,i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,t0:Date.now()};openL()}
+function startPractice(k){const qs=practiceQs(k);if(!qs.length){toast('目前沒有可以練習的題目');return}if(k in LOCKMSG){P.pknown=P.pknown||{};P.pknown[k]=poolItems(k).length}
+  L={key:'prac-'+k,title:{weak:'待加強單字',mist:'錯題複習',v:'單字專練',p1:'Part 1 照片描述',p2:'Part 2 應答問題',p3:'Part 3 簡短對話',p5:'Part 5 句子填空'}[k],prac:k,qs,i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,t0:Date.now()};openL()}
 function openL(){P.L=L;save();document.body.style.overflow='hidden';renderL();autoplay()}
 function closeL(keep){$('#lesson').innerHTML='';document.body.style.overflow='';playId++;try{speechSynthesis.cancel()}catch(e){}if(!keep){P.L=null}L=null;save();render()}
 async function introRead(ws){const id=++playId;try{speechSynthesis.cancel()}catch(e){}L.reading=1;const sl=!!L.gslow;for(const i of ws){if(id!==playId)break;document.querySelectorAll('.iw').forEach(r=>r.classList.toggle('on',r.id==='iw'+i));const el=$('#iw'+i);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});await sayOne(W[i][0],'f',sl);await wait(350);if(id!==playId)break;await sayOne(W[i][3],'f',sl);await wait(650)}if(id===playId)document.querySelectorAll('.iw').forEach(r=>r.classList.remove('on'))}
@@ -764,6 +1031,8 @@ function check(){
 function grade(q,ok){
   const c=qCat(q),k=qKey(q);L.st=ok?'right':'wrong';L.okN=(L.okN||0)+(q.retry?.5:ok?1:.5);
   if(!q.retry){P.stats[c][1]++;if(ok)P.stats[c][0]++}
+  if(c==='v'&&q.i!=null){P.wst=P.wst||{};const w=P.wst[q.i]=P.wst[q.i]||[0,0];w[1]++;if(ok)w[0]++}
+  if(L.prac&&L.prac in LOCKMSG){P.pseen=P.pseen||{};const a=P.pseen[L.prac]=P.pseen[L.prac]||[],id=q.t==='p3'?`${q.i}:${q.q}`:String(q.i);if(!a.includes(id))a.push(id)}
   if(ok){L.combo++;L.maxc=Math.max(L.maxc,L.combo);P.day.combo=Math.max(P.day.combo,L.combo);if(['p1','p2','p3'].includes(c)||q.t==='aud')P.day.listen++;if(c==='p5')P.day.grammar++;
     if(P.mist[k]){const m=P.mist[k];m.box++;if(m.box>=3)delete P.mist[k];else m.due=Date.now()+[1,3,7][m.box]*864e5}sfx('ok')}
   else{L.combo=0;L.wrong++;if(!L.prac&&!L.soft){P.hearts=Math.max(0,P.hearts-1);if(P.hearts===4)P.heartTs=Date.now()}P.mist[k]={box:0,due:Date.now()+864e5};if(!q.retry)L.qs.push({...q,retry:true,o:q.o?shuffle(q.o):q.o,tiles:q.tiles?shuffle(q.tiles):q.tiles});sfx('no')}
@@ -779,10 +1048,11 @@ function next(){playId++;try{speechSynthesis.cancel()}catch(e){}
 }
 const fmtT=ms=>{ms=Math.max(0,ms);const s=Math.round(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 function quizQs(d){
-  const r=rng('quiz'+d+P.name+Date.now()),pk=(a,n)=>[...a].sort(()=>r()-.5).slice(0,n);
+  const r=rng('quiz'+d+P.name+Date.now()),pk=(a,n)=>[...a].sort(()=>r()-.5).slice(0,n),u=unlockedPool();
+  const v=u.v.length>=6?u.v:range(0,48),p1=u.p1.length>=2?u.p1:range(0,6),p2=u.p2.length>=4?u.p2:range(0,20),p5=u.p5.length>=6?u.p5:range(0,20),p3=(u.p3.length?u.p3:[0,1,2]).flatMap(c=>[[c,0],[c,1]]);
   const vk=i=>wordFits(i)&&r()<.4?'fill':['w2m','m2w'][r()*2|0];
-  const lis=[...pk(range(0,6),2).map(i=>mkP('p1',i)),...pk(range(0,20),4).map(i=>mkP('p2',i)),...pk([[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]],2).map(x=>mkP('p3',x)),...pk(range(0,48),2).map(i=>mkVocab(i,range(0,48),'aud'))];
-  const rea=[...pk(range(0,20),6).map(i=>mkP('p5',i)),...pk(range(0,48),4).map(i=>mkVocab(i,range(0,48),vk(i)))];
+  const lis=[...pk(p1,2).map(i=>mkP('p1',i)),...pk(p2,4).map(i=>mkP('p2',i)),...pk(p3,2).map(x=>mkP('p3',x)),...pk(v,2).map(i=>mkVocab(i,vpoolOf(i),'aud'))];
+  const rea=[...pk(p5,6).map(i=>mkP('p5',i)),...pk(v,4).map(i=>mkVocab(i,vpoolOf(i),vk(i)))];
   return [...lis,...shuffle(rea)];
 }
 function startQuiz(d){const m=MS.find(x=>x[0]===d);L={key:'quiz-'+d,title:`${m[1]}里程碑小考`,quiz:d,prac:'quiz',qs:quizQs(d),i:0,st:'ask',sel:null,ans:[],m:{a:null,done:[]},wrong:0,combo:0,maxc:0,res:[],t0:Date.now(),tEnd:Date.now()+15*60000};openL()}
@@ -811,14 +1081,14 @@ function finishL(){
   const perfect=L.wrong===0,base=L.mix?20:10,bo=P.boost>Date.now();let xp=(base+(perfect?5:0))*(bo?2:1);if(L.soft)xp=Math.ceil(xp/2);const gems=5+(perfect?5:0);
   P.xp+=xp;P.weekXp+=xp;P.day.xp+=xp;P.hist[today()]=(P.hist[today()]||0)+xp;P.day.lessons++;P.sh=P.sh||{};P.sh[today()]=est().L+est().R;if(perfect)P.day.perfect++;P.gems+=gems;
   if(L.prac==='mist'){P.day.review++;if(P.hearts<5)P.hearts++}
-  if(!L.prac)P.done[L.key]=(P.done[L.key]||0)+1;
+  const np0=newPractice();if(!L.prac)P.done[L.key]=(P.done[L.key]||0)+1;const npAdd=newPractice()-np0;
   const t=today();let su=false;if(P.lastDay!==t){P.streak=P.lastDay===addDay(t,-1)?P.streak+1:1;P.lastDay=t;su=true;P.best=Math.max(P.best,P.streak)}
   const mins=Math.max(1,Math.round((Date.now()-L.t0)/60000)),acc=Math.round((L.qs.length-L.wrong-L.qs.filter(q=>q.retry).length+L.qs.filter(q=>q.retry).length)/L.qs.length*100);
   const firstN=L.qs.filter(q=>!q.retry&&q.t!=='intro').length,acc2=Math.round((firstN-L.wrong)/firstN*100);
   P.L=null;save();sfx('win');
   L.fin=`<div class="m">${otto('cheer')}</div><h2>${perfect?'完美過關！':'關卡完成！'}</h2>${su?`<p style="font-size:18px;color:var(--orange);font-weight:900">${I.flame} 連續學習 ${P.streak} 天！</p>`:''}${L.prac==='mist'?'<p class="sub">錯題複習完成，補回 1 顆愛心。</p>':''}
   <div class="tiles3"><div class="tl" style="--c:#ffc233"><b>獲得 XP</b><span>${I.bolt}${xp}</span></div><div class="tl" style="--c:#6cc63f"><b>答對率</b><span>${Math.max(0,acc2)}%</span></div><div class="tl" style="--c:#6c7bff"><b>寶石</b><span>${I.gem}${gems}</span></div></div>
-  <p class="sub" style="margin-top:14px">用時約 ${mins} 分鐘${bo?'・雙倍 XP 加成中':''}・今日 ${P.day.xp} / ${P.goal} XP</p>`;
+  ${npAdd>0?`<div class="newnote">${I.dumbbell} 練習區新增了 ${npAdd} 題，有空可以去複習！</div>`:''}<p class="sub" style="margin-top:14px">用時約 ${mins} 分鐘${bo?'・雙倍 XP 加成中':''}・今日 ${P.day.xp} / ${P.goal} XP</p>`;
   renderL();
 }
 function msModal(list){const m=list[list.length-1],md=$('#modal');md.innerHTML=`<div class="mbox"><div style="display:flex;justify-content:center;gap:8px">${list.map(x=>msBadge(x,1,90)).join('')}</div><h2>達成里程碑「${m[1]}」！</h2><p class="sub">累計打卡 ${m[0]} 天，獲得新獎章。里程碑小考已解鎖：20 題、15 分鐘，答對 14 題以上通過。</p>
@@ -848,6 +1118,9 @@ document.addEventListener('click',e=>{
   case 'dropL':P.L=null;save();render();break;
   case 'lrok':P.lr=null;save();render();break;
   case 'prac':startPractice(d.k);break;
+  case 'wf':wFilter=d.v;render();break;
+  case 'wsay':play([[W[+d.i][0],'f']]);break;
+  case 'wex':play([[W[+d.i][3],'f']]);break;
   case 'checkin':{if(checkedToday()){toast('今天已經打過卡了，明天見！');break}if(P.day.xp<P.goal){ckModal();break}P.checks.push(today());const nw=newMilestones();save();render();sfx('win');toast(`打卡成功！累計 ${P.checks.length} 天`);if(nw.length)msModal(nw);break}
   case 'cal':calOff=Math.min(0,calOff+ +d.v);render();break;
   case 'quiz':startQuiz(+d.d);break;
@@ -882,7 +1155,7 @@ document.addEventListener('click',e=>{
   case 'unt':if(L.st!=='ask')break;L.ans.splice(+d.n,1);renderL();break;
   case 'mt':{if(L.st!=='ask')break;const q=L.qs[L.i],m=L.m,s=d.s,i=+d.i;m.bad=null;if(s==='e')play([[W[i][0],'f']]);
     if(!m.a||m.a[0]===s){m.a=[s,i];renderL();break}
-    if(m.a[1]===i){m.done.push(i);m.a=null;sfx('ok');if(m.done.length===q.ws.length){L.st='right';L.combo++;L.okN=(L.okN||0)+1;P.stats.v[1]+=1;P.stats.v[0]+=1;P.L=L;save()}}else{m.bad=s+i;m.a=null;sfx('no')}
+    if(m.a[1]===i){m.done.push(i);m.a=null;sfx('ok');if(m.done.length===q.ws.length){L.st='right';L.combo++;L.okN=(L.okN||0)+1;P.wst=P.wst||{};q.ws.forEach(i=>{const w=P.wst[i]=P.wst[i]||[0,0];w[0]++;w[1]++});P.stats.v[1]+=1;P.stats.v[0]+=1;P.L=L;save()}}else{m.bad=s+i;m.a=null;sfx('no')}
     renderL();break}
   case 'check':check();break;
   case 'skip':if(L.quiz){quizAns(L.qs[L.i],false);break}grade(L.qs[L.i],false);break;
@@ -896,6 +1169,7 @@ document.addEventListener('click',e=>{
   case 'mprac':$('#modal').classList.remove('show');view='practice';render();if(Object.keys(P.mist).length)startPractice('mist');break;
   case 'mclose':pend=null;$('#modal').classList.remove('show');render();break;}
 });
+document.addEventListener('input',e=>{if(e.target.id==='wsearch'){const q=e.target.value.trim().toLowerCase();let n=0;document.querySelectorAll('.wcard').forEach(c=>{const ok=!q||c.dataset.w.includes(q);c.style.display=ok?'':'none';if(ok)n++});document.querySelectorAll('.wgh').forEach(h=>{const l=h.nextElementSibling;h.style.display=[...l.children].some(c=>c.style.display!=='none')?'':'none'});const nn=$('#wnone');if(nn)nn.style.display=n?'none':''}});
 document.addEventListener('change',e=>{const t=e.target;if(!P)return;if(t.dataset.a==='gslow'&&L){L.gslow=t.checked;return}if(t.dataset.a==='ptime'){P.plan.time=t.value;save();render();toast(t.value?`已設定每天 ${t.value} 學習`:'已取消學習時間');return}if(t.dataset.a==='pexam'){P.plan.exam=t.value;save();render();return}if(t.dataset.a==='vsel'){P[t.dataset.k]=t.value;save();play([[t.dataset.k==='vm'?'Sure, I will send you the report by Friday.':'Could you tell me where the conference room is?',t.dataset.k==='vm'?'m':'f']])}if(t.dataset.a==='vmix'){P.vmix=t.checked;save();render()}});
 document.addEventListener('keydown',e=>{
   if(!L||e.target.tagName==='INPUT')return;const q=L.qs[L.i];
