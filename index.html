@@ -162,6 +162,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 #toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-120px);background:#3c3c3c;color:#fff;padding:12px 18px;border-radius:14px;font-weight:900;z-index:60;transition:transform .3s;max-width:92vw;text-align:center}#toast.show{transform:translate(-50%,0)}
 #modal{position:fixed;inset:0;background:rgb(0 0 0/.5);z-index:55;display:none;place-items:center;padding:16px}#modal.show{display:grid}
 .mbox{background:var(--card);border-radius:22px;padding:22px;max-width:420px;width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;text-align:center}.mbox h2{font-size:24px;margin:8px 0}.mbox .m{width:130px;margin:0 auto}.mbox .acts{display:grid;gap:10px;margin-top:16px}
+.bkta{width:100%;padding:10px 12px;min-height:96px;margin-top:12px;font:13px/1.4 ui-monospace,Menlo,monospace;resize:vertical;word-break:break-all;text-align:left}
+.bkfile{display:flex;margin-top:14px;cursor:pointer}.bkbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bkbtns .btn{flex:1 1 140px}
+.bkst{font-weight:900;font-size:14px;margin:8px 0 0;color:#e5484d}.bkst.ok{color:#3f9a1c}
+.bkinfo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}.bkinfo div{background:#f4f7fb;border-radius:14px;padding:10px 4px}.bkinfo b{display:block;font-size:22px}.bkinfo span{font-size:13px;color:var(--sub,#6b7785)}
+.bkwarn{background:#fff4e5;border-radius:12px;padding:10px;font-size:14px;text-align:left}
 </style>
 <style>
 /* 冒險地圖風格覆寫：明亮、輕鬆、留白多 */
@@ -584,6 +589,7 @@ const vpoolOf=i=>{const u=unitOf(i);return range(u.v[0],u.v[1])};
 
 /* ================= 圖示 ================= */
 const I={
+me:'<svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="6.5" fill="#ff9b2f"/><path d="M4.5 28c1-6.5 5.6-10 11.5-10s10.5 3.5 11.5 10z" fill="#29b6f6"/><circle cx="25" cy="8" r="4.5" fill="#6cc63f"/><path d="M23 8l1.5 1.5L27 7" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 chart:'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="5" fill="#29b6f6"/><rect x="9" y="17" width="4" height="7" rx="1.5" fill="#fff"/><rect x="15" y="13" width="4" height="11" rx="1.5" fill="#fff"/><rect x="21" y="9" width="4" height="15" rx="1.5" fill="#ffd23f"/></svg>',
 cal:'<svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="4" fill="#ff8a1f"/><rect x="4" y="6" width="24" height="7" rx="3" fill="#e07208"/><rect x="9" y="3" width="3" height="6" rx="1.5" fill="#8a4a10"/><rect x="20" y="3" width="3" height="6" rx="1.5" fill="#8a4a10"/><path d="M10 20l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
 flame:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff9b2f"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd24a"/></svg>',
@@ -680,6 +686,35 @@ let DB;try{DB=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){DB=null}
 if(!DB||!Array.isArray(DB.ps))DB={ps:[],cur:0};
 let P=DB.ps[DB.cur]||null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+/* 備份與還原 */
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+const fmtD=t=>{const d=new Date(t);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`};
+function bkPack(){P.bkAt=Date.now();save();return {app:'toeic-quest',v:1,at:new Date().toISOString(),p:P}}
+const bkCode=()=>'TQ1:'+b64e(JSON.stringify(bkPack()));
+function bkParse(t){t=(t||'').trim();let o=null;try{o=t.startsWith('{')?JSON.parse(t):JSON.parse(b64d(t.replace(/^TQ1:/i,'').replace(/\s+/g,'')))}catch(e){return null}
+  return o&&o.app==='toeic-quest'&&o.p&&typeof o.p.name==='string'&&o.p.done&&typeof o.p.done==='object'?o:null}
+let bkPend=null;
+let DLS=null;try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{DLS=x},()=>{})}catch(e){}
+function bkDownload(){const data=JSON.stringify(bkPack(),null,1),f=`多益大冒險備份-${P.name}-${today()}.json`;
+  if(DLS){DLS.save({filename:f,data}).then(()=>{render();toast('備份檔已儲存，記得存到雲端或傳給自己')},()=>bkCodeModal());return}
+  if(window.claude&&window.self!==window.top){bkCodeModal();return}
+  try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);render();toast('備份檔已下載，記得存到雲端或傳給自己')}catch(e){bkCodeModal()}}
+function bkCodeModal(){const c=bkCode(),md=$('#modal');md.innerHTML=`<div class="mbox"><div class="m">${otto('cheer')}</div><h2>備份代碼</h2><p class="sub">把整段代碼傳到 LINE 的「Keep」或備忘錄存起來。換裝置時貼回「從備份還原」就能接著玩。</p>
+  <textarea id="bkout" class="inp bkta" readonly>${c}</textarea><p class="sub" style="font-size:13px;margin:6px 0 0">共 ${c.length.toLocaleString()} 個字元，要整段完整複製。</p>
+  <div class="acts"><button class="btn o" data-a="bkcopy">複製代碼</button><button class="btn g" data-a="mclose">完成</button></div></div>`;md.classList.add('show');render()}
+function bkInModal(){const md=$('#modal');bkPend=null;md.innerHTML=`<div class="mbox"><h2>從備份還原</h2><p class="sub">選擇之前下載的備份檔，或貼上備份代碼。</p>
+  <label class="btn b bkfile">選擇備份檔<input type="file" id="bkfile" accept=".json,.txt,application/json,text/plain" hidden></label>
+  <textarea id="bkin" class="inp bkta" placeholder="或在這裡貼上 TQ1: 開頭的備份代碼"></textarea>
+  <div class="acts"><button class="btn o" data-a="bkread">讀取備份</button><button class="btn g" data-a="mclose">取消</button></div></div>`;md.classList.add('show')}
+function bkPreview(o){if(!o){toast('讀不到備份內容，請確認檔案或代碼是完整的');return}bkPend=o;const p=o.p,n=Object.keys(p.done).length,ex=DB.ps.findIndex(x=>x.name===p.name),cur=ex>=0?DB.ps[ex]:null,md=$('#modal');
+  md.innerHTML=`<div class="mbox"><div class="m">${otto('cheer')}</div><h2>找到「${esc(p.name)}」的備份</h2>
+  <div class="bkinfo"><div><b>${(p.xp||0).toLocaleString()}</b><span>總 XP</span></div><div><b>${n}</b><span>完成關卡</span></div><div><b>${(p.checks||[]).length}</b><span>打卡天數</span></div></div>
+  <p class="sub" style="font-size:14px">備份時間：${o.at?fmtD(o.at):'不明'}</p>
+  ${cur?`<p class="sub bkwarn">這台裝置已經有「${esc(cur.name)}」（${(cur.xp||0).toLocaleString()} XP、${Object.keys(cur.done||{}).length} 關）。還原會用備份蓋掉目前的進度。</p>`:''}
+  <div class="acts">${cur?'<button class="btn o" data-a="bkapply" data-m="over">用備份蓋掉目前進度</button>':''}${!cur||DB.ps.length<4?`<button class="btn ${cur?'g':'o'}" data-a="bkapply" data-m="new">${cur?'另存成新檔案':'還原這個檔案'}</button>`:''}<button class="btn g" data-a="mclose">取消</button></div></div>`;md.classList.add('show')}
+function bkApply(m){const o=bkPend;if(!o)return;const p=Object.assign(newP(o.p.name,o.p.goal||100),o.p);p.bkAt=Date.now();
+  if(m==='over'){const i=DB.ps.findIndex(x=>x.name===p.name);DB.ps[i]=p;DB.cur=i}else{if(DB.ps.some(x=>x.name===p.name))p.name=(p.name+'(2)').slice(0,12);DB.ps.push(p);DB.cur=DB.ps.length-1}
+  P=p;bkPend=null;save();$('#modal').classList.remove('show');view='learn';render();toast(`還原完成，歡迎回來，${p.name}！`)}
 
 /* 每日、每週、愛心換算 */
 const HEART_MS=30*60*1000;
@@ -743,7 +778,7 @@ let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('sh
 
 /* ================= 主畫面 ================= */
 let view='learn',openNode=null,addMode=false;
-const TABS=[['learn','學習','home'],['practice','練習','dumbbell'],['league','歷程','chart'],['quests','打卡','cal'],['shop','商店','store']];
+const TABS=[['learn','學習','home'],['practice','練習','dumbbell'],['league','歷程','chart'],['quests','打卡','cal'],['shop','商店','store'],['me','我的','me']];
 function statsBar(){return `<div class="stats"><button class="stat st" data-a="tab" data-v="quests" title="連續天數">${I.flame}${P.streak}</button><button class="stat gm" data-a="tab" data-v="shop" title="寶石">${I.gem}${P.gems}</button><button class="stat hp" data-a="tab" data-v="shop" title="愛心">${I.heart}${P.hearts}</button><button class="who" data-a="tab" data-v="me" title="個人"><span class="av" style="background:${P.color}">${esc(P.name.slice(0,1))}</span></button></div>`}
 function render(){
   document.body.classList.toggle('nop',!P);
@@ -763,14 +798,16 @@ function onboard(){
   <div class="card" style="text-align:left;margin-top:20px"><label for="nm" style="font-weight:900">你的名字</label><input id="nm" class="inp" maxlength="10" placeholder="例如：Natty" autocomplete="off" style="margin-top:8px">
   <p style="font-weight:900;margin:18px 0 0">每天的目標</p><div class="goal">${[[30,'輕鬆','約 10 分鐘'],[60,'一般','約 20 分鐘'],[100,'認真','約 30 分鐘'],[200,'衝刺','約 1 小時']].map(([x,n,m])=>`<button class="${g===x?'on':''}" data-a="g0" data-v="${x}"><span>${n}</span><span class="sub" style="margin:0">${m}・${x} XP</span></button>`).join('')}</div>
   <p class="sub" style="font-size:14px;margin-top:12px">每個關卡約 3 到 5 分鐘，隨時可以中斷，下次會從中斷的地方繼續。</p></div>
-  <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">${DB.ps.length?'<button class="btn g" data-a="cancelAdd">取消</button>':''}<button class="btn" data-a="createP" style="min-width:200px">開始學習</button></div></div>`;
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">${DB.ps.length?'<button class="btn g" data-a="cancelAdd">取消</button>':''}<button class="btn" data-a="createP" style="min-width:200px">開始學習</button></div>
+  <p style="margin-top:14px"><button class="sub" style="text-decoration:underline;min-height:44px" data-a="bkin">已經有備份？從備份還原</button></p></div>`;
 }
 function lessonState(u,li){const ls=u.lessons[li],key=u.id+ls.id;if(u.soon)return 'lock';if(P.done[key])return 'done';const ui=UNITS.indexOf(u),prev=li?u.id+u.lessons[li-1].id:ui>0?UNITS[ui-1].id+'j':null;return !prev||P.done[prev]?'open':'lock'}
 function learnV(){
   const e=est(),gp=Math.min(100,P.day.xp/P.goal*100);
   let h='';
   {const tm=P.plan.time,nowHM=new Date().toTimeString().slice(0,5);if(!checkedToday()&&tm&&nowHM>=tm)h+=`<div class="card resume" style="border-color:#29b6f6;background:#eef9ff"><div style="width:56px;flex:none">${otto()}</div><div style="flex:1"><h3>${esc(tm)} 學習時間到了！</h3><p class="sub" style="margin:2px 0 0">今天還差 ${Math.max(0,P.goal-P.day.xp)} XP 就能打卡，玩一關吧。</p></div><button class="btn" data-a="tab" data-v="quests">去打卡</button></div>`;
-   else if(!checkedToday()&&P.day.xp>=P.goal)h+=`<div class="card resume" style="border-color:#6cc63f;background:#f1fbe9"><div style="flex:1"><h3>今天的目標達成了！</h3><p class="sub" style="margin:2px 0 0">記得去打卡，累積里程碑獎章。</p></div><button class="btn o" data-a="tab" data-v="quests">去打卡</button></div>`}
+   else if(!checkedToday()&&P.day.xp>=P.goal)h+=`<div class="card resume" style="border-color:#6cc63f;background:#f1fbe9"><div style="flex:1"><h3>今天的目標達成了！</h3><p class="sub" style="margin:2px 0 0">記得去打卡，累積里程碑獎章。</p></div><button class="btn o" data-a="tab" data-v="quests">去打卡</button></div>`;
+   else if(P.xp>=60&&(!P.bkAt||Date.now()-P.bkAt>14*864e5)&&!(P.bkSnooze>today()))h+=`<div class="card resume" style="border-color:#6c7bff;background:#f2f3ff"><div style="flex:1"><h3>${P.bkAt?'該更新備份了':'幫進度留一份備份'}</h3><p class="sub" style="margin:2px 0 0">${P.bkAt?`上次備份是 ${fmtD(P.bkAt)}。`:''}進度只存在這台裝置，備份後換手機也能接著玩。</p></div><div style="display:grid;gap:6px"><button class="btn b" data-a="bkdl">下載備份</button><button class="sub" style="min-height:32px;text-decoration:underline" data-a="bksnz">下週再提醒</button></div></div>`}
   if(P.L)h+=`<div class="card resume"><div style="flex:1"><h3>上次的關卡還沒完成</h3><p class="sub" style="margin:2px 0 0">${esc(P.L.title)}・已完成 ${P.L.i} / ${P.L.qs.length} 題</p></div><button class="btn g" data-a="dropL">放棄</button><button class="btn o" data-a="resume">繼續</button></div>`;
   if(P.lr)h+=`<div class="card resume" style="border-color:var(--gem)"><div style="flex:1"><h3>每週聯盟結算</h3><p class="sub" style="margin:2px 0 0">${P.lr.msg}${P.lr.g?`獲得 ${P.lr.g} 寶石。`:''}</p></div><button class="btn b" data-a="lrok">好</button></div>`;
   h+=`<div class="score"><div><div style="font-size:14px;opacity:.9">預估多益分數（粗估）</div><div class="n">${e.L+e.R}<small> / 目標 500</small></div><div class="split"><span>聽力 <b>${e.L}</b></span><span>閱讀 <b>${e.R}</b></span>${P.plan.exam&&new Date(P.plan.exam+'T00:00')>=new Date(today()+'T00:00')?`<span>考試倒數 <b>${Math.ceil((new Date(P.plan.exam+'T00:00')-new Date(today()+'T00:00'))/864e5)}</b> 天</span>`:''}</div>
@@ -915,12 +952,15 @@ function meV(){
   return `<div class="ph"><span class="av" style="width:64px;height:64px;font-size:28px;background:${P.color}">${esc(P.name.slice(0,1))}</span><div><h2>${esc(P.name)}</h2><p class="sub">總共 ${P.xp} XP・最長連續 ${Math.max(P.best,P.streak)} 天</p></div></div>
   <div class="card"><h3>預估分數 ${e.L+e.R}</h3><p class="sub" style="font-size:14px">依各題型的答對率粗估。目前題庫難度約在 400 到 600 分之間，所以預估上限約 630 分；之後加入更難的題目和模擬測驗，預估會更準。</p>
   <div class="bars">${[['Part 1 照片','p1'],['Part 2 應答','p2'],['Part 3 對話','p3'],['Part 5 填空','p5'],['單字','v']].map(([n,k])=>`<div><span>${n}</span><i><b style="width:${pc(k)}%"></b></i><span>${s[k][1]?pc(k)+'%':'—'}</span></div>`).join('')}</div></div>
+  <div class="card" style="margin-top:14px" id="backup"><h3>備份與還原</h3><p class="sub" style="font-size:14px">進度只存在這台裝置的瀏覽器裡。換手機、清除瀏覽器資料之前，先備份一份就不怕不見。</p>
+  <p class="bkst ${P.bkAt&&Date.now()-P.bkAt<14*864e5?'ok':''}">${P.bkAt?`上次備份：${fmtD(P.bkAt)}`:'還沒有備份過'}</p>
+  <div class="bkbtns"><button class="btn" data-a="bkdl">下載備份檔</button><button class="btn b" data-a="bkcode">複製備份代碼</button><button class="btn g" data-a="bkin">從備份還原</button></div></div>
   <div class="card" style="margin-top:14px"><h3>每天的目標</h3><div class="goal">${[[30,'輕鬆','約 10 分鐘'],[60,'一般','約 20 分鐘'],[100,'認真','約 30 分鐘'],[200,'衝刺','約 1 小時']].map(([x,n,m])=>`<button class="${P.goal===x?'on':''}" data-a="goal" data-v="${x}"><span>${n}</span><span class="sub" style="margin:0">${m}・${x} XP</span></button>`).join('')}</div></div>
   <div class="card" style="margin-top:14px"><h3>家人檔案</h3><p class="sub" style="font-size:14px">共用同一台裝置時切換使用；各自的進度分開保存。</p><div class="pills" style="margin-top:10px">${DB.ps.map((p,i)=>`<button class="pill ${i===DB.cur?'on':''}" data-a="switch" data-i="${i}">${esc(p.name)}</button>`).join('')}${DB.ps.length<4?'<button class="pill" data-a="addP">＋ 新增</button>':''}</div>
   <p style="font-weight:900;margin:16px 0 6px">檔案顏色</p><div class="pills">${COLORS.map(c=>`<button class="pill ${P.color===c?'on':''}" data-a="color" data-v="${c}" style="width:44px;background:${c}" aria-label="顏色"></button>`).join('')}</div></div>
   ${voiceCard()}
   <div class="card" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>音效</h3><button class="btn g" data-a="sound">${P.sound?'開啟中':'已關閉'}</button></div>
-  <p class="sub" style="font-size:13px;margin-top:14px">聽力題使用裝置內建的英文語音，不同手機、電腦的聲音會不太一樣。進度只存在這台裝置的瀏覽器裡。</p>
+  <p class="sub" style="font-size:13px;margin-top:14px">聽力題使用裝置內建的英文語音，不同手機、電腦的聲音會不太一樣。</p>
   <p style="text-align:center"><button class="sub" style="text-decoration:underline;min-height:44px" data-a="delP">${window._del?'再按一次確認刪除這個檔案':'刪除這個檔案'}</button></p>`;
 }
 
@@ -1167,10 +1207,17 @@ document.addEventListener('click',e=>{
   case 'hsoft':{$('#modal').classList.remove('show');const pp=pend;pend=null;if(pp)startLesson(pp[0],pp[1],true);break}
   case 'mbuy':if(P.gems>=100){P.gems-=100;P.hearts=5;save()}$('#modal').classList.remove('show');render();break;
   case 'mprac':$('#modal').classList.remove('show');view='practice';render();if(Object.keys(P.mist).length)startPractice('mist');break;
-  case 'mclose':pend=null;$('#modal').classList.remove('show');render();break;}
+  case 'bkdl':bkDownload();break;
+  case 'bkcode':bkCodeModal();break;
+  case 'bkcopy':{const t=$('#bkout');const ok=()=>toast('已複製，貼到 LINE Keep 或備忘錄存起來');if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t.value).then(ok,()=>{t.select();document.execCommand('copy');ok()});else{t.select();document.execCommand('copy');ok()}break}
+  case 'bkin':bkInModal();break;
+  case 'bkread':bkPreview(bkParse($('#bkin').value));break;
+  case 'bkapply':bkApply(d.m);break;
+  case 'bksnz':P.bkSnooze=addDay(today(),7);save();render();break;
+  case 'mclose':pend=null;bkPend=null;$('#modal').classList.remove('show');render();break;}
 });
 document.addEventListener('input',e=>{if(e.target.id==='wsearch'){const q=e.target.value.trim().toLowerCase();let n=0;document.querySelectorAll('.wcard').forEach(c=>{const ok=!q||c.dataset.w.includes(q);c.style.display=ok?'':'none';if(ok)n++});document.querySelectorAll('.wgh').forEach(h=>{const l=h.nextElementSibling;h.style.display=[...l.children].some(c=>c.style.display!=='none')?'':'none'});const nn=$('#wnone');if(nn)nn.style.display=n?'none':''}});
-document.addEventListener('change',e=>{const t=e.target;if(!P)return;if(t.dataset.a==='gslow'&&L){L.gslow=t.checked;return}if(t.dataset.a==='ptime'){P.plan.time=t.value;save();render();toast(t.value?`已設定每天 ${t.value} 學習`:'已取消學習時間');return}if(t.dataset.a==='pexam'){P.plan.exam=t.value;save();render();return}if(t.dataset.a==='vsel'){P[t.dataset.k]=t.value;save();play([[t.dataset.k==='vm'?'Sure, I will send you the report by Friday.':'Could you tell me where the conference room is?',t.dataset.k==='vm'?'m':'f']])}if(t.dataset.a==='vmix'){P.vmix=t.checked;save();render()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='bkfile'&&t.files[0]){const r=new FileReader();r.onload=()=>bkPreview(bkParse(String(r.result)));r.readAsText(t.files[0]);return}if(!P)return;if(t.dataset.a==='gslow'&&L){L.gslow=t.checked;return}if(t.dataset.a==='ptime'){P.plan.time=t.value;save();render();toast(t.value?`已設定每天 ${t.value} 學習`:'已取消學習時間');return}if(t.dataset.a==='pexam'){P.plan.exam=t.value;save();render();return}if(t.dataset.a==='vsel'){P[t.dataset.k]=t.value;save();play([[t.dataset.k==='vm'?'Sure, I will send you the report by Friday.':'Could you tell me where the conference room is?',t.dataset.k==='vm'?'m':'f']])}if(t.dataset.a==='vmix'){P.vmix=t.checked;save();render()}});
 document.addEventListener('keydown',e=>{
   if(!L||e.target.tagName==='INPUT')return;const q=L.qs[L.i];
   if(e.key==='Enter'){e.preventDefault();if(L.fin)closeL();else if(q&&q.t==='intro')next();else if(L.quiz){if(L.sel!=null)check()}else if(L.st==='ask'){if(q.t==='build'?L.ans.length:L.sel!=null)check()}else next();return}
